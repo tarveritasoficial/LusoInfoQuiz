@@ -10,6 +10,7 @@ Jogo mobile para aprender o mapa de Portugal: aparece o nome de uma região e te
 |------|---------|
 | **Distritos** | 18 distritos + 2 regiões autónomas (Açores e Madeira) |
 | **NUTS I** | 3 regiões: Continente, Açores, Madeira |
+| **NUTS II** | 9 regiões: Norte, Centro, Oeste e Vale do Tejo, Grande Lisboa, Península de Setúbal, Alentejo, Algarve, Açores, Madeira |
 
 As NUTS seguem a divisão de 2024 (Regulamento (UE) 2023/674 da Comissão).
 
