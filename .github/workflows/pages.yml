@@ -28,7 +28,7 @@ jobs:
       - name: Preparar site
         run: |
           mkdir _site
-          cp index.html style.css game.js regions.js sw.js manifest.webmanifest icon.svg icon-*.png _site/
+          cp -r index.html style.css game.js sw.js manifest.webmanifest icon.svg icon-*.png maps _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -60,6 +60,13 @@ h2 { margin: 0; font-size: 1.8rem; }
 .lead { margin: 0; color: var(--muted); line-height: 1.5; }
 .lead strong { color: var(--ink); }
 
+.levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; }
+.chip {
+  font: inherit; font-weight: 700; font-size: .9rem; color: var(--ink); cursor: pointer;
+  background: var(--card); border: 2px solid transparent; border-radius: 999px; padding: 8px 14px;
+}
+.chip.active { background: var(--ink); color: var(--ocean); }
+
 .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
 .mode {
   border: 2px solid transparent; background: var(--card); color: var(--ink);

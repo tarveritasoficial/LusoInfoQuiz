@@ -2,8 +2,14 @@
   'use strict';
 
   const SVGNS = 'http://www.w3.org/2000/svg';
-  const TOTAL = REGIONS.length;
-  const byId = Object.fromEntries(REGIONS.map(r => [r.id, r]));
+  const LEVEL_KEYS = Object.keys(LEVELS);
+  const LEVEL_INFO = {
+    distritos: { what: 'os <strong>18 distritos</strong> e as <strong>2 regiões autónomas</strong>', unit: 'distritos e regiões' },
+    nuts1: { what: 'as <strong>3 regiões NUTS I</strong>: Continente, Açores e Madeira', unit: 'regiões NUTS I' },
+    nuts2: { what: 'as <strong>9 regiões NUTS II</strong> (divisão de 2024)', unit: 'regiões NUTS II' },
+    nuts3: { what: 'as <strong>26 sub-regiões NUTS III</strong> (divisão de 2024)', unit: 'sub-regiões NUTS III' }
+  };
+  let REGIONS = [], TOTAL = 0, byId = {};
   const INSETS = ['açores', 'madeira'];
 
   const $ = sel => document.querySelector(sel);
@@ -16,18 +22,28 @@
   };
 
   let mode = store.get('mode', 'classic');
+  let level = store.get('level', 'distritos');
+  if (!LEVELS[level]) level = 'distritos';
   let soundOn = store.get('sound', true);
   let state = null;
   let timerId = null;
   let toastId = null;
 
   // ---------- Mapa ----------
-  const els = {};      // id -> path
-  const frames = {};   // id -> rect (moldura dos arquipélagos)
-  const labels = {};   // id -> text
+  let els = {};      // id -> path
+  let frames = {};   // id -> rect (moldura dos arquipélagos)
+  let labels = {};   // id -> text
+  let builtLevel = null;
 
   function buildMap() {
-    map.setAttribute('viewBox', MAP_VIEWBOX);
+    if (builtLevel === level) return;
+    builtLevel = level;
+    const L = LEVELS[level];
+    REGIONS = L.regions; TOTAL = REGIONS.length;
+    byId = Object.fromEntries(REGIONS.map(r => [r.id, r]));
+    els = {}; frames = {}; labels = {};
+    map.replaceChildren();
+    map.setAttribute('viewBox', L.viewBox);
     const gFrames = document.createElementNS(SVGNS, 'g');
     const gRegions = document.createElementNS(SVGNS, 'g');
     const gLabels = document.createElementNS(SVGNS, 'g');
@@ -44,6 +60,7 @@
 
     // Molduras dos arquipélagos: toda a área conta como toque (ilhas são pequenas).
     for (const id of INSETS) {
+      if (!byId[id]) continue;
       const b = bboxOf(byId[id].d);
       const pad = 8;
       const rect = document.createElementNS(SVGNS, 'rect');
@@ -61,21 +78,14 @@
       const b = bboxOf(r.d);
       if (isInset) { b.x -= 8; b.y -= 8; b.width += 16; b.height += 16; }
       const t = document.createElementNS(SVGNS, 'text');
-      t.setAttribute('x', b.x + b.width / 2);
-      t.setAttribute('y', isInset ? b.y + b.height + 8 : b.y + b.height / 2);
+      t.setAttribute('x', isInset ? b.x + b.width / 2 : r.lx);
+      t.setAttribute('y', isInset ? b.y + b.height + 8 : r.ly);
       t.setAttribute('class', 'region-label' + (b.width < 40 && !isInset ? ' small' : ''));
-      t.textContent = r.name;
+      t.textContent = r.short || r.name;
       t.style.display = 'none';
       gLabels.appendChild(t);
       labels[r.id] = t;
     }
-    // Ajustes finos de rótulos em distritos de forma irregular
-    nudge('lisboa', -4, 4); nudge('setúbal', 4, -4); nudge('faro', 0, 2); nudge('porto', -2, 0);
-
-    map.addEventListener('click', e => {
-      const id = e.target.dataset && e.target.dataset.id;
-      if (id) onTap(id);
-    });
   }
 
   // Caixa calculada a partir do caminho (getBBox falha enquanto o ecrã está escondido).
@@ -87,12 +97,6 @@
       y0 = Math.min(y0, n[i + 1]); y1 = Math.max(y1, n[i + 1]);
     }
     return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
-  }
-
-  function nudge(id, dx, dy) {
-    const t = labels[id]; if (!t) return;
-    t.setAttribute('x', +t.getAttribute('x') + dx);
-    t.setAttribute('y', +t.getAttribute('y') + dy);
   }
 
   function setRegionClass(id, cls) {
@@ -175,6 +179,7 @@
   }
 
   function startGame() {
+    buildMap();
     resetMap();
     state = {
       mode,
@@ -318,7 +323,7 @@
       : '';
 
     // Recorde: menos regiões reveladas, depois menos erros, depois menos tempo.
-    const key = 'best:' + s.mode;
+    const key = bestKey(s.mode);
     const prev = store.get(key, null);
     const cur = { time, errors: s.errors, revealed: s.revealed.length, stars };
     const better = !prev ||
@@ -335,8 +340,32 @@
 
   function renderBest() {
     if (mode === 'explore') { $('#best-line').textContent = 'Sem tempo nem erros: só aprender.'; return; }
-    const b = store.get('best:' + mode, null);
+    const b = store.get(bestKey(mode), null);
     $('#best-line').textContent = b ? `Recorde: ${'★'.repeat(b.stars)} ${fmtTime(b.time)} · ${b.errors} erros` : 'Ainda sem recorde neste modo.';
+  }
+
+  // Os recordes dos distritos mantêm a chave antiga para não se perderem.
+  function bestKey(m) { return level === 'distritos' ? 'best:' + m : 'best:' + level + ':' + m; }
+
+  function renderLevels() {
+    const box = $('#levels');
+    box.replaceChildren(...LEVEL_KEYS.map(k => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (k === level ? ' active' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', k === level);
+      b.textContent = LEVELS[k].title;
+      b.addEventListener('click', () => selectLevel(k));
+      return b;
+    }));
+    $('#lead-what').innerHTML = (LEVEL_INFO[level] || {}).what || LEVELS[level].regions.length + ' regiões';
+  }
+
+  function selectLevel(k) {
+    level = k;
+    store.set('level', k);
+    renderLevels();
+    renderBest();
   }
 
   function selectMode(m) {
@@ -353,7 +382,7 @@
   async function share() {
     const r = state && state.result;
     const text = r
-      ? `Encontrei os 20 distritos e regiões de Portugal em ${fmtTime(r.time)} com ${r.errors} erros ${'★'.repeat(r.stars)} — Viriato Heritage`
+      ? `Encontrei as ${TOTAL} ${LEVEL_INFO[level].unit} de Portugal em ${fmtTime(r.time)} com ${r.errors} erros ${'★'.repeat(r.stars)} — Viriato Heritage`
       : 'Viriato Heritage — conheces o mapa de Portugal?';
     const url = location.href.split('#')[0];
     try {
@@ -370,7 +399,11 @@
   }
 
   // ---------- Ligações ----------
-  buildMap();
+  map.addEventListener('click', e => {
+    const id = e.target.dataset && e.target.dataset.id;
+    if (id) onTap(id);
+  });
+  renderLevels();
   selectMode(mode);
   updateSoundBtn();
 
