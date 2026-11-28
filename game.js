@@ -80,7 +80,7 @@
       const t = document.createElementNS(SVGNS, 'text');
       t.setAttribute('x', isInset ? b.x + b.width / 2 : r.lx);
       t.setAttribute('y', isInset ? b.y + b.height + 8 : r.ly);
-      t.setAttribute('class', 'region-label' + (b.width < 40 && !isInset ? ' small' : ''));
+      t.setAttribute('class', 'region-label' + (!isInset && (b.width < 40 || TOTAL > 20) ? ' small' : ''));
       t.textContent = r.short || r.name;
       t.style.display = 'none';
       gLabels.appendChild(t);
