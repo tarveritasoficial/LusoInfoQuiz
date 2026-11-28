@@ -1,4 +1,6 @@
-# Uso: build_map.py <geojson> <tipo: ne|nuts> <-> <chave> <título> <saida.js> [ilhas-natural-earth.geojson]
+# Uso: build_map.py <geojson> <tipo: ne|nuts|caop:<código distrito>> <-> <chave> <título> <saida.js> [ilhas-natural-earth.geojson]
+# caop:11 gera os concelhos do distrito 11 (Lisboa) a partir de ContinenteConcelhos.geojson (CAOP, EPSG:4258),
+# enquadrados para ocupar todo o mapa.
 # O 7.º argumento (opcional) substitui os Açores e a Madeira pelos contornos do Natural Earth:
 # o Nuts2json corta o arquipélago dos Açores (só traz São Miguel e Santa Maria).
 import json, math, sys
@@ -12,12 +14,20 @@ SHORT = {
   'Viseu Dão Lafões': 'Viseu Dão Lafões', 'Oeste e Vale do Tejo': 'Oeste e V. Tejo',
   'Península de Setúbal': 'Pen. Setúbal', 'Região de Coimbra': 'R. Coimbra', 'Região de Leiria': 'R. Leiria',
   'Região de Aveiro': 'R. Aveiro', 'Alentejo Litoral': 'Alentejo Litoral',
+  'Sobral de Monte Agraço': 'Sobral M. Agraço', 'Vila Franca de Xira': 'V. F. Xira',
 }
+
+SMALL_WORDS = {'de', 'da', 'do', 'das', 'dos', 'e'}
+def title_pt(s):
+    return ' '.join(w if i and w in SMALL_WORDS else w.capitalize() for i, w in enumerate(s.lower().split()))
 
 feats = []
 for f in d['features']:
     p = f['properties']
-    if kind == 'ne':
+    if kind.startswith('caop:'):
+        if not p['DICO'].startswith(kind[5:]): continue
+        name = title_pt(p['Concelho'])
+    elif kind == 'ne':
         if p.get('adm0_a3') != 'PRT': continue
         name = p['name']
     else:
@@ -55,6 +65,10 @@ def proj_factory(lon0, lat0, lon1, lat1, x0, y0, w, h):
     return lambda lon, lat: (ox + (lon-lon0)*k*s, oy + (lat1-lat)*s)
 
 main = proj_factory(-9.55, 36.95, -6.15, 42.17, 125, 10, 268, 580)
+if kind.startswith('caop:'):
+    allc = [c for _, g in feats for poly in polys(g) for c in poly[0]]
+    lons = [c[0] for c in allc]; lats = [c[1] for c in allc]
+    main = proj_factory(min(lons), min(lats), max(lons), max(lats), 10, 10, 380, 580)
 az = proj_factory(-31.35, 36.9, -24.95, 39.8, 8, 40, 116, 100)
 md = proj_factory(-17.35, 32.35, -16.2, 33.15, 22, 205, 88, 80)
 
@@ -107,7 +121,7 @@ for name, g in feats:
 
 regions.sort(key=lambda r: r['name'])
 meta = {'title': title, 'viewBox': '0 0 400 600', 'regions': regions}
-src_note = 'Natural Earth (domínio público)' if kind == 'ne' else 'Eurostat GISCO NUTS 2024 via eurostat/Nuts2json (© EuroGeographics)'
+src_note = 'Natural Earth (domínio público)' if kind == 'ne' else 'CAOP, Direção-Geral do Território, via nmota/caop_GeoJSON' if kind.startswith('caop') else 'Eurostat GISCO NUTS 2024 via eurostat/Nuts2json (© EuroGeographics)'
 js = f'// Gerado por tools/build_map.py — fonte: {src_note}\n'
 js += 'window.LEVELS = window.LEVELS || {};\n'
 js += f'window.LEVELS[{json.dumps(key)}] = ' + json.dumps(meta, ensure_ascii=False) + ';\n'
