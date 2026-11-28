@@ -22,7 +22,9 @@
           <svg viewBox="0 0 64 64"><use href="#shield"/></svg>
         </div>
         <h1>Viriato<span>Heritage</span></h1>
-        <p class="lead">Conheces o mapa de Portugal?<br>Encontra os <strong>18 distritos</strong> e as <strong>2 regiões autónomas</strong>.</p>
+        <p class="lead">Conheces o mapa de Portugal?<br>Encontra <span id="lead-what"></span>.</p>
+
+        <div id="levels" class="levels" role="radiogroup" aria-label="Mapa"></div>
 
         <div class="modes" role="radiogroup" aria-label="Modo de jogo">
           <button class="mode active" data-mode="classic" role="radio" aria-checked="true">
@@ -106,7 +108,10 @@
     </defs>
   </svg>
 
-  <script src="regions.js"></script>
+  <script src="maps/distritos.js"></script>
+  <script src="maps/nuts1.js"></script>
+  <script src="maps/nuts2.js"></script>
+  <script src="maps/nuts3.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

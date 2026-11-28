@@ -1,8 +1,19 @@
 # ViriatoHeritage
 
-Jogo mobile para aprender o mapa de Portugal: aparece o nome de um dos **18 distritos** ou das **2 regiões autónomas** (Açores e Madeira) e tens de tocar no sítio certo até os encontrar todos.
+Jogo mobile para aprender o mapa de Portugal: aparece o nome de uma região e tens de tocar no sítio certo até as encontrar todas.
 
 **Jogar:** https://tarveritasoficial.github.io/ViriatoHeritage/
+
+## Mapas
+
+| Mapa | Regiões |
+|------|---------|
+| **Distritos** | 18 distritos + 2 regiões autónomas (Açores e Madeira) |
+| **NUTS I** | 3 regiões: Continente, Açores, Madeira |
+| **NUTS II** | 9 regiões: Norte, Centro, Oeste e Vale do Tejo, Grande Lisboa, Península de Setúbal, Alentejo, Algarve, Açores, Madeira |
+| **NUTS III** | 26 sub-regiões, de Alto Minho ao Algarve, mais Açores e Madeira |
+
+As NUTS seguem a divisão de 2024 (Regulamento (UE) 2023/674 da Comissão).
 
 ## Modos
 
@@ -28,7 +39,8 @@ No fim recebes 1 a 3 estrelas, o tempo, a precisão e a lista das regiões a rev
 index.html            ecrãs (início, jogo, fim)
 style.css             estilos
 game.js               lógica do jogo
-regions.js            contornos SVG das 20 regiões (gerados)
+maps/*.js             contornos SVG de cada mapa (gerados)
+tools/build_map.py    gera os ficheiros de maps/ a partir de GeoJSON
 sw.js                 service worker (offline)
 manifest.webmanifest  instalação como app
 .github/workflows/pages.yml  publicação automática no GitHub Pages
@@ -48,4 +60,11 @@ Se o primeiro deploy falhar, vai a **Settings → Pages** e, em *Build and deplo
 
 ## Dados do mapa
 
-Contornos dos distritos de [Natural Earth](https://www.naturalearthdata.com/) (`ne_10m_admin_1_states_provinces`, domínio público), projetados e simplificados para SVG.
+- Distritos: [Natural Earth](https://www.naturalearthdata.com/) (`ne_10m_admin_1_states_provinces`, domínio público).
+- NUTS: Eurostat GISCO, NUTS 2024 a 1:3 milhões, via [eurostat/Nuts2json](https://github.com/eurostat/Nuts2json) (© EuroGeographics para os limites administrativos). Os Açores e a Madeira usam sempre o contorno do Natural Earth, porque o Nuts2json não traz o arquipélago dos Açores completo.
+
+Para regenerar um mapa:
+
+```
+python3 tools/build_map.py nutsrg_1.json nuts - nuts1 "NUTS I" maps/nuts1.js ne_10m_admin_1_states_provinces.geojson
+```

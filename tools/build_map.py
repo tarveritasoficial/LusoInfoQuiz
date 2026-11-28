@@ -1,0 +1,115 @@
+# Uso: build_map.py <geojson> <tipo: ne|nuts> <-> <chave> <título> <saida.js> [ilhas-natural-earth.geojson]
+# O 7.º argumento (opcional) substitui os Açores e a Madeira pelos contornos do Natural Earth:
+# o Nuts2json corta o arquipélago dos Açores (só traz São Miguel e Santa Maria).
+import json, math, sys
+src, kind, nlen, key, title, out = sys.argv[1:7]
+islands_src = sys.argv[7] if len(sys.argv) > 7 else None
+d = json.load(open(src))
+
+SHORT = {
+  'Área Metropolitana do Porto': 'AM Porto', 'Beiras e Serra da Estrela': 'Beiras e S. Estrela',
+  'Terras de Trás-os-Montes': 'Trás-os-Montes', 'Alto Tâmega e Barroso': 'Alto Tâmega',
+  'Viseu Dão Lafões': 'Viseu Dão Lafões', 'Oeste e Vale do Tejo': 'Oeste e V. Tejo',
+  'Península de Setúbal': 'Pen. Setúbal', 'Região de Coimbra': 'R. Coimbra', 'Região de Leiria': 'R. Leiria',
+  'Região de Aveiro': 'R. Aveiro', 'Alentejo Litoral': 'Alentejo Litoral',
+}
+
+feats = []
+for f in d['features']:
+    p = f['properties']
+    if kind == 'ne':
+        if p.get('adm0_a3') != 'PRT': continue
+        name = p['name']
+    else:
+        if not p['id'].startswith('PT'): continue
+        name = p['na']
+    if 'Açores' in name or name == 'Azores': name = 'Açores'
+    elif 'Madeira' in name: name = 'Madeira'
+    name = name.replace(' (PT)', '')
+    feats.append((name, f['geometry']))
+
+if islands_src:
+    isl = {f['properties']['name']: f['geometry'] for f in json.load(open(islands_src))['features']
+           if f['properties'].get('adm0_a3') == 'PRT' and f['properties']['name'] in ('Azores', 'Madeira')}
+    swap = {'Açores': isl['Azores'], 'Madeira': isl['Madeira']}
+    feats = [(n, swap.get(n, g)) for n, g in feats]
+
+def polys(g): return [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
+
+def dp(pts, eps):
+    if len(pts) < 3: return pts
+    a, b = pts[0], pts[-1]
+    dx, dy = b[0]-a[0], b[1]-a[1]; L = math.hypot(dx, dy)
+    imax, dmax = 0, 0
+    for i in range(1, len(pts)-1):
+        q = pts[i]
+        dd = abs(dy*q[0]-dx*q[1]+b[0]*a[1]-b[1]*a[0])/L if L > 1e-9 else math.hypot(q[0]-a[0], q[1]-a[1])
+        if dd > dmax: imax, dmax = i, dd
+    if dmax > eps: return dp(pts[:imax+1], eps)[:-1] + dp(pts[imax:], eps)
+    return [a, b]
+
+def proj_factory(lon0, lat0, lon1, lat1, x0, y0, w, h):
+    k = math.cos(math.radians((lat0+lat1)/2))
+    s = min(w/((lon1-lon0)*k), h/(lat1-lat0))
+    ox = x0 + (w - (lon1-lon0)*k*s)/2; oy = y0 + (h - (lat1-lat0)*s)/2
+    return lambda lon, lat: (ox + (lon-lon0)*k*s, oy + (lat1-lat)*s)
+
+main = proj_factory(-9.55, 36.95, -6.15, 42.17, 125, 10, 268, 580)
+az = proj_factory(-31.35, 36.9, -24.95, 39.8, 8, 40, 116, 100)
+md = proj_factory(-17.35, 32.35, -16.2, 33.15, 22, 205, 88, 80)
+
+def area_centroid(pts):
+    A = cx = cy = 0
+    for i in range(len(pts)):
+        x0, y0 = pts[i]; x1, y1 = pts[(i+1) % len(pts)]
+        c = x0*y1 - x1*y0; A += c; cx += (x0+x1)*c; cy += (y0+y1)*c
+    if abs(A) < 1e-9: return 0, pts[0]
+    return abs(A)/2, (cx/(3*A), cy/(3*A))
+
+def inside(pt, ring):
+    x, y = pt; c = False
+    for i in range(len(ring)):
+        x0, y0 = ring[i]; x1, y1 = ring[i-1]
+        if (y0 > y) != (y1 > y) and x < (x1-x0)*(y-y0)/(y1-y0)+x0: c = not c
+    return c
+
+def label_point(ring):
+    a, c = area_centroid(ring)
+    if inside(c, ring): return c
+    # procura na horizontal do centróide o segmento interior mais largo
+    xs = []
+    for i in range(len(ring)):
+        x0, y0 = ring[i]; x1, y1 = ring[i-1]
+        if (y0 > c[1]) != (y1 > c[1]): xs.append((x1-x0)*(c[1]-y0)/(y1-y0)+x0)
+    xs.sort()
+    best = max(((xs[i+1]-xs[i], (xs[i]+xs[i+1])/2) for i in range(0, len(xs)-1, 2)), default=(0, c[0]))
+    return (best[1], c[1])
+
+regions = []
+for name, g in feats:
+    if name == 'Açores': P, filt = az, None
+    elif name == 'Madeira': P, filt = md, (lambda ring: min(q[1] for q in ring) > 32.3)
+    else: P, filt = main, None
+    parts, biggest = [], (0, None)
+    for poly in polys(g):
+        if filt and not filt(poly[0]): continue
+        for ri, ring in enumerate(poly):
+            pts = dp([P(*q) for q in ring], 0.35)
+            if len(pts) < 3: continue
+            if ri == 0:
+                a, _ = area_centroid(pts)
+                if a > biggest[0]: biggest = (a, pts)
+            parts.append('M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + 'Z')
+    lx, ly = label_point(biggest[1])
+    r = {'id': name.lower().replace(' ', '-'), 'name': name, 'd': ''.join(parts), 'lx': round(lx, 1), 'ly': round(ly, 1)}
+    if name in SHORT and SHORT[name] != name: r['short'] = SHORT[name]
+    regions.append(r)
+
+regions.sort(key=lambda r: r['name'])
+meta = {'title': title, 'viewBox': '0 0 400 600', 'regions': regions}
+src_note = 'Natural Earth (domínio público)' if kind == 'ne' else 'Eurostat GISCO NUTS 2024 via eurostat/Nuts2json (© EuroGeographics)'
+js = f'// Gerado por tools/build_map.py — fonte: {src_note}\n'
+js += 'window.LEVELS = window.LEVELS || {};\n'
+js += f'window.LEVELS[{json.dumps(key)}] = ' + json.dumps(meta, ensure_ascii=False) + ';\n'
+open(out, 'w').write(js)
+print(key, len(regions), len(js))
