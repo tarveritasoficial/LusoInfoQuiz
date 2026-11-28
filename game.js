@@ -7,7 +7,8 @@
     distritos: { what: 'os <strong>18 distritos</strong> e as <strong>2 regiões autónomas</strong>', unit: 'distritos e regiões' },
     nuts1: { what: 'as <strong>3 regiões NUTS I</strong>: Continente, Açores e Madeira', unit: 'regiões NUTS I' },
     nuts2: { what: 'as <strong>9 regiões NUTS II</strong> (divisão de 2024)', unit: 'regiões NUTS II' },
-    nuts3: { what: 'as <strong>26 sub-regiões NUTS III</strong> (divisão de 2024)', unit: 'sub-regiões NUTS III' }
+    nuts3: { what: 'as <strong>26 sub-regiões NUTS III</strong> (divisão de 2024)', unit: 'sub-regiões NUTS III' },
+    'lisboa-concelhos': { what: 'os <strong>16 concelhos</strong> do distrito de Lisboa', unit: 'concelhos do distrito de Lisboa' }
   };
   let REGIONS = [], TOTAL = 0, byId = {};
   const INSETS = ['açores', 'madeira'];

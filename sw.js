@@ -1,6 +1,6 @@
 // Rede primeiro (sempre a versão mais recente online), cache como recurso offline.
-const CACHE = 'viriato-v4';
-const FILES = ['./', 'index.html', 'style.css', 'game.js', 'maps/distritos.js', 'maps/nuts1.js', 'maps/nuts2.js', 'maps/nuts3.js', 'icon.svg', 'manifest.webmanifest'];
+const CACHE = 'viriato-v5';
+const FILES = ['./', 'index.html', 'style.css', 'game.js', 'maps/distritos.js', 'maps/nuts1.js', 'maps/nuts2.js', 'maps/nuts3.js', 'maps/lisboa-concelhos.js', 'icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

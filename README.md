@@ -12,6 +12,7 @@ Jogo mobile para aprender o mapa de Portugal: aparece o nome de uma região e te
 | **NUTS I** | 3 regiões: Continente, Açores, Madeira |
 | **NUTS II** | 9 regiões: Norte, Centro, Oeste e Vale do Tejo, Grande Lisboa, Península de Setúbal, Alentejo, Algarve, Açores, Madeira |
 | **NUTS III** | 26 sub-regiões, de Alto Minho ao Algarve, mais Açores e Madeira |
+| **Concelhos de Lisboa** | 16 concelhos do distrito de Lisboa |
 
 As NUTS seguem a divisão de 2024 (Regulamento (UE) 2023/674 da Comissão).
 
@@ -61,6 +62,7 @@ Se o primeiro deploy falhar, vai a **Settings → Pages** e, em *Build and deplo
 ## Dados do mapa
 
 - Distritos: [Natural Earth](https://www.naturalearthdata.com/) (`ne_10m_admin_1_states_provinces`, domínio público).
+- Concelhos: [CAOP](https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop), Direção-Geral do Território, via [nmota/caop_GeoJSON](https://github.com/nmota/caop_GeoJSON) (ficheiro `geograficas/ContinenteConcelhos.geojson`; gerar com `caop:11`).
 - NUTS: Eurostat GISCO, NUTS 2024 a 1:3 milhões, via [eurostat/Nuts2json](https://github.com/eurostat/Nuts2json) (© EuroGeographics para os limites administrativos). Os Açores e a Madeira usam sempre o contorno do Natural Earth, porque o Nuts2json não traz o arquipélago dos Açores completo.
 
 Para regenerar um mapa:
