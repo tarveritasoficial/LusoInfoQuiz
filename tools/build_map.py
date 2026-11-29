@@ -1,14 +1,17 @@
 # Uso: build_map.py <geojson> <tipo: ne|nuts|caop:<código distrito>> <-> <chave> <título> <saida.js> [ilhas-natural-earth.geojson]
 # caop-ra gera os concelhos dos Açores ou da Madeira (CAOP geograficas/Açores|Madeira), com os
 #   grupos de ilhas dos Açores em caixas separadas para as ilhas não ficarem minúsculas.
+# caop-n3:PT111 gera os concelhos da NUTS III indicada (2024), segundo tools/concelhos_nuts3_2024.json.
 # caop:11 gera os concelhos do distrito 11 (Lisboa) a partir de ContinenteConcelhos.geojson (CAOP, EPSG:4258),
 # enquadrados para ocupar todo o mapa.
 # O 7.º argumento (opcional) substitui os Açores e a Madeira pelos contornos do Natural Earth:
 # o Nuts2json corta o arquipélago dos Açores (só traz São Miguel e Santa Maria).
-import json, math, sys
+import json, math, sys, os
 src, kind, nlen, key, title, out = sys.argv[1:7]
 islands_src = sys.argv[7] if len(sys.argv) > 7 else None
 d = json.load(open(src))
+N3MAP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'concelhos_nuts3_2024.json'))) if kind.startswith('caop-n3:') else {}
+IS_CONC = kind.startswith('caop:') or kind.startswith('caop-n3:')
 
 SHORT = {
   'Área Metropolitana do Porto': 'AM Porto', 'Beiras e Serra da Estrela': 'Beiras e S. Estrela',
@@ -35,7 +38,10 @@ for f in d['features']:
         name = name.replace(' de S. ', ' de São ')
         feats.append((name, f['geometry'], p.get('Dico') or p.get('DICO')))
         continue
-    if kind.startswith('caop:'):
+    if kind.startswith('caop-n3:'):
+        if N3MAP[p['DICO']]['nuts3'] != kind[8:]: continue
+        name = title_pt(p['Concelho'])
+    elif kind.startswith('caop:'):
         if not p['DICO'].startswith(kind[5:]): continue
         name = title_pt(p['Concelho'])
     elif kind == 'ne':
@@ -77,7 +83,7 @@ def proj_factory(lon0, lat0, lon1, lat1, x0, y0, w, h):
     return lambda lon, lat: (ox + (lon-lon0)*k*s, oy + (lat1-lat)*s)
 
 main = proj_factory(-9.55, 36.95, -6.15, 42.17, 125, 10, 268, 580)
-if kind.startswith('caop:'):
+if IS_CONC:
     allc = [c for _, g, _ in feats for poly in polys(g) for c in poly[0]]
     lons = [c[0] for c in allc]; lats = [c[1] for c in allc]
     main = proj_factory(min(lons), min(lats), max(lons), max(lats), 10, 10, 380, 580)

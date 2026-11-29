@@ -401,10 +401,17 @@
 
   function fillDistricts() {
     const sel = $('#district');
-    sel.replaceChildren(...CONC.map(c => {
-      const o = document.createElement('option');
-      o.value = c.key; o.textContent = `${c.ra ? 'R. A. ' : ''}${c.district} · ${c.count} concelhos`;
-      return o;
+    const groups = {};
+    for (const c of CONC) (groups[c.group || 'Distritos'] ||= []).push(c);
+    sel.replaceChildren(...Object.entries(groups).map(([name, list]) => {
+      const g = document.createElement('optgroup');
+      g.label = name === 'NUTS III' ? 'Por NUTS III (2024)' : name === 'Distritos' ? 'Por distrito' : name;
+      g.append(...list.map(c => {
+        const o = document.createElement('option');
+        o.value = c.key; o.textContent = `${c.ra ? 'R. A. ' : ''}${c.district} · ${c.count} concelhos`;
+        return o;
+      }));
+      return g;
     }));
     sel.addEventListener('change', () => selectLevel(sel.value));
   }
