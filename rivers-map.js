@@ -15,7 +15,7 @@ const rivers=[
 {id:'sado',name:'Sado',d:'M254 520 Q251 496 247 476 T241 454 Q237 436 231 423',tip:'Desagua no estuário de Setúbal.'},
 {id:'guadiana',name:'Guadiana',d:'M365 432 Q358 454 353 475 T343 503 Q333 527 317 548 Q306 560 287 566',tip:'Desagua junto a Vila Real de Santo António e faz fronteira com Espanha.'}
 ];
-let mode='classic',deck=[],idx=0,errors=0,correct=0,tries=0,seen=new Set(),missed=new Set(),start=0,locked=false,timer=null;
+let mode='classic',deck=[],idx=0,errors=0,correct=0,tries=0,seen=new Set(),missed=new Set(),start=0,locked=false,timer=null,transitionTimers=[];
 const land=window.LEVELS.distritos.regions.filter(r=>!['açores','madeira'].includes(r.id));
 const svg=$('river-map');
 function el(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,v);parent.append(n);return n;}
@@ -37,18 +37,21 @@ function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math
 function current(){return rivers.find(r=>r.id===deck[idx]);}
 function setPrompt(){tries=0;locked=false;$('prompt-label').textContent=mode==='explore'?'Explora o mapa':'Encontra o rio';$('prompt-name').textContent=mode==='explore'?'Toca num rio':current().name;$('hintline').textContent=mode==='explore'?'Toca nos rios para ver o nome e uma curiosidade.':'Toca diretamente no traçado do rio no mapa.';}
 function update(){const done=mode==='explore'?seen.size:idx;$('progress-text').textContent=done+'/'+rivers.length;$('errors').textContent=errors+' ✕';$('progress-bar').style.width=(done/rivers.length*100)+'%';}
-function begin(){clearInterval(timer);deck=shuffle(rivers.map(r=>r.id));idx=errors=correct=tries=0;seen=new Set();missed=new Set();start=Date.now();locked=false;draw();show('game');$('errors').style.visibility=mode==='explore'?'hidden':'';setPrompt();update();}
+function schedule(fn,ms){const id=setTimeout(()=>{transitionTimers=transitionTimers.filter(x=>x!==id);fn();},ms);transitionTimers.push(id);return id;}
+function clearTransitions(){transitionTimers.forEach(clearTimeout);transitionTimers=[];}
+function begin(){clearInterval(timer);clearTransitions();deck=shuffle(rivers.map(r=>r.id));idx=errors=correct=tries=0;seen=new Set();missed=new Set();start=Date.now();locked=false;draw();show('game');$('errors').style.visibility=mode==='explore'?'hidden':'';$('timer').style.visibility=mode==='explore'?'hidden':'';$('timer').textContent='0:00';if(mode!=='explore')timer=setInterval(()=>$('timer').textContent=Math.floor((Date.now()-start)/60000)+':'+String(Math.floor((Date.now()-start)/1000)%60).padStart(2,'0'),250);setPrompt();update();}
 function toast(msg,good=false){const t=$('toast');t.textContent=msg;t.className='toast show '+(good?'good':'bad');setTimeout(()=>t.classList.remove('show'),1250);}
 function tap(id){const r=rivers.find(x=>x.id===id);if(!r)return;
 if(mode==='explore'){seen.add(id);const label=svg.querySelector('[data-label="'+id+'"]');label.style.display='';const hit=svg.querySelector('.river-hit[data-id="'+id+'"]');hit.classList.add('done');$('prompt-label').textContent=r.name;$('prompt-name').textContent=r.tip;$('hintline').textContent='Continua a explorar o mapa.';update();return;}
 if(locked)return;
-if(id===current().id){correct++;locked=true;const hit=svg.querySelector('.river-hit[data-id="'+id+'"]');hit.classList.add('done');svg.querySelector('[data-label="'+id+'"]').style.display='';toast('✓ '+r.name,true);idx++;update();if(idx>=deck.length)setTimeout(end,700);else setTimeout(setPrompt,500);}
-else{errors++;tries++;toast(mode==='hard'?'✕ Errado':'✕ Não é esse rio. Tenta novamente.');update();if(tries>=(mode==='hard'?1:3)){locked=true;const target=current();missed.add(target.id);svg.querySelector('.river-hit[data-id="'+target.id+'"]').classList.add('revealed');svg.querySelector('[data-label="'+target.id+'"]').style.display='';$('prompt-label').textContent='Era este rio';$('prompt-name').textContent=target.name;$('hintline').textContent=target.tip;idx++;update();if(idx>=deck.length)setTimeout(end,1400);else setTimeout(setPrompt,1400);}}
+if(svg.querySelector('.river-hit[data-id="'+id+'"]').classList.contains('done')||svg.querySelector('.river-hit[data-id="'+id+'"]').classList.contains('revealed')){toast(r.name+' já identificado',true);return;}
+if(id===current().id){correct++;locked=true;const hit=svg.querySelector('.river-hit[data-id="'+id+'"]');hit.classList.add('done');svg.querySelector('[data-label="'+id+'"]').style.display='';toast('✓ '+r.name,true);idx++;update();if(idx>=deck.length)schedule(end,700);else schedule(setPrompt,500);}
+else{errors++;tries++;toast(mode==='hard'?'✕ Errado':'✕ Não é esse rio. Tenta novamente.');update();if(tries>=(mode==='hard'?1:3)){locked=true;const target=current();missed.add(target.id);svg.querySelector('.river-hit[data-id="'+target.id+'"]').classList.add('revealed');svg.querySelector('[data-label="'+target.id+'"]').style.display='';$('prompt-label').textContent='Era este rio';$('prompt-name').textContent=target.name;$('hintline').textContent=target.tip;idx++;update();if(idx>=deck.length)schedule(end,1400);else schedule(setPrompt,1400);}}
 }
-function end(){clearInterval(timer);show('end');const pct=Math.round(correct/rivers.length*100),stars=pct===100?3:pct>=75?2:1;$('stars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);$('end-title').textContent=pct===100?'Excelente, conheces os rios!':pct>=70?'Muito bem!':'Continua a praticar!';$('time').textContent=Math.floor((Date.now()-start)/60000)+':'+String(Math.floor((Date.now()-start)/1000)%60).padStart(2,'0');$('accuracy').textContent=pct+'%';$('mistakes').textContent=errors;$('missed').textContent=missed.size?'Rios para rever: '+rivers.filter(r=>missed.has(r.id)).map(r=>r.name).join(', '):'Acertaste todos os rios!';}
-$('play').onclick=begin;$('again').onclick=begin;$('quit').onclick=()=>{clearInterval(timer);show('start');};
+function end(){clearInterval(timer);clearTransitions();show('end');const pct=Math.round(correct/rivers.length*100),stars=pct===100?3:pct>=75?2:1;$('stars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);$('end-title').textContent=pct===100?'Excelente, conheces os rios!':pct>=70?'Muito bem!':'Continua a praticar!';$('time').textContent=Math.floor((Date.now()-start)/60000)+':'+String(Math.floor((Date.now()-start)/1000)%60).padStart(2,'0');$('accuracy').textContent=pct+'%';$('mistakes').textContent=errors;$('missed').textContent=missed.size?'Rios para rever: '+rivers.filter(r=>missed.has(r.id)).map(r=>r.name).join(', '):'Acertaste todos os rios!';}
+$('play').onclick=begin;$('again').onclick=begin;$('quit').onclick=()=>{clearInterval(timer);clearTransitions();show('start');};
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-checked',x===b?'true':'false');});});
 svg.addEventListener('click',e=>{const p=e.target.closest('[data-id]');if(p)tap(p.dataset.id);});
-$('sound').onclick=()=>toast('Som não disponível neste modo',true);
+
 draw();
 })();
