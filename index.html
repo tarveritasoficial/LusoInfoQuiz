@@ -15,106 +15,40 @@
 </head>
 <body>
   <div id="app">
-    <!-- Ecrã inicial -->
     <section id="screen-start" class="screen active">
       <div class="start-card">
-        <div class="crest" aria-hidden="true">
-          <svg viewBox="0 0 64 64"><use href="#shield"/></svg>
-        </div>
+        <div class="crest" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#shield"/></svg></div>
         <h1>LusoInfoQuiz</h1>
         <p class="lead">Conheces o mapa de Portugal?<br>Encontra <span id="lead-what"></span>.</p>
-
         <div id="levels" class="levels" role="radiogroup" aria-label="Mapa"></div>
         <select id="district" class="district" aria-label="Distrito" hidden></select>
-
         <div class="modes" role="radiogroup" aria-label="Modo de jogo">
-          <button class="mode active" data-mode="classic" role="radio" aria-checked="true">
-            <b>Clássico</b><small>3 tentativas por região</small>
-          </button>
-          <button class="mode" data-mode="hard" role="radio" aria-checked="false">
-            <b>Difícil</b><small>1 tentativa, sem ajudas</small>
-          </button>
-          <button class="mode" data-mode="explore" role="radio" aria-checked="false">
-            <b>Explorar</b><small>Toca e aprende</small>
-          </button>
+          <button class="mode active" data-mode="classic" role="radio" aria-checked="true"><b>Clássico</b><small>3 tentativas por região</small></button>
+          <button class="mode" data-mode="hard" role="radio" aria-checked="false"><b>Difícil</b><small>1 tentativa, sem ajudas</small></button>
+          <button class="mode" data-mode="explore" role="radio" aria-checked="false"><b>Explorar</b><small>Toca e aprende</small></button>
         </div>
-
         <button id="btn-play" class="btn primary">Jogar</button>
-        <a href="rivers.html" class="btn ghost" style="text-decoration:none">🌊 Quiz dos Rios de Portugal</a>
+        <a href="rivers-map.html" class="btn ghost" style="text-decoration:none">🌊 Rios de Portugal · Mapa interativo</a>
         <p id="best-line" class="best"></p>
       </div>
     </section>
-
-    <!-- Ecrã de jogo -->
     <section id="screen-game" class="screen">
       <header class="hud">
-        <button id="btn-quit" class="icon-btn" aria-label="Sair">
-          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="stats">
-          <span id="stat-progress">0/20</span>
-          <span id="stat-time">0:00</span>
-          <span id="stat-errors" class="err">0 ✕</span>
-        </div>
-        <button id="btn-sound" class="icon-btn" aria-label="Som">
-          <svg viewBox="0 0 24 24"><path id="sound-icon" d="M4 9h4l5-4v14l-5-4H4z M16 9a4 4 0 010 6 M18.5 6.5a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+        <button id="btn-quit" class="icon-btn" aria-label="Sair"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="stats"><span id="stat-progress">0/20</span><span id="stat-time">0:00</span><span id="stat-errors" class="err">0 ✕</span></div>
+        <button id="btn-sound" class="icon-btn" aria-label="Som"><svg viewBox="0 0 24 24"><path id="sound-icon" d="M4 9h4l5-4v14l-5-4H4z M16 9a4 4 0 010 6 M18.5 6.5a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </header>
       <div class="progress"><div id="progress-bar"></div></div>
-
-      <div id="prompt" class="prompt">
-        <small id="prompt-label">Onde fica</small>
-        <strong id="prompt-name">—</strong>
-      </div>
-
-      <div class="map-wrap">
-        <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Mapa de Portugal"></svg>
-        <div id="toast" class="toast" aria-live="polite"></div>
-      </div>
+      <div id="prompt" class="prompt"><small id="prompt-label">Onde fica</small><strong id="prompt-name">—</strong></div>
+      <div class="map-wrap"><svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Mapa de Portugal"></svg><div id="toast" class="toast" aria-live="polite"></div></div>
     </section>
-
-    <!-- Ecrã final -->
     <section id="screen-end" class="screen">
-      <div class="start-card end">
-        <div id="stars" class="stars" aria-hidden="true"></div>
-        <h2 id="end-title">Muito bem!</h2>
-        <div class="results">
-          <div><b id="res-time">0:00</b><small>tempo</small></div>
-          <div><b id="res-acc">100%</b><small>precisão</small></div>
-          <div><b id="res-err">0</b><small>erros</small></div>
-        </div>
-        <p id="res-record" class="best"></p>
-        <div id="res-missed" class="missed"></div>
-        <button id="btn-again" class="btn primary">Jogar outra vez</button>
-        <div class="row">
-          <button id="btn-share" class="btn ghost">Partilhar</button>
-          <button id="btn-menu" class="btn ghost">Menu</button>
-        </div>
+      <div class="start-card end"><div id="stars" class="stars" aria-hidden="true"></div><h2 id="end-title">Muito bem!</h2>
+        <div class="results"><div><b id="res-time">0:00</b><small>tempo</small></div><div><b id="res-acc">100%</b><small>precisão</small></div><div><b id="res-err">0</b><small>erros</small></div></div>
+        <p id="res-record" class="best"></p><div id="res-missed" class="missed"></div><button id="btn-again" class="btn primary">Jogar outra vez</button><div class="row"><button id="btn-share" class="btn ghost">Partilhar</button><button id="btn-menu" class="btn ghost">Menu</button></div>
       </div>
     </section>
   </div>
-
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="shield" viewBox="0 0 64 64">
-        <path d="M32 4l24 8v18c0 15-10 25-24 30C18 55 8 45 8 30V12z" fill="#c8102e"/>
-        <path d="M32 10l18 6v14c0 11-7 19-18 23-11-4-18-12-18-23V16z" fill="#fff"/>
-        <g fill="#0d3b66">
-          <rect x="28" y="20" width="8" height="10" rx="2"/>
-          <rect x="19" y="31" width="8" height="10" rx="2"/>
-          <rect x="37" y="31" width="8" height="10" rx="2"/>
-          <rect x="28" y="31" width="8" height="10" rx="2"/>
-          <rect x="28" y="42" width="8" height="8" rx="2"/>
-        </g>
-      </symbol>
-    </defs>
-  </svg>
-
-  <script src="maps/distritos.js"></script>
-  <script src="maps/nuts1.js"></script>
-  <script src="maps/nuts2.js"></script>
-  <script src="maps/nuts3.js"></script>
-  <script src="maps/concelhos.js"></script>
-  <script src="game.js"></script>
-</body>
-</html>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="shield" viewBox="0 0 64 64"><path d="M32 4l24 8v18c0 15-10 25-24 30C18 55 8 45 8 30V12z" fill="#c8102e"/><path d="M32 10l18 6v14c0 11-7 19-18 23-11-4-18-12-18-23V16z" fill="#fff"/><g fill="#0d3b66"><rect x="28" y="20" width="8" height="10" rx="2"/><rect x="19" y="31" width="8" height="10" rx="2"/><rect x="37" y="31" width="8" height="10" rx="2"/><rect x="28" y="31" width="8" height="10" rx="2"/><rect x="28" y="42" width="8" height="8" rx="2"/></g></symbol></defs></svg>
+  <script src="maps/distritos.js"></script><script src="maps/nuts1.js"></script><script src="maps/nuts2.js"></script><script src="maps/nuts3.js"></script><script src="maps/concelhos.js"></script><script src="game.js"></script>
+</body></html>
