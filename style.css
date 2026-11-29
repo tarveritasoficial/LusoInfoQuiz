@@ -67,6 +67,14 @@ h2 { margin: 0; font-size: 1.8rem; }
 }
 .chip.active { background: var(--ink); color: var(--ocean); }
 
+.district {
+  font: inherit; font-weight: 700; font-size: 1rem; width: 100%; padding: 12px 14px; border-radius: 14px;
+  border: 2px solid var(--gold); background: var(--ocean-2); color: var(--ink); appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat;
+}
+.district[hidden] { display: none; }
+
 .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
 .mode {
   border: 2px solid transparent; background: var(--card); color: var(--ink);

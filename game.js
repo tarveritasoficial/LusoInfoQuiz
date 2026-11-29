@@ -2,14 +2,31 @@
   'use strict';
 
   const SVGNS = 'http://www.w3.org/2000/svg';
-  const LEVEL_KEYS = Object.keys(LEVELS);
+  const NATIONAL = ['distritos', 'nuts1', 'nuts2', 'nuts3'];
+  const CONC = window.CONCELHOS || [];          // [{key, district, prep, count}]
+  const concByKey = Object.fromEntries(CONC.map(c => [c.key, c]));
   const LEVEL_INFO = {
     distritos: { what: 'os <strong>18 distritos</strong> e as <strong>2 regiões autónomas</strong>', unit: 'distritos e regiões' },
     nuts1: { what: 'as <strong>3 regiões NUTS I</strong>: Continente, Açores e Madeira', unit: 'regiões NUTS I' },
     nuts2: { what: 'as <strong>9 regiões NUTS II</strong> (divisão de 2024)', unit: 'regiões NUTS II' },
-    nuts3: { what: 'as <strong>26 sub-regiões NUTS III</strong> (divisão de 2024)', unit: 'sub-regiões NUTS III' },
-    'lisboa-concelhos': { what: 'os <strong>16 concelhos</strong> do distrito de Lisboa', unit: 'concelhos do distrito de Lisboa' }
+    nuts3: { what: 'as <strong>26 sub-regiões NUTS III</strong> (divisão de 2024)', unit: 'sub-regiões NUTS III' }
   };
+  function infoFor(k) {
+    if (LEVEL_INFO[k]) return LEVEL_INFO[k];
+    const c = concByKey[k];
+    return { what: `os <strong>${c.count} concelhos</strong> do distrito ${c.prep} ${c.district}`, unit: `concelhos do distrito ${c.prep} ${c.district}` };
+  }
+
+  // Os mapas de concelhos só são carregados quando escolhidos.
+  function loadLevel(k) {
+    if (LEVELS[k]) return Promise.resolve();
+    return new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = 'maps/' + k + '.js';
+      s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  }
   let REGIONS = [], TOTAL = 0, byId = {};
   const INSETS = ['açores', 'madeira'];
 
@@ -24,7 +41,8 @@
 
   let mode = store.get('mode', 'classic');
   let level = store.get('level', 'distritos');
-  if (!LEVELS[level]) level = 'distritos';
+  if (!LEVELS[level] && !concByKey[level]) level = 'distritos';
+  let lastConc = concByKey[level] ? level : store.get('lastConc', CONC[0] && CONC[0].key);
   let soundOn = store.get('sound', true);
   let state = null;
   let timerId = null;
@@ -179,7 +197,8 @@
     return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   }
 
-  function startGame() {
+  async function startGame() {
+    try { await loadLevel(level); } catch { toast('Sem ligação para carregar o mapa', 'bad'); return; }
     buildMap();
     resetMap();
     state = {
@@ -350,21 +369,38 @@
 
   function renderLevels() {
     const box = $('#levels');
-    box.replaceChildren(...LEVEL_KEYS.map(k => {
+    const isConc = !!concByKey[level];
+    const chips = NATIONAL.map(k => [k, LEVELS[k].title, k === level]);
+    if (CONC.length) chips.push([lastConc, 'Concelhos', isConc]);
+    box.replaceChildren(...chips.map(([k, title, on]) => {
       const b = document.createElement('button');
-      b.className = 'chip' + (k === level ? ' active' : '');
+      b.className = 'chip' + (on ? ' active' : '');
       b.setAttribute('role', 'radio');
-      b.setAttribute('aria-checked', k === level);
-      b.textContent = LEVELS[k].title;
+      b.setAttribute('aria-checked', on);
+      b.textContent = title;
       b.addEventListener('click', () => selectLevel(k));
       return b;
     }));
-    $('#lead-what').innerHTML = (LEVEL_INFO[level] || {}).what || LEVELS[level].regions.length + ' regiões';
+    const sel = $('#district');
+    sel.hidden = !isConc;
+    if (isConc) sel.value = level;
+    $('#lead-what').innerHTML = infoFor(level).what;
+  }
+
+  function fillDistricts() {
+    const sel = $('#district');
+    sel.replaceChildren(...CONC.map(c => {
+      const o = document.createElement('option');
+      o.value = c.key; o.textContent = `${c.district} · ${c.count} concelhos`;
+      return o;
+    }));
+    sel.addEventListener('change', () => selectLevel(sel.value));
   }
 
   function selectLevel(k) {
     level = k;
     store.set('level', k);
+    if (concByKey[k]) { lastConc = k; store.set('lastConc', k); loadLevel(k).catch(() => {}); }
     renderLevels();
     renderBest();
   }
@@ -383,7 +419,7 @@
   async function share() {
     const r = state && state.result;
     const text = r
-      ? `Encontrei as ${TOTAL} ${LEVEL_INFO[level].unit} de Portugal em ${fmtTime(r.time)} com ${r.errors} erros ${'★'.repeat(r.stars)} — Viriato Heritage`
+      ? `Encontrei as ${TOTAL} ${infoFor(level).unit} de Portugal em ${fmtTime(r.time)} com ${r.errors} erros ${'★'.repeat(r.stars)} — Viriato Heritage`
       : 'Viriato Heritage — conheces o mapa de Portugal?';
     const url = location.href.split('#')[0];
     try {
@@ -404,6 +440,7 @@
     const id = e.target.dataset && e.target.dataset.id;
     if (id) onTap(id);
   });
+  fillDistricts();
   renderLevels();
   selectMode(mode);
   updateSoundBtn();
