@@ -16,7 +16,8 @@ for code, (name, slug, prep) in DISTRICTS.items():
     if not os.path.exists(f): continue
     n = open(f).read().count('"id":')
     items.append({'key': slug + '-concelhos', 'district': name, 'prep': prep, 'count': n})
-items.sort(key=lambda x: x['district'])
+import unicodedata
+items.sort(key=lambda x: unicodedata.normalize('NFD', x['district']).encode('ascii', 'ignore').decode())
 open(os.path.join(root, 'maps', 'concelhos.js'), 'w').write(
     '// Gerado por tools/build_index.py — mapas de concelhos disponíveis (carregados a pedido)\n'
     'window.CONCELHOS = ' + json.dumps(items, ensure_ascii=False) + ';\n')
