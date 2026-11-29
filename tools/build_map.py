@@ -124,8 +124,7 @@ for name, g in feats:
     elif kind.startswith('caop:') and len(name) > 15:
         # "Vila Nova de Gaia" -> "V. N. Gaia": iniciais exceto a última palavra
         w = [x for x in name.split() if x not in SMALL_WORDS]
-        if len(w) == 1: w = name.split()
-        r['short'] = ' '.join(x[0] + '.' for x in w[:-1]) + ' ' + w[-1]
+        if len(w) > 1: r['short'] = ' '.join(x[0] + '.' for x in w[:-1]) + ' ' + w[-1]
     regions.append(r)
 
 import unicodedata
