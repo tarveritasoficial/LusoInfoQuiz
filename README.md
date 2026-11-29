@@ -13,7 +13,7 @@ Jogo mobile para aprender o mapa de Portugal: aparece o nome de uma região e te
 | **NUTS II** | 9 regiões: Norte, Centro, Oeste e Vale do Tejo, Grande Lisboa, Península de Setúbal, Alentejo, Algarve, Açores, Madeira |
 | **NUTS III** | 26 sub-regiões, de Alto Minho ao Algarve, mais Açores e Madeira |
 | **Concelhos** | 18 distritos e 2 regiões autónomas, 308 concelhos: Aveiro (19), Beja (14), Braga (14), Bragança (12), Castelo Branco (11), Coimbra (17), Évora (14), Faro (16), Guarda (14), Leiria (16), Lisboa (16), Portalegre (15), Porto (18), Santarém (21), Setúbal (13), Viana do Castelo (10), Vila Real (14), Viseu (24), Açores (19), Madeira (11) |
-| **Concelhos por NUTS III** | 6 sub-regiões do continente: Alto Minho (10), Alto Tâmega e Barroso (6), Área Metropolitana do Porto (17), Ave (8), Cávado (6), Tâmega e Sousa (11) |
+| **Concelhos por NUTS III** | 7 sub-regiões do continente: Alto Minho (10), Alto Tâmega e Barroso (6), Área Metropolitana do Porto (17), Ave (8), Cávado (6), Douro (19), Tâmega e Sousa (11) |
 
 As NUTS seguem a divisão de 2024 (Regulamento (UE) 2023/674 da Comissão).
 
