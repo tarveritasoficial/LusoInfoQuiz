@@ -1,7 +1,7 @@
 {
   "name": "LusoInfoQuiz",
   "short_name": "LusoInfoQuiz",
-  "description": "Encontra no mapa os 18 distritos de Portugal e as regiões autónomas.",
+  "description": "Jogos de geografia de Portugal: distritos, concelhos, regiões e rios.",
   "lang": "pt-PT",
   "start_url": "./",
   "scope": "./",
