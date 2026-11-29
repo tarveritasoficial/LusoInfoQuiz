@@ -149,6 +149,8 @@ h2 { margin: 0; font-size: 1.8rem; }
 .inset-frame { fill: rgba(255,255,255,.05); stroke: rgba(255,255,255,.35); stroke-width: 1; stroke-dasharray: 4 3; cursor: pointer; }
 .inset-frame.done { fill: rgba(42,157,92,.18); stroke: var(--ok); stroke-dasharray: none; }
 .inset-frame.revealed { fill: rgba(233,162,59,.18); stroke: var(--revealed); stroke-dasharray: none; }
+.group-frame { fill: rgba(255,255,255,.04); stroke: rgba(255,255,255,.3); stroke-width: 1; stroke-dasharray: 4 3; pointer-events: none; }
+.group-label { font-size: 10px; font-weight: 700; fill: var(--muted); letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
 .region-label { font-size: 9px; font-weight: 700; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: 2.5px; pointer-events: none; text-anchor: middle; dominant-baseline: middle; }
 .region-label.small { font-size: 7px; }
 

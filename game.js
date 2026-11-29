@@ -14,7 +14,8 @@
   function infoFor(k) {
     if (LEVEL_INFO[k]) return LEVEL_INFO[k];
     const c = concByKey[k];
-    return { what: `os <strong>${c.count} concelhos</strong> do distrito ${c.prep} ${c.district}`, unit: `concelhos do distrito ${c.prep} ${c.district}` };
+    const where = c.label || `do distrito ${c.prep} ${c.district}`;
+    return { what: `os <strong>${c.count} concelhos</strong> ${where}`, unit: `concelhos ${where}` };
   }
 
   // Os mapas de concelhos só são carregados quando escolhidos.
@@ -67,6 +68,17 @@
     const gRegions = document.createElementNS(SVGNS, 'g');
     const gLabels = document.createElementNS(SVGNS, 'g');
     map.append(gFrames, gRegions, gLabels);
+
+    // Caixas decorativas (ex.: grupos de ilhas dos Açores)
+    for (const d of L.decor || []) {
+      const r = document.createElementNS(SVGNS, 'rect');
+      r.setAttribute('x', d.x); r.setAttribute('y', d.y); r.setAttribute('width', d.w); r.setAttribute('height', d.h);
+      r.setAttribute('rx', 10); r.setAttribute('class', 'group-frame');
+      const t = document.createElementNS(SVGNS, 'text');
+      t.setAttribute('x', d.x + 4); t.setAttribute('y', d.y - 6); t.setAttribute('class', 'group-label');
+      t.textContent = d.label;
+      gFrames.append(r, t);
+    }
 
     for (const r of REGIONS) {
       const p = document.createElementNS(SVGNS, 'path');
@@ -391,7 +403,7 @@
     const sel = $('#district');
     sel.replaceChildren(...CONC.map(c => {
       const o = document.createElement('option');
-      o.value = c.key; o.textContent = `${c.district} · ${c.count} concelhos`;
+      o.value = c.key; o.textContent = `${c.ra ? 'R. A. ' : ''}${c.district} · ${c.count} concelhos`;
       return o;
     }));
     sel.addEventListener('change', () => selectLevel(sel.value));

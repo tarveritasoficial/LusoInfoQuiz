@@ -1,4 +1,6 @@
 # Uso: build_map.py <geojson> <tipo: ne|nuts|caop:<código distrito>> <-> <chave> <título> <saida.js> [ilhas-natural-earth.geojson]
+# caop-ra gera os concelhos dos Açores ou da Madeira (CAOP geograficas/Açores|Madeira), com os
+#   grupos de ilhas dos Açores em caixas separadas para as ilhas não ficarem minúsculas.
 # caop:11 gera os concelhos do distrito 11 (Lisboa) a partir de ContinenteConcelhos.geojson (CAOP, EPSG:4258),
 # enquadrados para ocupar todo o mapa.
 # O 7.º argumento (opcional) substitui os Açores e a Madeira pelos contornos do Natural Earth:
@@ -27,6 +29,12 @@ def title_pt(s):
 feats = []
 for f in d['features']:
     p = f['properties']
+    if kind == 'caop-ra':
+        name = (p.get('MUNICIPIO') or p.get('Municipio')).strip()
+        if name.isupper(): name = title_pt(name)
+        name = name.replace(' de S. ', ' de São ')
+        feats.append((name, f['geometry'], p.get('Dico') or p.get('DICO')))
+        continue
     if kind.startswith('caop:'):
         if not p['DICO'].startswith(kind[5:]): continue
         name = title_pt(p['Concelho'])
@@ -36,17 +44,17 @@ for f in d['features']:
     else:
         if not p['id'].startswith('PT'): continue
         name = p['na']
-    if kind.startswith('caop:'): pass
+    if kind.startswith('caop'): pass
     elif 'Açores' in name or name == 'Azores': name = 'Açores'
     elif 'Madeira' in name: name = 'Madeira'
     name = name.replace(' (PT)', '')
-    feats.append((name, f['geometry']))
+    feats.append((name, f['geometry'], None))
 
 if islands_src:
     isl = {f['properties']['name']: f['geometry'] for f in json.load(open(islands_src))['features']
            if f['properties'].get('adm0_a3') == 'PRT' and f['properties']['name'] in ('Azores', 'Madeira')}
     swap = {'Açores': isl['Azores'], 'Madeira': isl['Madeira']}
-    feats = [(n, swap.get(n, g)) for n, g in feats]
+    feats = [(n, swap.get(n, g), c) for n, g, c in feats]
 
 def polys(g): return [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
 
@@ -70,11 +78,33 @@ def proj_factory(lon0, lat0, lon1, lat1, x0, y0, w, h):
 
 main = proj_factory(-9.55, 36.95, -6.15, 42.17, 125, 10, 268, 580)
 if kind.startswith('caop:'):
-    allc = [c for _, g in feats for poly in polys(g) for c in poly[0]]
+    allc = [c for _, g, _ in feats for poly in polys(g) for c in poly[0]]
     lons = [c[0] for c in allc]; lats = [c[1] for c in allc]
     main = proj_factory(min(lons), min(lats), max(lons), max(lats), 10, 10, 380, 580)
 az = proj_factory(-31.35, 36.9, -24.95, 39.8, 8, 40, 116, 100)
 md = proj_factory(-17.35, 32.35, -16.2, 33.15, 22, 205, 88, 80)
+
+# Painéis: (prefixos de código, caixa x, y, w, h, rótulo)
+PANELS = {
+  'acores': [(('48', '49'), 10, 30, 150, 180, 'Grupo Ocidental'),
+             (('43', '44', '45', '46', '47'), 10, 238, 380, 200, 'Grupo Central'),
+             (('42',), 10, 466, 280, 124, 'São Miguel'),
+             (('41',), 296, 466, 94, 124, 'Sta. Maria')],
+  'madeira': [(('31', '32'), 10, 10, 380, 580, None)],
+}
+decor = []
+ra_proj = {}
+if kind == 'caop-ra':
+    which = 'acores' if any(c.startswith('4') for _, _, c in feats) else 'madeira'
+    for prefixes, x, y, w, h, label in PANELS[which]:
+        pts = [q for n, g, c in feats if c[:2] in prefixes for poly in polys(g) for q in poly[0] if q[1] > 32.3]
+        lons = [q[0] for q in pts]; lats = [q[1] for q in pts]
+        P = proj_factory(min(lons), min(lats), max(lons), max(lats), x + 12, y + 12, w - 24, h - 24)
+        for pr in prefixes: ra_proj[pr] = P
+        if label:
+            xs, ys = zip(*[P(*q) for q in pts])
+            decor.append({'x': round(min(xs) - 12, 1), 'y': round(min(ys) - 12, 1), 'w': round(max(xs) - min(xs) + 24, 1),
+                          'h': round(max(ys) - min(ys) + 24, 1), 'label': label})
 
 def area_centroid(pts):
     A = cx = cy = 0
@@ -104,8 +134,9 @@ def label_point(ring):
     return (best[1], c[1])
 
 regions = []
-for name, g in feats:
-    if name == 'Açores': P, filt = az, None
+for name, g, code in feats:
+    if kind == 'caop-ra': P, filt = ra_proj[code[:2]], (lambda ring: min(q[1] for q in ring) > 32.3)
+    elif name == 'Açores': P, filt = az, None
     elif name == 'Madeira': P, filt = md, (lambda ring: min(q[1] for q in ring) > 32.3)
     else: P, filt = main, None
     parts, biggest = [], (0, None)
@@ -121,7 +152,7 @@ for name, g in feats:
     lx, ly = label_point(biggest[1])
     r = {'id': name.lower().replace(' ', '-'), 'name': name, 'd': ''.join(parts), 'lx': round(lx, 1), 'ly': round(ly, 1)}
     if name in SHORT and SHORT[name] != name: r['short'] = SHORT[name]
-    elif kind.startswith('caop:') and len(name) > 15:
+    elif kind.startswith('caop') and len(name) > 15:
         # "Vila Nova de Gaia" -> "V. N. Gaia": iniciais exceto a última palavra
         w = [x for x in name.split() if x not in SMALL_WORDS]
         if len(w) > 1: r['short'] = ' '.join(x[0] + '.' for x in w[:-1]) + ' ' + w[-1]
@@ -130,6 +161,7 @@ for name, g in feats:
 import unicodedata
 regions.sort(key=lambda r: unicodedata.normalize('NFD', r['name']).encode('ascii', 'ignore').decode().lower())
 meta = {'title': title, 'viewBox': '0 0 400 600', 'regions': regions}
+if decor: meta['decor'] = decor
 src_note = 'Natural Earth (domínio público)' if kind == 'ne' else 'CAOP, Direção-Geral do Território, via nmota/caop_GeoJSON' if kind.startswith('caop') else 'Eurostat GISCO NUTS 2024 via eurostat/Nuts2json (© EuroGeographics)'
 js = f'// Gerado por tools/build_map.py — fonte: {src_note}\n'
 js += 'window.LEVELS = window.LEVELS || {};\n'
