@@ -90,14 +90,19 @@ PANELS = {
              (('43', '44', '45', '46', '47'), 10, 238, 380, 200, 'Grupo Central'),
              (('42',), 10, 466, 280, 124, 'São Miguel'),
              (('41',), 296, 466, 94, 124, 'Sta. Maria')],
-  'madeira': [(('31', '32'), 10, 10, 380, 580, None)],
+  'madeira': [(('32',), 240, 40, 150, 150, None),
+              (('31',), 10, 220, 380, 300, None)],
 }
+# Ilhas Selvagens (lat < 32.3) e Desertas (a sudeste da Madeira) ficam de fora: desabitadas e afastadas.
+def keep_ring(ring):
+    lo = [q[0] for q in ring]; la = [q[1] for q in ring]
+    return min(la) > 32.3 and not (min(lo) > -16.62 and max(la) < 32.6)
 decor = []
 ra_proj = {}
 if kind == 'caop-ra':
     which = 'acores' if any(c.startswith('4') for _, _, c in feats) else 'madeira'
     for prefixes, x, y, w, h, label in PANELS[which]:
-        pts = [q for n, g, c in feats if c[:2] in prefixes for poly in polys(g) for q in poly[0] if q[1] > 32.3]
+        pts = [q for n, g, c in feats if c[:2] in prefixes for poly in polys(g) if keep_ring(poly[0]) for q in poly[0]]
         lons = [q[0] for q in pts]; lats = [q[1] for q in pts]
         P = proj_factory(min(lons), min(lats), max(lons), max(lats), x + 12, y + 12, w - 24, h - 24)
         for pr in prefixes: ra_proj[pr] = P
@@ -135,7 +140,7 @@ def label_point(ring):
 
 regions = []
 for name, g, code in feats:
-    if kind == 'caop-ra': P, filt = ra_proj[code[:2]], (lambda ring: min(q[1] for q in ring) > 32.3)
+    if kind == 'caop-ra': P, filt = ra_proj[code[:2]], keep_ring
     elif name == 'Açores': P, filt = az, None
     elif name == 'Madeira': P, filt = md, (lambda ring: min(q[1] for q in ring) > 32.3)
     else: P, filt = main, None
