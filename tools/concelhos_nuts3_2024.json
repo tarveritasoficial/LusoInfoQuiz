@@ -1,0 +1,1670 @@
+{
+"0101": {
+"antiga": "REGIÃO DE AVEIRO",
+"concelho": "ÁGUEDA",
+"nome": "Região de Aveiro",
+"nuts3": "PT191"
+},
+"0102": {
+"antiga": "REGIÃO DE AVEIRO",
+"concelho": "ALBERGARIA-A-VELHA",
+"nome": "Região de Aveiro",
+"nuts3": "PT191"
+},
+"0103": {
+"antiga": "REGIÃO DE AVEIRO",
+"concelho": "ANADIA",
+"nome": "Região de Aveiro",
+"nuts3": "PT191"
+},
+"0104": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "AROUCA",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"0105": {
+"antiga": "REGIÃO DE AVEIRO",
+"concelho": "AVEIRO",
+"nome": "Região de Aveiro",
+"nuts3": "PT191"
+},
+"0106": {
+"antiga": "TÂMEGA E SOUSA",
+"concelho": "CASTELO DE PAIVA",
+"nome": "Tâmega e Sousa",
+"nuts3": "PT11C"
+},
+"0107": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "ESPINHO",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"0108": {
+"antiga": "REGIÃO DE AVEIRO",
+"concelho": "ESTARREJA",
+"nome": "Região de Aveiro",
+"nuts3": "PT191"
+},
+"0109": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "SANTA MARIA DA FEIRA",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"0110": {
+"antiga": "REGIÃO DE AVEIRO",
+"concelho": "ÍLHAVO",
+"nome": "Região de Aveiro",
+"nuts3": "PT191"
+},
+"0111": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "MEALHADA",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0112": {
+"antiga": "REGIÃO DE AVEIRO",
+"concelho": "MURTOSA",
+"nome": "Região de Aveiro",
+"nuts3": "PT191"
+},
+"0113": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "OLIVEIRA DE AZEMÉIS",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"0114": {
+"antiga": "REGIÃO DE AVEIRO",
+"concelho": "OLIVEIRA DO BAIRRO",
+"nome": "Região de Aveiro",
+"nuts3": "PT191"
+},
+"0115": {
+"antiga": "REGIÃO DE AVEIRO",
+"concelho": "OVAR",
+"nome": "Região de Aveiro",
+"nuts3": "PT191"
+},
+"0116": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "SÃO JOÃO DA MADEIRA",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"0117": {
+"antiga": "REGIÃO DE AVEIRO",
+"concelho": "SEVER DO VOUGA",
+"nome": "Região de Aveiro",
+"nuts3": "PT191"
+},
+"0118": {
+"antiga": "REGIÃO DE AVEIRO",
+"concelho": "VAGOS",
+"nome": "Região de Aveiro",
+"nuts3": "PT191"
+},
+"0119": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "VALE DE CAMBRA",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"0201": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "ALJUSTREL",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0202": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "ALMODÔVAR",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0203": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "ALVITO",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0204": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "BARRANCOS",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0205": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "BEJA",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0206": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "CASTRO VERDE",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0207": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "CUBA",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0208": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "FERREIRA DO ALENTEJO",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0209": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "MÉRTOLA",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0210": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "MOURA",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0211": {
+"antiga": "ALENTEJO LITORAL",
+"concelho": "ODEMIRA",
+"nome": "Alentejo Litoral",
+"nuts3": "PT1C1"
+},
+"0212": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "OURIQUE",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0213": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "SERPA",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0214": {
+"antiga": "BAIXO ALENTEJO",
+"concelho": "VIDIGUEIRA",
+"nome": "Baixo Alentejo",
+"nuts3": "PT1C2"
+},
+"0301": {
+"antiga": "CÁVADO",
+"concelho": "AMARES",
+"nome": "Cávado",
+"nuts3": "PT112"
+},
+"0302": {
+"antiga": "CÁVADO",
+"concelho": "BARCELOS",
+"nome": "Cávado",
+"nuts3": "PT112"
+},
+"0303": {
+"antiga": "CÁVADO",
+"concelho": "BRAGA",
+"nome": "Cávado",
+"nuts3": "PT112"
+},
+"0304": {
+"antiga": "AVE",
+"concelho": "CABECEIRAS DE BASTO",
+"nome": "Ave",
+"nuts3": "PT119"
+},
+"0305": {
+"antiga": "TÂMEGA E SOUSA",
+"concelho": "CELORICO DE BASTO",
+"nome": "Tâmega e Sousa",
+"nuts3": "PT11C"
+},
+"0306": {
+"antiga": "CÁVADO",
+"concelho": "ESPOSENDE",
+"nome": "Cávado",
+"nuts3": "PT112"
+},
+"0307": {
+"antiga": "AVE",
+"concelho": "FAFE",
+"nome": "Ave",
+"nuts3": "PT119"
+},
+"0308": {
+"antiga": "AVE",
+"concelho": "GUIMARÃES",
+"nome": "Ave",
+"nuts3": "PT119"
+},
+"0309": {
+"antiga": "AVE",
+"concelho": "PÓVOA DE LANHOSO",
+"nome": "Ave",
+"nuts3": "PT119"
+},
+"0310": {
+"antiga": "CÁVADO",
+"concelho": "TERRAS DE BOURO",
+"nome": "Cávado",
+"nuts3": "PT112"
+},
+"0311": {
+"antiga": "AVE",
+"concelho": "VIEIRA DO MINHO",
+"nome": "Ave",
+"nuts3": "PT119"
+},
+"0312": {
+"antiga": "AVE",
+"concelho": "VILA NOVA DE FAMALICÃO",
+"nome": "Ave",
+"nuts3": "PT119"
+},
+"0313": {
+"antiga": "CÁVADO",
+"concelho": "VILA VERDE",
+"nome": "Cávado",
+"nuts3": "PT112"
+},
+"0314": {
+"antiga": "AVE",
+"concelho": "VIZELA",
+"nome": "Ave",
+"nuts3": "PT119"
+},
+"0401": {
+"antiga": "TERRAS DE TRÁS-OS-MONTES",
+"concelho": "ALFÂNDEGA DA FÉ",
+"nome": "Terras de Trás-os-Montes",
+"nuts3": "PT11E"
+},
+"0402": {
+"antiga": "TERRAS DE TRÁS-OS-MONTES",
+"concelho": "BRAGANÇA",
+"nome": "Terras de Trás-os-Montes",
+"nuts3": "PT11E"
+},
+"0403": {
+"antiga": "DOURO",
+"concelho": "CARRAZEDA DE ANSIÃES",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"0404": {
+"antiga": "DOURO",
+"concelho": "FREIXO DE ESPADA À CINTA",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"0405": {
+"antiga": "TERRAS DE TRÁS-OS-MONTES",
+"concelho": "MACEDO DE CAVALEIROS",
+"nome": "Terras de Trás-os-Montes",
+"nuts3": "PT11E"
+},
+"0406": {
+"antiga": "TERRAS DE TRÁS-OS-MONTES",
+"concelho": "MIRANDA DO DOURO",
+"nome": "Terras de Trás-os-Montes",
+"nuts3": "PT11E"
+},
+"0407": {
+"antiga": "TERRAS DE TRÁS-OS-MONTES",
+"concelho": "MIRANDELA",
+"nome": "Terras de Trás-os-Montes",
+"nuts3": "PT11E"
+},
+"0408": {
+"antiga": "TERRAS DE TRÁS-OS-MONTES",
+"concelho": "MOGADOURO",
+"nome": "Terras de Trás-os-Montes",
+"nuts3": "PT11E"
+},
+"0409": {
+"antiga": "DOURO",
+"concelho": "TORRE DE MONCORVO",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"0410": {
+"antiga": "TERRAS DE TRÁS-OS-MONTES",
+"concelho": "VILA FLOR",
+"nome": "Terras de Trás-os-Montes",
+"nuts3": "PT11E"
+},
+"0411": {
+"antiga": "TERRAS DE TRÁS-OS-MONTES",
+"concelho": "VIMIOSO",
+"nome": "Terras de Trás-os-Montes",
+"nuts3": "PT11E"
+},
+"0412": {
+"antiga": "TERRAS DE TRÁS-OS-MONTES",
+"concelho": "VINHAIS",
+"nome": "Terras de Trás-os-Montes",
+"nuts3": "PT11E"
+},
+"0501": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "BELMONTE",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0502": {
+"antiga": "BEIRA BAIXA",
+"concelho": "CASTELO BRANCO",
+"nome": "Beira Baixa",
+"nuts3": "PT195"
+},
+"0503": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "COVILHÃ",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0504": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "FUNDÃO",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0505": {
+"antiga": "BEIRA BAIXA",
+"concelho": "IDANHA-A-NOVA",
+"nome": "Beira Baixa",
+"nuts3": "PT195"
+},
+"0506": {
+"antiga": "BEIRA BAIXA",
+"concelho": "OLEIROS",
+"nome": "Beira Baixa",
+"nuts3": "PT195"
+},
+"0507": {
+"antiga": "BEIRA BAIXA",
+"concelho": "PENAMACOR",
+"nome": "Beira Baixa",
+"nuts3": "PT195"
+},
+"0508": {
+"antiga": "BEIRA BAIXA",
+"concelho": "PROENÇA-A-NOVA",
+"nome": "Beira Baixa",
+"nuts3": "PT195"
+},
+"0509": {
+"antiga": "MÉDIO TEJO",
+"concelho": "SERTÃ",
+"nome": "Beira Baixa",
+"nuts3": "PT195"
+},
+"0510": {
+"antiga": "MÉDIO TEJO",
+"concelho": "VILA DE REI",
+"nome": "Beira Baixa",
+"nuts3": "PT195"
+},
+"0511": {
+"antiga": "BEIRA BAIXA",
+"concelho": "VILA VELHA DE RÓDÃO",
+"nome": "Beira Baixa",
+"nuts3": "PT195"
+},
+"0601": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "ARGANIL",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0602": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "CANTANHEDE",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0603": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "COIMBRA",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0604": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "CONDEIXA-A-NOVA",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0605": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "FIGUEIRA DA FOZ",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0606": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "GÓIS",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0607": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "LOUSÃ",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0608": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "MIRA",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0609": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "MIRANDA DO CORVO",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0610": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "MONTEMOR-O-VELHO",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0611": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "OLIVEIRA DO HOSPITAL",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0612": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "PAMPILHOSA DA SERRA",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0613": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "PENACOVA",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0614": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "PENELA",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0615": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "SOURE",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0616": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "TÁBUA",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0617": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "VILA NOVA DE POIARES",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"0701": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "ALANDROAL",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0702": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "ARRAIOLOS",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0703": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "BORBA",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0704": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "ESTREMOZ",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0705": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "ÉVORA",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0706": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "MONTEMOR-O-NOVO",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0707": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "MORA",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0708": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "MOURÃO",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0709": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "PORTEL",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0710": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "REDONDO",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0711": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "REGUENGOS DE MONSARAZ",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0712": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "VENDAS NOVAS",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0713": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "VIANA DO ALENTEJO",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0714": {
+"antiga": "ALENTEJO CENTRAL",
+"concelho": "VILA VIÇOSA",
+"nome": "Alentejo Central",
+"nuts3": "PT1C4"
+},
+"0801": {
+"antiga": "ALGARVE",
+"concelho": "ALBUFEIRA",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0802": {
+"antiga": "ALGARVE",
+"concelho": "ALCOUTIM",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0803": {
+"antiga": "ALGARVE",
+"concelho": "ALJEZUR",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0804": {
+"antiga": "ALGARVE",
+"concelho": "CASTRO MARIM",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0805": {
+"antiga": "ALGARVE",
+"concelho": "FARO",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0806": {
+"antiga": "ALGARVE",
+"concelho": "LAGOA",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0807": {
+"antiga": "ALGARVE",
+"concelho": "LAGOS",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0808": {
+"antiga": "ALGARVE",
+"concelho": "LOULÉ",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0809": {
+"antiga": "ALGARVE",
+"concelho": "MONCHIQUE",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0810": {
+"antiga": "ALGARVE",
+"concelho": "OLHÃO",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0811": {
+"antiga": "ALGARVE",
+"concelho": "PORTIMÃO",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0812": {
+"antiga": "ALGARVE",
+"concelho": "SÃO BRÁS DE ALPORTEL",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0813": {
+"antiga": "ALGARVE",
+"concelho": "SILVES",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0814": {
+"antiga": "ALGARVE",
+"concelho": "TAVIRA",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0815": {
+"antiga": "ALGARVE",
+"concelho": "VILA DO BISPO",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0816": {
+"antiga": "ALGARVE",
+"concelho": "VILA REAL DE SANTO ANTÓNIO",
+"nome": "Algarve",
+"nuts3": "PT150"
+},
+"0901": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "AGUIAR DA BEIRA",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"0902": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "ALMEIDA",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0903": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "CELORICO DA BEIRA",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0904": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "FIGUEIRA DE CASTELO RODRIGO",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0905": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "FORNOS DE ALGODRES",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0906": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "GOUVEIA",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0907": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "GUARDA",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0908": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "MANTEIGAS",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0909": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "MÊDA",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0910": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "PINHEL",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0911": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "SABUGAL",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0912": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "SEIA",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0913": {
+"antiga": "BEIRAS E SERRA DA ESTRELA",
+"concelho": "TRANCOSO",
+"nome": "Beiras e Serra da Estrela",
+"nuts3": "PT196"
+},
+"0914": {
+"antiga": "DOURO",
+"concelho": "VILA NOVA DE FOZ CÔA",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1001": {
+"antiga": "OESTE",
+"concelho": "ALCOBAÇA",
+"nome": "Oeste",
+"nuts3": "PT1D1"
+},
+"1002": {
+"antiga": "REGIÃO DE LEIRIA",
+"concelho": "ALVAIÁZERE",
+"nome": "Região de Leiria",
+"nuts3": "PT193"
+},
+"1003": {
+"antiga": "REGIÃO DE LEIRIA",
+"concelho": "ANSIÃO",
+"nome": "Região de Leiria",
+"nuts3": "PT193"
+},
+"1004": {
+"antiga": "REGIÃO DE LEIRIA",
+"concelho": "BATALHA",
+"nome": "Região de Leiria",
+"nuts3": "PT193"
+},
+"1005": {
+"antiga": "OESTE",
+"concelho": "BOMBARRAL",
+"nome": "Oeste",
+"nuts3": "PT1D1"
+},
+"1006": {
+"antiga": "OESTE",
+"concelho": "CALDAS DA RAINHA",
+"nome": "Oeste",
+"nuts3": "PT1D1"
+},
+"1007": {
+"antiga": "REGIÃO DE LEIRIA",
+"concelho": "CASTANHEIRA DE PÊRA",
+"nome": "Região de Leiria",
+"nuts3": "PT193"
+},
+"1008": {
+"antiga": "REGIÃO DE LEIRIA",
+"concelho": "FIGUEIRÓ DOS VINHOS",
+"nome": "Região de Leiria",
+"nuts3": "PT193"
+},
+"1009": {
+"antiga": "REGIÃO DE LEIRIA",
+"concelho": "LEIRIA",
+"nome": "Região de Leiria",
+"nuts3": "PT193"
+},
+"1010": {
+"antiga": "REGIÃO DE LEIRIA",
+"concelho": "MARINHA GRANDE",
+"nome": "Região de Leiria",
+"nuts3": "PT193"
+},
+"1011": {
+"antiga": "OESTE",
+"concelho": "NAZARÉ",
+"nome": "Oeste",
+"nuts3": "PT1D1"
+},
+"1012": {
+"antiga": "OESTE",
+"concelho": "ÓBIDOS",
+"nome": "Oeste",
+"nuts3": "PT1D1"
+},
+"1013": {
+"antiga": "REGIÃO DE LEIRIA",
+"concelho": "PEDRÓGÃO GRANDE",
+"nome": "Região de Leiria",
+"nuts3": "PT193"
+},
+"1014": {
+"antiga": "OESTE",
+"concelho": "PENICHE",
+"nome": "Oeste",
+"nuts3": "PT1D1"
+},
+"1015": {
+"antiga": "REGIÃO DE LEIRIA",
+"concelho": "POMBAL",
+"nome": "Região de Leiria",
+"nuts3": "PT193"
+},
+"1016": {
+"antiga": "REGIÃO DE LEIRIA",
+"concelho": "PORTO DE MÓS",
+"nome": "Região de Leiria",
+"nuts3": "PT193"
+},
+"1101": {
+"antiga": "OESTE",
+"concelho": "ALENQUER",
+"nome": "Oeste",
+"nuts3": "PT1D1"
+},
+"1102": {
+"antiga": "OESTE",
+"concelho": "ARRUDA DOS VINHOS",
+"nome": "Oeste",
+"nuts3": "PT1D1"
+},
+"1103": {
+"antiga": "LEZÍRIA DO TEJO",
+"concelho": "AZAMBUJA",
+"nome": "Lezíria do Tejo",
+"nuts3": "PT1D3"
+},
+"1104": {
+"antiga": "OESTE",
+"concelho": "CADAVAL",
+"nome": "Oeste",
+"nuts3": "PT1D1"
+},
+"1105": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "CASCAIS",
+"nome": "Grande Lisboa",
+"nuts3": "PT1A0"
+},
+"1106": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "LISBOA",
+"nome": "Grande Lisboa",
+"nuts3": "PT1A0"
+},
+"1107": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "LOURES",
+"nome": "Grande Lisboa",
+"nuts3": "PT1A0"
+},
+"1108": {
+"antiga": "OESTE",
+"concelho": "LOURINHÃ",
+"nome": "Oeste",
+"nuts3": "PT1D1"
+},
+"1109": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "MAFRA",
+"nome": "Grande Lisboa",
+"nuts3": "PT1A0"
+},
+"1110": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "OEIRAS",
+"nome": "Grande Lisboa",
+"nuts3": "PT1A0"
+},
+"1111": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "SINTRA",
+"nome": "Grande Lisboa",
+"nuts3": "PT1A0"
+},
+"1112": {
+"antiga": "OESTE",
+"concelho": "SOBRAL DE MONTE AGRAÇO",
+"nome": "Oeste",
+"nuts3": "PT1D1"
+},
+"1113": {
+"antiga": "OESTE",
+"concelho": "TORRES VEDRAS",
+"nome": "Oeste",
+"nuts3": "PT1D1"
+},
+"1114": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "VILA FRANCA DE XIRA",
+"nome": "Grande Lisboa",
+"nuts3": "PT1A0"
+},
+"1115": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "AMADORA",
+"nome": "Grande Lisboa",
+"nuts3": "PT1A0"
+},
+"1116": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "ODIVELAS",
+"nome": "Grande Lisboa",
+"nuts3": "PT1A0"
+},
+"1201": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "ALTER DO CHÃO",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1202": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "ARRONCHES",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1203": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "AVIS",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1204": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "CAMPO MAIOR",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1205": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "CASTELO DE VIDE",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1206": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "CRATO",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1207": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "ELVAS",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1208": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "FRONTEIRA",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1209": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "GAVIÃO",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1210": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "MARVÃO",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1211": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "MONFORTE",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1212": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "NISA",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1213": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "PONTE DE SOR",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1214": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "PORTALEGRE",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1215": {
+"antiga": "ALTO ALENTEJO",
+"concelho": "SOUSEL",
+"nome": "Alto Alentejo",
+"nuts3": "PT1C3"
+},
+"1301": {
+"antiga": "TÂMEGA E SOUSA",
+"concelho": "AMARANTE",
+"nome": "Tâmega e Sousa",
+"nuts3": "PT11C"
+},
+"1302": {
+"antiga": "TÂMEGA E SOUSA",
+"concelho": "BAIÃO",
+"nome": "Tâmega e Sousa",
+"nuts3": "PT11C"
+},
+"1303": {
+"antiga": "TÂMEGA E SOUSA",
+"concelho": "FELGUEIRAS",
+"nome": "Tâmega e Sousa",
+"nuts3": "PT11C"
+},
+"1304": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "GONDOMAR",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"1305": {
+"antiga": "TÂMEGA E SOUSA",
+"concelho": "LOUSADA",
+"nome": "Tâmega e Sousa",
+"nuts3": "PT11C"
+},
+"1306": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "MAIA",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"1307": {
+"antiga": "TÂMEGA E SOUSA",
+"concelho": "MARCO DE CANAVESES",
+"nome": "Tâmega e Sousa",
+"nuts3": "PT11C"
+},
+"1308": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "MATOSINHOS",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"1309": {
+"antiga": "TÂMEGA E SOUSA",
+"concelho": "PAÇOS DE FERREIRA",
+"nome": "Tâmega e Sousa",
+"nuts3": "PT11C"
+},
+"1310": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "PAREDES",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"1311": {
+"antiga": "TÂMEGA E SOUSA",
+"concelho": "PENAFIEL",
+"nome": "Tâmega e Sousa",
+"nuts3": "PT11C"
+},
+"1312": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "PORTO",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"1313": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "PÓVOA DE VARZIM",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"1314": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "SANTO TIRSO",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"1315": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "VALONGO",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"1316": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "VILA DO CONDE",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"1317": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "VILA NOVA DE GAIA",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"1318": {
+"antiga": "ÁREA METROPOLITANA DO PORTO",
+"concelho": "TROFA",
+"nome": "Área Metropolitana do Porto",
+"nuts3": "PT11A"
+},
+"1401": {
+"antiga": "MÉDIO TEJO",
+"concelho": "ABRANTES",
+"nome": "Médio Tejo",
+"nuts3": "PT1D2"
+},
+"1402": {
+"antiga": "MÉDIO TEJO",
+"concelho": "ALCANENA",
+"nome": "Médio Tejo",
+"nuts3": "PT1D2"
+},
+"1403": {
+"antiga": "LEZÍRIA DO TEJO",
+"concelho": "ALMEIRIM",
+"nome": "Lezíria do Tejo",
+"nuts3": "PT1D3"
+},
+"1404": {
+"antiga": "LEZÍRIA DO TEJO",
+"concelho": "ALPIARÇA",
+"nome": "Lezíria do Tejo",
+"nuts3": "PT1D3"
+},
+"1405": {
+"antiga": "LEZÍRIA DO TEJO",
+"concelho": "BENAVENTE",
+"nome": "Lezíria do Tejo",
+"nuts3": "PT1D3"
+},
+"1406": {
+"antiga": "LEZÍRIA DO TEJO",
+"concelho": "CARTAXO",
+"nome": "Lezíria do Tejo",
+"nuts3": "PT1D3"
+},
+"1407": {
+"antiga": "LEZÍRIA DO TEJO",
+"concelho": "CHAMUSCA",
+"nome": "Lezíria do Tejo",
+"nuts3": "PT1D3"
+},
+"1408": {
+"antiga": "MÉDIO TEJO",
+"concelho": "CONSTÂNCIA",
+"nome": "Médio Tejo",
+"nuts3": "PT1D2"
+},
+"1409": {
+"antiga": "LEZÍRIA DO TEJO",
+"concelho": "CORUCHE",
+"nome": "Lezíria do Tejo",
+"nuts3": "PT1D3"
+},
+"1410": {
+"antiga": "MÉDIO TEJO",
+"concelho": "ENTRONCAMENTO",
+"nome": "Médio Tejo",
+"nuts3": "PT1D2"
+},
+"1411": {
+"antiga": "MÉDIO TEJO",
+"concelho": "FERREIRA DO ZÊZERE",
+"nome": "Médio Tejo",
+"nuts3": "PT1D2"
+},
+"1412": {
+"antiga": "LEZÍRIA DO TEJO",
+"concelho": "GOLEGÃ",
+"nome": "Lezíria do Tejo",
+"nuts3": "PT1D3"
+},
+"1413": {
+"antiga": "MÉDIO TEJO",
+"concelho": "MAÇÃO",
+"nome": "Médio Tejo",
+"nuts3": "PT1D2"
+},
+"1414": {
+"antiga": "LEZÍRIA DO TEJO",
+"concelho": "RIO MAIOR",
+"nome": "Lezíria do Tejo",
+"nuts3": "PT1D3"
+},
+"1415": {
+"antiga": "LEZÍRIA DO TEJO",
+"concelho": "SALVATERRA DE MAGOS",
+"nome": "Lezíria do Tejo",
+"nuts3": "PT1D3"
+},
+"1416": {
+"antiga": "LEZÍRIA DO TEJO",
+"concelho": "SANTARÉM",
+"nome": "Lezíria do Tejo",
+"nuts3": "PT1D3"
+},
+"1417": {
+"antiga": "MÉDIO TEJO",
+"concelho": "SARDOAL",
+"nome": "Médio Tejo",
+"nuts3": "PT1D2"
+},
+"1418": {
+"antiga": "MÉDIO TEJO",
+"concelho": "TOMAR",
+"nome": "Médio Tejo",
+"nuts3": "PT1D2"
+},
+"1419": {
+"antiga": "MÉDIO TEJO",
+"concelho": "TORRES NOVAS",
+"nome": "Médio Tejo",
+"nuts3": "PT1D2"
+},
+"1420": {
+"antiga": "MÉDIO TEJO",
+"concelho": "VILA NOVA DA BARQUINHA",
+"nome": "Médio Tejo",
+"nuts3": "PT1D2"
+},
+"1421": {
+"antiga": "MÉDIO TEJO",
+"concelho": "OURÉM",
+"nome": "Médio Tejo",
+"nuts3": "PT1D2"
+},
+"1501": {
+"antiga": "ALENTEJO LITORAL",
+"concelho": "ALCÁCER DO SAL",
+"nome": "Alentejo Litoral",
+"nuts3": "PT1C1"
+},
+"1502": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "ALCOCHETE",
+"nome": "Península de Setúbal",
+"nuts3": "PT1B0"
+},
+"1503": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "ALMADA",
+"nome": "Península de Setúbal",
+"nuts3": "PT1B0"
+},
+"1504": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "BARREIRO",
+"nome": "Península de Setúbal",
+"nuts3": "PT1B0"
+},
+"1505": {
+"antiga": "ALENTEJO LITORAL",
+"concelho": "GRÂNDOLA",
+"nome": "Alentejo Litoral",
+"nuts3": "PT1C1"
+},
+"1506": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "MOITA",
+"nome": "Península de Setúbal",
+"nuts3": "PT1B0"
+},
+"1507": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "MONTIJO",
+"nome": "Península de Setúbal",
+"nuts3": "PT1B0"
+},
+"1508": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "PALMELA",
+"nome": "Península de Setúbal",
+"nuts3": "PT1B0"
+},
+"1509": {
+"antiga": "ALENTEJO LITORAL",
+"concelho": "SANTIAGO DO CACÉM",
+"nome": "Alentejo Litoral",
+"nuts3": "PT1C1"
+},
+"1510": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "SEIXAL",
+"nome": "Península de Setúbal",
+"nuts3": "PT1B0"
+},
+"1511": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "SESIMBRA",
+"nome": "Península de Setúbal",
+"nuts3": "PT1B0"
+},
+"1512": {
+"antiga": "ÁREA METROPOLITANA DE LISBOA",
+"concelho": "SETÚBAL",
+"nome": "Península de Setúbal",
+"nuts3": "PT1B0"
+},
+"1513": {
+"antiga": "ALENTEJO LITORAL",
+"concelho": "SINES",
+"nome": "Alentejo Litoral",
+"nuts3": "PT1C1"
+},
+"1601": {
+"antiga": "ALTO MINHO",
+"concelho": "ARCOS DE VALDEVEZ",
+"nome": "Alto Minho",
+"nuts3": "PT111"
+},
+"1602": {
+"antiga": "ALTO MINHO",
+"concelho": "CAMINHA",
+"nome": "Alto Minho",
+"nuts3": "PT111"
+},
+"1603": {
+"antiga": "ALTO MINHO",
+"concelho": "MELGAÇO",
+"nome": "Alto Minho",
+"nuts3": "PT111"
+},
+"1604": {
+"antiga": "ALTO MINHO",
+"concelho": "MONÇÃO",
+"nome": "Alto Minho",
+"nuts3": "PT111"
+},
+"1605": {
+"antiga": "ALTO MINHO",
+"concelho": "PAREDES DE COURA",
+"nome": "Alto Minho",
+"nuts3": "PT111"
+},
+"1606": {
+"antiga": "ALTO MINHO",
+"concelho": "PONTE DA BARCA",
+"nome": "Alto Minho",
+"nuts3": "PT111"
+},
+"1607": {
+"antiga": "ALTO MINHO",
+"concelho": "PONTE DE LIMA",
+"nome": "Alto Minho",
+"nuts3": "PT111"
+},
+"1608": {
+"antiga": "ALTO MINHO",
+"concelho": "VALENÇA",
+"nome": "Alto Minho",
+"nuts3": "PT111"
+},
+"1609": {
+"antiga": "ALTO MINHO",
+"concelho": "VIANA DO CASTELO",
+"nome": "Alto Minho",
+"nuts3": "PT111"
+},
+"1610": {
+"antiga": "ALTO MINHO",
+"concelho": "VILA NOVA DE CERVEIRA",
+"nome": "Alto Minho",
+"nuts3": "PT111"
+},
+"1701": {
+"antiga": "DOURO",
+"concelho": "ALIJÓ",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1702": {
+"antiga": "ALTO TÂMEGA",
+"concelho": "BOTICAS",
+"nome": "Alto Tâmega e Barroso",
+"nuts3": "PT11B"
+},
+"1703": {
+"antiga": "ALTO TÂMEGA",
+"concelho": "CHAVES",
+"nome": "Alto Tâmega e Barroso",
+"nuts3": "PT11B"
+},
+"1704": {
+"antiga": "DOURO",
+"concelho": "MESÃO FRIO",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1705": {
+"antiga": "AVE",
+"concelho": "MONDIM DE BASTO",
+"nome": "Ave",
+"nuts3": "PT119"
+},
+"1706": {
+"antiga": "ALTO TÂMEGA",
+"concelho": "MONTALEGRE",
+"nome": "Alto Tâmega e Barroso",
+"nuts3": "PT11B"
+},
+"1707": {
+"antiga": "DOURO",
+"concelho": "MURÇA",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1708": {
+"antiga": "DOURO",
+"concelho": "PESO DA RÉGUA",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1709": {
+"antiga": "ALTO TÂMEGA",
+"concelho": "RIBEIRA DE PENA",
+"nome": "Alto Tâmega e Barroso",
+"nuts3": "PT11B"
+},
+"1710": {
+"antiga": "DOURO",
+"concelho": "SABROSA",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1711": {
+"antiga": "DOURO",
+"concelho": "SANTA MARTA DE PENAGUIÃO",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1712": {
+"antiga": "ALTO TÂMEGA",
+"concelho": "VALPAÇOS",
+"nome": "Alto Tâmega e Barroso",
+"nuts3": "PT11B"
+},
+"1713": {
+"antiga": "ALTO TÂMEGA",
+"concelho": "VILA POUCA DE AGUIAR",
+"nome": "Alto Tâmega e Barroso",
+"nuts3": "PT11B"
+},
+"1714": {
+"antiga": "DOURO",
+"concelho": "VILA REAL",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1801": {
+"antiga": "DOURO",
+"concelho": "ARMAMAR",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1802": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "CARREGAL DO SAL",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"1803": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "CASTRO DAIRE",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"1804": {
+"antiga": "TÂMEGA E SOUSA",
+"concelho": "CINFÃES",
+"nome": "Tâmega e Sousa",
+"nuts3": "PT11C"
+},
+"1805": {
+"antiga": "DOURO",
+"concelho": "LAMEGO",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1806": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "MANGUALDE",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"1807": {
+"antiga": "DOURO",
+"concelho": "MOIMENTA DA BEIRA",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1808": {
+"antiga": "REGIÃO DE COIMBRA",
+"concelho": "MORTÁGUA",
+"nome": "Região de Coimbra",
+"nuts3": "PT192"
+},
+"1809": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "NELAS",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"1810": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "OLIVEIRA DE FRADES",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"1811": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "PENALVA DO CASTELO",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"1812": {
+"antiga": "DOURO",
+"concelho": "PENEDONO",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1813": {
+"antiga": "TÂMEGA E SOUSA",
+"concelho": "RESENDE",
+"nome": "Tâmega e Sousa",
+"nuts3": "PT11C"
+},
+"1814": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "SANTA COMBA DÃO",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"1815": {
+"antiga": "DOURO",
+"concelho": "SÃO JOÃO DA PESQUEIRA",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1816": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "SÃO PEDRO DO SUL",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"1817": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "SÁTÃO",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"1818": {
+"antiga": "DOURO",
+"concelho": "SERNANCELHE",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1819": {
+"antiga": "DOURO",
+"concelho": "TABUAÇO",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1820": {
+"antiga": "DOURO",
+"concelho": "TAROUCA",
+"nome": "Douro",
+"nuts3": "PT11D"
+},
+"1821": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "TONDELA",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"1822": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "VILA NOVA DE PAIVA",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"1823": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "VISEU",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+},
+"1824": {
+"antiga": "VISEU DÃO LAFÕES",
+"concelho": "VOUZELA",
+"nome": "Viseu Dão Lafões",
+"nuts3": "PT194"
+}
+}
