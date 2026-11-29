@@ -1,8 +1,8 @@
-# ViriatoHeritage
+# LusoInfoQuiz
 
 Jogo mobile para aprender o mapa de Portugal: aparece o nome de uma região e tens de tocar no sítio certo até as encontrar todas.
 
-**Jogar:** https://tarveritasoficial.github.io/ViriatoHeritage/
+**Jogar:** https://tarveritasoficial.github.io/LusoInfoQuiz/
 
 ## Mapas
 

@@ -438,11 +438,11 @@
   async function share() {
     const r = state && state.result;
     const text = r
-      ? `Encontrei as ${TOTAL} ${infoFor(level).unit} de Portugal em ${fmtTime(r.time)} com ${r.errors} erros ${'★'.repeat(r.stars)} — Viriato Heritage`
-      : 'Viriato Heritage — conheces o mapa de Portugal?';
+      ? `Encontrei as ${TOTAL} ${infoFor(level).unit} de Portugal em ${fmtTime(r.time)} com ${r.errors} erros ${'★'.repeat(r.stars)} — LusoInfoQuiz`
+      : 'LusoInfoQuiz — conheces o mapa de Portugal?';
     const url = location.href.split('#')[0];
     try {
-      if (navigator.share) await navigator.share({ title: 'Viriato Heritage', text, url });
+      if (navigator.share) await navigator.share({ title: 'LusoInfoQuiz', text, url });
       else { await navigator.clipboard.writeText(text + ' ' + url); toast('Copiado!'); }
     } catch {}
   }
