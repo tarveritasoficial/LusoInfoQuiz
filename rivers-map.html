@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d3b66"><title>Rios de Portugal · LusoInfoQuiz</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#screen-game{display:flex}.map-wrap{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden}
+#river-map{width:100%;height:100%;display:block;touch-action:manipulation}
+.land{fill:#f4ecd8;stroke:#b9a98a;stroke-width:1}.river-line{fill:none;stroke:#258dc5;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.river-hit{fill:none;stroke:transparent;stroke-width:18;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;pointer-events:stroke}.river-hit.done+.river-line{stroke:#2a9d5c;stroke-width:4.5}.river-label{font-size:8px;fill:#fff;paint-order:stroke;stroke:#0d3b66;stroke-width:2.5px;stroke-linejoin:round;text-anchor:middle;pointer-events:none;font-weight:700}.river-hit.wrong{stroke:rgba(214,40,57,.25);stroke-width:20}
+#screen-start .start-card{max-width:420px}.hintline{font-size:.82rem;color:var(--muted);line-height:1.4;margin:0}
+@media(min-aspect-ratio:1/1) and (min-width:700px){#screen-game.active{display:grid;grid-template-columns:minmax(260px,340px) 1fr;grid-template-rows:auto auto 1fr;column-gap:24px;max-width:1100px;margin:0 auto}.hud,.progress{grid-column:1}.prompt{grid-column:1;align-self:start;padding:22px 16px}.prompt strong{font-size:2rem}.map-wrap{grid-column:2;grid-row:1/4;margin:0}}
+</style></head>
+<body><div id="app">
+<section id="screen-start" class="screen active"><div class="start-card">
+<div class="crest" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="index.html#shield"/></svg></div>
+<div class="tag">LusoInfoQuiz · Geografia</div><h1>Rios de Portugal</h1>
+<p class="lead">Encontra os principais rios no mapa de Portugal. <strong>Não é escolha múltipla: tens de tocar no rio certo!</strong></p>
+<div class="modes" role="radiogroup" aria-label="Modo de jogo">
+<button class="mode active" data-mode="classic" role="radio" aria-checked="true"><b>Clássico</b><small>3 tentativas por rio</small></button>
+<button class="mode" data-mode="hard" role="radio" aria-checked="false"><b>Difícil</b><small>1 tentativa</small></button>
+<button class="mode" data-mode="explore" role="radio" aria-checked="false"><b>Explorar</b><small>Descobre os rios</small></button>
+</div>
+<button id="play" class="btn primary">Jogar</button><a class="btn ghost" href="index.html" style="text-decoration:none">← Voltar ao LusoInfoQuiz</a>
+<p class="best" id="best"></p></div></section>
+<section id="screen-game" class="screen">
+<header class="hud"><button class="icon-btn" id="quit" aria-label="Sair">←</button><div class="stats"><span id="progress-text">0/12</span><span id="errors">0 ✕</span></div><button class="icon-btn" id="sound" aria-label="Som">♫</button></header>
+<div class="progress"><div id="progress-bar"></div></div>
+<div class="prompt" id="prompt"><small id="prompt-label">Onde fica o rio</small><strong id="prompt-name">—</strong><p class="hintline" id="hintline">Toca diretamente no traçado do rio no mapa.</p></div>
+<div class="map-wrap"><svg id="river-map" viewBox="0 0 400 600" role="img" aria-label="Mapa de Portugal com os rios principais"></svg><div id="toast" class="toast"></div></div>
+</section>
+<section id="screen-end" class="screen"><div class="start-card end"><div class="stars" id="stars"></div><h2 id="end-title">Muito bem!</h2><div class="results"><div><b id="time">0:00</b><small>tempo</small></div><div><b id="accuracy">100%</b><small>precisão</small></div><div><b id="mistakes">0</b><small>erros</small></div></div><p id="missed" class="missed"></p><button id="again" class="btn primary">Jogar outra vez</button><a href="index.html" class="btn ghost" style="text-decoration:none">Menu principal</a></div></section>
+</div><script src="maps/distritos.js"></script><script src="rivers-map.js"></script></body></html>
