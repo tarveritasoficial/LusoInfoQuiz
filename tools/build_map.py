@@ -17,9 +17,12 @@ SHORT = {
   'Sobral de Monte Agraço': 'Sobral M. Agraço', 'Vila Franca de Xira': 'V. F. Xira',
 }
 
-SMALL_WORDS = {'de', 'da', 'do', 'das', 'dos', 'e'}
+SMALL_WORDS = {'de', 'da', 'do', 'das', 'dos', 'e', 'a', 'o'}
 def title_pt(s):
-    return ' '.join(w if i and w in SMALL_WORDS else w.capitalize() for i, w in enumerate(s.lower().split()))
+    def word(w, first):
+        parts = w.split('-')
+        return '-'.join(x if (i or not first) and x in SMALL_WORDS else x.capitalize() for i, x in enumerate(parts))
+    return ' '.join(word(w, i == 0) for i, w in enumerate(s.lower().split()))
 
 feats = []
 for f in d['features']:
@@ -33,7 +36,8 @@ for f in d['features']:
     else:
         if not p['id'].startswith('PT'): continue
         name = p['na']
-    if 'Açores' in name or name == 'Azores': name = 'Açores'
+    if kind.startswith('caop:'): pass
+    elif 'Açores' in name or name == 'Azores': name = 'Açores'
     elif 'Madeira' in name: name = 'Madeira'
     name = name.replace(' (PT)', '')
     feats.append((name, f['geometry']))
@@ -117,9 +121,15 @@ for name, g in feats:
     lx, ly = label_point(biggest[1])
     r = {'id': name.lower().replace(' ', '-'), 'name': name, 'd': ''.join(parts), 'lx': round(lx, 1), 'ly': round(ly, 1)}
     if name in SHORT and SHORT[name] != name: r['short'] = SHORT[name]
+    elif kind.startswith('caop:') and len(name) > 15:
+        # "Vila Nova de Gaia" -> "V. N. Gaia": iniciais exceto a última palavra
+        w = [x for x in name.split() if x not in SMALL_WORDS]
+        if len(w) == 1: w = name.split()
+        r['short'] = ' '.join(x[0] + '.' for x in w[:-1]) + ' ' + w[-1]
     regions.append(r)
 
-regions.sort(key=lambda r: r['name'])
+import unicodedata
+regions.sort(key=lambda r: unicodedata.normalize('NFD', r['name']).encode('ascii', 'ignore').decode().lower())
 meta = {'title': title, 'viewBox': '0 0 400 600', 'regions': regions}
 src_note = 'Natural Earth (domínio público)' if kind == 'ne' else 'CAOP, Direção-Geral do Território, via nmota/caop_GeoJSON' if kind.startswith('caop') else 'Eurostat GISCO NUTS 2024 via eurostat/Nuts2json (© EuroGeographics)'
 js = f'// Gerado por tools/build_map.py — fonte: {src_note}\n'
