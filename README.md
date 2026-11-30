@@ -1,8 +1,8 @@
-# ViriatoHeritage
+# LusoInfoQuiz
 
-Jogo mobile para aprender o mapa de Portugal: aparece o nome de uma região e tens de tocar no sítio certo até as encontrar todas.
+Jogos mobile para aprender o mapa de Portugal: aparece o nome de uma região (ou de um rio) e tens de tocar no sítio certo até os encontrar todos.
 
-**Jogar:** https://tarveritasoficial.github.io/ViriatoHeritage/
+**Jogar:** https://tarveritasoficial.github.io/LusoInfoQuiz/
 
 ## Mapas
 
@@ -16,6 +16,10 @@ Jogo mobile para aprender o mapa de Portugal: aparece o nome de uma região e te
 | **Concelhos por NUTS III** | 24 sub-regiões do continente: Alentejo Central (14), Alentejo Litoral (5), Algarve (16), Alto Alentejo (15), Alto Minho (10), Alto Tâmega e Barroso (6), Área Metropolitana do Porto (17), Ave (8), Baixo Alentejo (13), Beira Baixa (8), Beiras e Serra da Estrela (15), Cávado (6), Douro (19), Grande Lisboa (9), Lezíria do Tejo (11), Médio Tejo (11), Oeste (12), Península de Setúbal (9), Região de Aveiro (11), Região de Coimbra (19), Região de Leiria (10), Tâmega e Sousa (11), Terras de Trás-os-Montes (9), Viseu Dão Lafões (14) |
 
 As NUTS seguem a divisão de 2024 (Regulamento (UE) 2023/674 da Comissão).
+
+### Rios de Portugal (`rivers-map.html`)
+
+Encontra 12 rios no mapa: Minho, Lima, Cávado, Ave, Douro, Vouga, Mondego, Lis, Zêzere, Tejo, Sado e Guadiana. Conta o rio mais próximo do toque, por isso não é preciso acertar exatamente na linha. Tem os mesmos modos (Clássico, Difícil, Explorar) e guarda o recorde de cada modo.
 
 ## Modos
 
@@ -41,6 +45,8 @@ No fim recebes 1 a 3 estrelas, o tempo, a precisão e a lista das regiões a rev
 index.html            ecrãs (início, jogo, fim)
 style.css             estilos
 game.js               lógica do jogo
+rivers-map.html/.js   jogo dos rios
+maps/rivers.js        traçado dos rios (gerado por tools/build_rivers.py)
 maps/*.js             contornos SVG de cada mapa (gerados)
 tools/build_map.py    gera os ficheiros de maps/ a partir de GeoJSON
 sw.js                 service worker (offline)
@@ -65,6 +71,14 @@ Se o primeiro deploy falhar, vai a **Settings → Pages** e, em *Build and deplo
 - Distritos: [Natural Earth](https://www.naturalearthdata.com/) (`ne_10m_admin_1_states_provinces`, domínio público).
 - Concelhos: [CAOP](https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop), Direção-Geral do Território, via [nmota/caop_GeoJSON](https://github.com/nmota/caop_GeoJSON) (ficheiro `geograficas/ContinenteConcelhos.geojson`; gerar com `caop:11`).
 - NUTS: Eurostat GISCO, NUTS 2024 a 1:3 milhões, via [eurostat/Nuts2json](https://github.com/eurostat/Nuts2json) (© EuroGeographics para os limites administrativos). Os Açores e a Madeira usam sempre o contorno do Natural Earth, porque o Nuts2json não traz o arquipélago dos Açores completo.
+
+- Rios: Natural Earth 1:10m (`ne_10m_rivers_lake_centerlines` e `ne_10m_rivers_europe`, domínio público), cortados ao território português; Lima, Cávado, Ave, Vouga e Lis usam traçados manuais (não existem no Natural Earth).
+
+Para regenerar os rios:
+
+```
+python3 tools/build_rivers.py ne_10m_rivers_lake_centerlines.geojson ne_10m_rivers_europe.geojson
+```
 
 Para regenerar um mapa:
 
