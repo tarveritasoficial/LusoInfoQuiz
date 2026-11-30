@@ -2,7 +2,16 @@
 
 Jogos mobile para aprender o mapa de Portugal: aparece o nome de uma região (ou de um rio) e tens de tocar no sítio certo até os encontrar todos.
 
-**Jogar:** https://tarveritasoficial.github.io/LusoInfoQuiz/
+## 🎮 Jogar online
+
+👉 **[tarveritasoficial.github.io/LusoInfoQuiz](https://tarveritasoficial.github.io/LusoInfoQuiz/)**
+
+| Jogo | Link |
+|------|------|
+| Mapa de Portugal (distritos, NUTS, concelhos) | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/) |
+| Rios de Portugal (localizar no mapa) | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/rivers-map.html) |
+
+Funciona no telemóvel, tablet e computador, e pode ser instalado como app.
 
 ## Mapas
 
@@ -62,6 +71,8 @@ python3 -m http.server 8000
 ```
 
 ## GitHub Pages
+
+O site está publicado em **https://tarveritasoficial.github.io/LusoInfoQuiz/**.
 
 Cada push para `main` publica o site através do workflow `Deploy GitHub Pages`.
 Se o primeiro deploy falhar, vai a **Settings → Pages** e, em *Build and deployment → Source*, escolhe **GitHub Actions**. Depois volta a correr o workflow em **Actions**.
