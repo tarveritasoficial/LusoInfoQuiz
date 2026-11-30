@@ -6,8 +6,8 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .map-wrap{background:#b9dce9;border:1px solid rgba(255,255,255,.28);border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.2)}
-#river-map{width:100%;height:100%;display:block;touch-action:manipulation}
-.land{fill:#f4ecd8;stroke:#c6b99f;stroke-width:.65;stroke-linejoin:round}.river-casing{fill:none;stroke:rgba(255,255,255,.92);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.river-line{fill:none;stroke:#1686bd;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.river-hit{fill:none;stroke:transparent;stroke-width:20;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;pointer-events:stroke}.river-hit.done+.river-line{stroke:#21965a;stroke-width:4.2}.river-hit.revealed+.river-line{stroke:#df9225;stroke-width:4.2}.river-label{font-size:8px;fill:#103b59;paint-order:stroke;stroke:#fff;stroke-width:2.8px;stroke-linejoin:round;text-anchor:middle;pointer-events:none;font-weight:800}.map-sea-label{font-size:7px;letter-spacing:1.2px;font-weight:800;fill:#4c8198;opacity:.8;pointer-events:none}.river-hit.wrong{stroke:rgba(214,40,57,.25);stroke-width:20}
+#river-map{width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}
+.land{fill:#f4ecd8;stroke:#c6b99f;stroke-width:.65;stroke-linejoin:round}.river-casing{fill:none;stroke:rgba(255,255,255,.92);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.river-line{fill:none;stroke:#1686bd;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.river-line.done{stroke:#21965a;stroke-width:4.2}.river-line.revealed{stroke:#df9225;stroke-width:4.2}.river-label{font-size:8px;fill:#103b59;paint-order:stroke;stroke:#fff;stroke-width:2.8px;stroke-linejoin:round;text-anchor:middle;pointer-events:none;font-weight:800}.map-sea-label{font-size:7px;letter-spacing:1.2px;font-weight:800;fill:#4c8198;opacity:.8;pointer-events:none}
 #screen-start .start-card{max-width:420px}.hintline{font-size:.82rem;color:var(--muted);line-height:1.4;margin:0}
 @media(min-aspect-ratio:1/1) and (min-width:700px){#screen-game.active{display:grid;grid-template-columns:minmax(260px,340px) 1fr;grid-template-rows:auto auto 1fr;column-gap:24px;max-width:1100px;margin:0 auto}.hud,.progress{grid-column:1}.prompt{grid-column:1;align-self:start;padding:22px 16px}.prompt strong{font-size:2rem}.map-wrap{grid-column:2;grid-row:1/4;margin:0}}
 </style></head>
@@ -27,8 +27,8 @@
 <section id="screen-game" class="screen">
 <header class="hud"><button class="icon-btn" id="quit" aria-label="Sair">←</button><div class="stats"><span id="progress-text">0/12</span><span id="timer" class="game-clock">0:00</span><span id="errors">0 ✕</span></div></header>
 <div class="progress"><div id="progress-bar"></div></div>
-<div class="prompt" id="prompt"><small id="prompt-label">Onde fica o rio</small><strong id="prompt-name">—</strong><p class="hintline" id="hintline">Toca diretamente no traçado do rio no mapa.</p></div>
+<div class="prompt" id="prompt"><small id="prompt-label">Onde fica o rio</small><strong id="prompt-name">—</strong><p class="hintline" id="hintline">Toca no traçado do rio no mapa.</p></div>
 <div class="map-wrap"><svg id="river-map" viewBox="0 0 400 600" role="img" aria-label="Mapa de Portugal com os rios principais"></svg><div id="toast" class="toast"></div></div>
 </section>
 <section id="screen-end" class="screen"><div class="start-card end"><div class="stars" id="stars"></div><h2 id="end-title">Muito bem!</h2><div class="results"><div><b id="time">0:00</b><small>tempo</small></div><div><b id="accuracy">100%</b><small>precisão</small></div><div><b id="mistakes">0</b><small>erros</small></div></div><p id="missed" class="missed"></p><button id="again" class="btn primary">Jogar outra vez</button><a href="index.html" class="btn ghost" style="text-decoration:none">Todos os jogos</a></div></section>
-</div><script src="maps/distritos.js"></script><script src="rivers-map.js"></script></body></html>
+</div><script src="maps/distritos.js"></script><script src="maps/rivers.js"></script><script src="rivers-map.js"></script></body></html>
