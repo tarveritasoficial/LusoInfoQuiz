@@ -1,5 +1,5 @@
 // Rede primeiro (sempre a versão mais recente online), cache como recurso offline.
-const CACHE = 'lusoinfoquiz-v11';
+const CACHE = 'lusoinfoquiz-v12';
 const FILES = ['./', 'index.html', 'rivers-map.html', 'rivers-map.js', 'style.css', 'game.js', 'maps/distritos.js', 'maps/nuts1.js', 'maps/nuts2.js', 'maps/nuts3.js', 'maps/concelhos.js', 'maps/rivers.js', 'icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -12,7 +12,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req).then(res => {
+    fetch(req, { cache: 'no-cache' }).then(res => {
       // Só guarda respostas válidas: um 404 ou erro não deve substituir a cópia offline.
       if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(req, copy))); }
       return res;
