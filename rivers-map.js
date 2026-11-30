@@ -156,4 +156,5 @@ svg.addEventListener('click', e => {
   else if (mode !== 'explore' && !locked) toast('Toca mais perto de um rio.');
 });
 draw(); showBest();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
