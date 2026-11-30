@@ -88,7 +88,7 @@ Se o primeiro deploy falhar, vai a **Settings → Pages** e, em *Build and deplo
 Para regenerar os rios:
 
 ```
-python3 tools/build_rivers.py ne_10m_rivers_lake_centerlines.geojson ne_10m_rivers_europe.geojson
+python3 tools/build_rivers.py ne_10m_rivers_lake_centerlines.geojson ne_10m_rivers_europe.geojson ne_50m_admin_0_countries.geojson
 ```
 
 Para regenerar um mapa:

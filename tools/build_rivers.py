@@ -1,4 +1,4 @@
-# Uso: build_rivers.py <ne_10m_rivers_lake_centerlines.geojson> <ne_10m_rivers_europe.geojson> [saida.js]
+# Uso: build_rivers.py <ne_10m_rivers_lake_centerlines.geojson> <ne_10m_rivers_europe.geojson> <ne_50m_admin_0_countries.geojson> [saida.js]
 # Gera maps/rivers.js com o traçado dos rios do jogo "Rios de Portugal", já projetado
 # nas coordenadas do mapa (viewBox 400x600, igual a maps/distritos.js).
 # Fontes: Natural Earth 1:10m (domínio público) — rivers_lake_centerlines e rivers_europe.
@@ -8,8 +8,8 @@
 import json, math, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ne_main, ne_eu = sys.argv[1:3]
-out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, 'maps', 'rivers.js')
+ne_main, ne_eu, ne_countries = sys.argv[1:4]
+out = sys.argv[4] if len(sys.argv) > 4 else os.path.join(ROOT, 'maps', 'rivers.js')
 
 K = math.cos(math.radians(39.56))
 S = min(268 / (3.4 * K), 580 / 5.22)
@@ -126,6 +126,35 @@ for rid, name, ne_names, label, tip in RIVERS:
                        'lines': [[v for p in r for v in (round(p[0], 1), round(p[1], 1))] for r in runs]})
     print(f'{name:9s} {len(runs)} troço(s), {sum(len(r) for r in runs)} pontos')
 
+# Espanha (Natural Earth 1:50m), para os rios de fronteira não parecerem estar no mar.
+def clip_rect(poly, x0=-150, y0=-250, x1=550, y1=850):
+    for inside_fn, inter in (
+        (lambda p: p[0] >= x0, lambda a, b: (x0, a[1] + (b[1] - a[1]) * (x0 - a[0]) / (b[0] - a[0]))),
+        (lambda p: p[0] <= x1, lambda a, b: (x1, a[1] + (b[1] - a[1]) * (x1 - a[0]) / (b[0] - a[0]))),
+        (lambda p: p[1] >= y0, lambda a, b: (a[0] + (b[0] - a[0]) * (y0 - a[1]) / (b[1] - a[1]), y0)),
+        (lambda p: p[1] <= y1, lambda a, b: (a[0] + (b[0] - a[0]) * (y1 - a[1]) / (b[1] - a[1]), y1))):
+        res = []
+        for i, b in enumerate(poly):
+            a = poly[i - 1]
+            if inside_fn(b):
+                if not inside_fn(a): res.append(inter(a, b))
+                res.append(b)
+            elif inside_fn(a): res.append(inter(a, b))
+        poly = res
+        if not poly: break
+    return poly
+
+spain = ''
+for f in json.load(open(ne_countries))['features']:
+    if f['properties'].get('ADM0_A3') != 'ESP': continue
+    g = f['geometry']
+    for poly in (g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]):
+        ring = clip_rect([project(*c) for c in poly[0]])
+        if len(ring) < 3: continue
+        ring = dp(ring + [ring[0]], 0.5)[:-1]
+        if len(ring) > 2: spain += 'M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in ring) + 'Z'
+
 with open(out, 'w') as f:
     f.write('// Gerado por tools/build_rivers.py — fonte: Natural Earth 1:10m (domínio público) e traçados manuais\n')
+    f.write('window.SPAIN = ' + json.dumps(spain) + ';\n')
     f.write('window.RIVERS = ' + json.dumps(out_rivers, ensure_ascii=False, separators=(',', ':')) + ';\n')

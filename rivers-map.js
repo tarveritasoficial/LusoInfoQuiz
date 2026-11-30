@@ -20,10 +20,11 @@ function fmt(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + 
 function draw() {
   svg.replaceChildren(); nodes.clear();
   el('rect', { x: 0, y: 0, width: 400, height: 600, fill: '#b9dce9' }, svg);
+  if (window.SPAIN) el('path', { d: window.SPAIN, class: 'neighbour' }, svg);
   const base = el('g', {}, svg);
   land.forEach(r => el('path', { d: r.d, class: 'land' }, base));
-  el('text', { x: 35, y: 310, class: 'map-sea-label', 'text-anchor': 'middle' }, svg).textContent = 'OCEANO ATLÂNTICO';
-  el('text', { x: 365, y: 310, class: 'map-sea-label', 'text-anchor': 'middle' }, svg).textContent = 'ESPANHA';
+  el('text', { x: 78, y: 330, class: 'map-sea-label', 'text-anchor': 'middle' }, svg).textContent = 'OCEANO ATLÂNTICO';
+  el('text', { x: 345, y: 300, class: 'map-sea-label spain-label', 'text-anchor': 'middle' }, svg).textContent = 'ESPANHA';
   const casings = el('g', {}, svg), lines = el('g', {}, svg), labels = el('g', {}, svg);
   rivers.forEach(r => {
     const d = pathD(r);
