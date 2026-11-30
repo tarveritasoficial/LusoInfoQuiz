@@ -47,6 +47,10 @@
   let soundOn = store.get('sound', true);
   let state = null;
   let timerId = null;
+  // Temporizadores de transição (revelar, fim de jogo): cancelados ao sair ou recomeçar.
+  let pending = [];
+  function later(fn, ms) { const id = setTimeout(() => { pending = pending.filter(x => x !== id); fn(); }, ms); pending.push(id); }
+  function clearPending() { pending.forEach(clearTimeout); pending = []; }
   let toastId = null;
 
   // ---------- Mapa ----------
@@ -211,6 +215,8 @@
 
   async function startGame() {
     try { await loadLevel(level); } catch { toast('Sem ligação para carregar o mapa', 'bad'); return; }
+    clearPending();
+    clearInterval(timerId);
     buildMap();
     resetMap();
     state = {
@@ -311,7 +317,7 @@
     sfx.reveal();
     retrigger(els[id], 'hint', 2400);
     $('#prompt-label').textContent = 'Era aqui';
-    setTimeout(() => {
+    later(() => {
       els[id].classList.remove('hint');
       setRegionClass(id, 'revealed');
       labels[id].style.display = '';
@@ -325,7 +331,7 @@
     if (state.idx >= TOTAL) {
       state.locked = true;
       clearInterval(timerId);
-      setTimeout(endGame, 700);
+      later(endGame, 700);
     } else {
       nextPrompt();
     }
@@ -438,17 +444,18 @@
   async function share() {
     const r = state && state.result;
     const text = r
-      ? `Encontrei as ${TOTAL} ${infoFor(level).unit} de Portugal em ${fmtTime(r.time)} com ${r.errors} erros ${'★'.repeat(r.stars)} — Viriato Heritage`
-      : 'Viriato Heritage — conheces o mapa de Portugal?';
+      ? `Encontrei as ${TOTAL} ${infoFor(level).unit} de Portugal em ${fmtTime(r.time)} com ${r.errors} erros ${'★'.repeat(r.stars)} — LusoInfoQuiz`
+      : 'LusoInfoQuiz — conheces o mapa de Portugal?';
     const url = location.href.split('#')[0];
     try {
-      if (navigator.share) await navigator.share({ title: 'Viriato Heritage', text, url });
+      if (navigator.share) await navigator.share({ title: 'LusoInfoQuiz', text, url });
       else { await navigator.clipboard.writeText(text + ' ' + url); toast('Copiado!'); }
     } catch {}
   }
 
   function quit() {
     clearInterval(timerId);
+    clearPending();
     state = null;
     renderBest();
     show('start');
