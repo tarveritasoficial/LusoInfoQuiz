@@ -1,6 +1,6 @@
 // Rede primeiro (sempre a versão mais recente online), cache como recurso offline.
-const CACHE = 'viriato-v10';
-const FILES = ['./', 'index.html', 'rivers.html', 'rivers.js', 'rivers-map.html', 'rivers-map.js', 'style.css', 'game.js', 'maps/distritos.js', 'maps/nuts1.js', 'maps/nuts2.js', 'maps/nuts3.js', 'maps/concelhos.js', 'icon.svg', 'manifest.webmanifest'];
+const CACHE = 'lusoinfoquiz-v11';
+const FILES = ['./', 'index.html', 'rivers-map.html', 'rivers-map.js', 'style.css', 'game.js', 'maps/distritos.js', 'maps/nuts1.js', 'maps/nuts2.js', 'maps/nuts3.js', 'maps/concelhos.js', 'maps/rivers.js', 'icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -9,12 +9,13 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
+    fetch(req).then(res => {
+      // Só guarda respostas válidas: um 404 ou erro não deve substituir a cópia offline.
+      if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(req, copy))); }
       return res;
-    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
+    }).catch(() => caches.match(req, { ignoreSearch: true }))
   );
 });
