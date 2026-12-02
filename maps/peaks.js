@@ -27,8 +27,8 @@ window.PEAKS = [
 
  // Açores — os marcadores estão posicionados no inset das ilhas.
  ['pico-acores','Montanha do Pico',null,null,'Com 2 351 metros, é o ponto mais alto de Portugal. Está na ilha do Pico.',63,88],
- ['pico-da-vara','Pico da Vara',null,null,'Com cerca de 1 103 metros, é o ponto mais alto da ilha de São Miguel.',113,101],
- ['santa-barbara','Serra de Santa Bárbara',null,null,'Com cerca de 1 021 metros, é o ponto mais alto da ilha Terceira.',91,82],
+ ['pico-da-vara','Pico da Vara',null,null,'Com cerca de 1 103 metros, é o ponto mais alto da ilha de São Miguel.',114,102],
+ ['santa-barbara','Serra de Santa Bárbara',null,null,'Com cerca de 1 021 metros, é o ponto mais alto da ilha Terceira.',83,82],
  ['pico-carvao','Pico do Carvão',null,null,'Miradouro vulcânico na ilha de São Miguel, a cerca de 826 metros.',118,103],
  ['caldeira-faial','Cabeço Gordo (Caldeira do Faial)',null,null,'Com cerca de 1 043 metros, é o ponto mais alto da ilha do Faial.',57,86],
  ['pico-esperanca','Pico da Esperança',null,null,'Com 1 053 metros, é o ponto mais alto da ilha de São Jorge.',68,83.6],
