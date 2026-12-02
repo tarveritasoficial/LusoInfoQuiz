@@ -16,7 +16,6 @@ window.WATERFALLS = [
  ['vigario','Queda do Vigário',-7.87,37.24,'Queda de água junto à aldeia de Alte, no Algarve.'],
  ['pego-inferno','Cascata do Pego do Inferno',-7.79,37.15,'Queda de água na ribeira da Asseca, no concelho de Tavira.'],
  ['salto-cabrito','Salto do Cabrito',null,null,'Cascata em São Miguel, acessível pelo percurso pedestre PRC 29 SMI.',118,103],
- ['caldeiroes','Cascata da Ribeira dos Caldeirões',null,null,'Cascata integrada no parque natural da Ribeira dos Caldeirões, em São Miguel.',114,102],
  ['poco-bacalhau','Poço do Bacalhau',null,null,'Queda de água na Fajã Grande, ilha das Flores, nos Açores.',10.5,65],
  ['25-fontes','Cascata das 25 Fontes',null,null,'Queda de água que alimenta a lagoa das 25 Fontes, no Rabaçal, Madeira.',38,244],
  ['risco','Cascata do Risco',null,null,'Queda de água vertical no final da Levada do Risco, na Madeira.',47,250],
