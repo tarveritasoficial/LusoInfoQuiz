@@ -96,3 +96,8 @@ body[data-game=geology] .prompt::before{content:'🪨';position:absolute;left:12
 .geo-rock.revealed .geo-area{stroke:#b3261e;stroke-width:2;stroke-dasharray:none}
 .geology-label{font-size:7px;font-weight:900;fill:#241d16;pointer-events:none}
 .geo-note{font-size:6px;font-weight:800;fill:#332b20;pointer-events:none}
+
+/* Geossítios */
+body[data-game=geosites]{--ocean:#65523e;background:radial-gradient(circle at 15% 8%,rgba(211,174,116,.22),transparent 42%),linear-gradient(170deg,#8b7557,#514a3c 62%,#292f2b)}
+body[data-game=geosites] .prompt::before{content:'🪨';position:absolute;left:12px;top:8px;font-size:1.5rem}
+.geosites-point{cursor:pointer}.geosites-halo{fill:rgba(255,255,255,.94);stroke:#59452f;stroke-width:1.4}.geosites-dot{fill:#8a6038;stroke:#fff;stroke-width:1}.geosites-point.done .geosites-halo{fill:#21965a;stroke:#145b37}.geosites-point.done .geosites-dot{fill:#145b37}.geosites-point.revealed .geosites-halo{fill:#f2c14e;stroke:#9a6711}.geosites-point.revealed .geosites-dot{fill:#a86a0a}.geosites-label{font-size:7px;font-weight:900;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;pointer-events:none}
