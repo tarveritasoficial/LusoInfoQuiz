@@ -16,7 +16,7 @@ const GAMES = [
   { id: 'geology', page: 'geology-map.html', icon: '🪨', title: 'Mapa Geológico de Portugal', sub: 'Preenche o mapa com 8 tipos de rocha', best: quizBest('lusoinfoquiz-rocks-best') },
   { id: 'bases', page: 'bases-map.html', icon: '🛩️', title: 'Instalações Militares de Portugal', sub: 'Localiza 32 instalações dos três ramos no mapa', best: quizBest('lusoinfoquiz-bases-best') },
   { id: 'waterfalls', page: 'waterfalls-map.html', icon: '💧', title: 'Cascatas de Portugal', sub: 'Localiza 19 cascatas no mapa', best: quizBest('lusoinfoquiz-waterfalls-best') },
-  { id: 'geosites', page: 'geosites-map.html', icon: '🪨', title: 'Geossítios de Portugal', sub: 'Localiza 28 locais de interesse geológico', best: quizBest('lusoinfoquiz-geosites-best') },
+  { id: 'geosites', page: 'geosites-map.html', icon: '🪨', title: 'Geossítios de Portugal', sub: 'Localiza 29 locais de interesse geológico', best: quizBest('lusoinfoquiz-geosites-best') },
 ];
 
 function links(currentId) {
