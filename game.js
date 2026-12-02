@@ -368,6 +368,7 @@
       cur.revealed < prev.revealed ||
       (cur.revealed === prev.revealed && (cur.errors < prev.errors || (cur.errors === prev.errors && cur.time < prev.time)));
     if (better) store.set(key, cur);
+    if (window.GameHub) GameHub.refresh();
     $('#res-record').textContent = better
       ? (prev ? '🏆 Novo recorde!' : '🏆 Primeiro recorde registado!')
       : `Recorde: ${fmtTime(prev.time)} · ${prev.errors} erros`;

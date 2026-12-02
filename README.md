@@ -55,9 +55,11 @@ No fim recebes 1 a 3 estrelas, o tempo, a precisão e a lista das regiões a rev
 index.html            ecrãs (início, jogo, fim)
 style.css             estilos
 game.js               lógica do jogo
-castles-map.html/.js  jogo dos castelos
+castles-map.html/.js  jogo dos castelos (idem)
 maps/castles.js       37 castelos (coordenadas e curiosidades)
-rivers-map.html/.js   jogo dos rios
+games.js              registo dos jogos (menu, recordes, ligações)
+quiz-core.js/quiz.css motor e estilos comuns dos quizzes de mapa
+rivers-map.html/.js   jogo dos rios (só desenho e deteção do toque)
 maps/rivers.js        traçado dos rios (gerado por tools/build_rivers.py)
 maps/*.js             contornos SVG de cada mapa (gerados)
 tools/build_map.py    gera os ficheiros de maps/ a partir de GeoJSON
@@ -99,3 +101,9 @@ Para regenerar um mapa:
 ```
 python3 tools/build_map.py nutsrg_1.json nuts - nuts1 "NUTS I" maps/nuts1.js ne_10m_admin_1_states_provinces.geojson
 ```
+
+## Adicionar um jogo
+
+1. Cria `novo-map.html` (copia `castles-map.html`) e `novo-map.js` com `draw`, `hit`, `mark` e `isMarked` (ver `castles-map.js`).
+2. Acrescenta uma entrada a `GAMES` em `games.js`: o menu, os recordes e as ligações "Mais desafios" atualizam-se sozinhos.
+3. Junta os ficheiros novos ao `sw.js` e ao `cp` de `.github/workflows/pages.yml`.
