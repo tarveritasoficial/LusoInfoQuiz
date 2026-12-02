@@ -54,3 +54,16 @@ body[data-game=rivers] .prompt::before{content:'🌊';position:absolute;left:12p
 @media(prefers-reduced-motion:reduce){.hero,.castle .body,.ring,.confetti i{animation:none!important}}
 
 @media(min-aspect-ratio:1/1) and (min-width:700px){#screen-game.active{display:grid;grid-template-columns:minmax(260px,340px) 1fr;grid-template-rows:auto auto 1fr;column-gap:24px;max-width:1100px;margin:0 auto}.hud,.progress{grid-column:1}.prompt{grid-column:1;align-self:start;padding:22px 16px}.prompt strong{font-size:2rem}.map-wrap{grid-column:2;grid-row:1/4;margin:0}}
+
+/* Serras e picos — marcadores e ilhas */
+.island-land{fill:#f6e9c6;stroke:#9d8964;stroke-width:.8;stroke-linejoin:round}
+.island-title{font-size:7px;font-weight:900;letter-spacing:1.2px;fill:#173c54;paint-order:stroke;stroke:#fff;stroke-width:2px;stroke-linejoin:round;pointer-events:none}
+.peak{cursor:pointer}
+.peak-halo{fill:rgba(255,255,255,.92);stroke:#173c54;stroke-width:1.4}
+.peak-symbol{fill:#c44536;stroke:#fff;stroke-width:1.2;stroke-linejoin:round}
+.peak-dot{fill:#fff;pointer-events:none}
+.peak.done .peak-halo{fill:#21965a;stroke:#145b37}
+.peak.done .peak-symbol{fill:#145b37}
+.peak.revealed .peak-halo{fill:#f2c14e;stroke:#9a6711}
+.peak.revealed .peak-symbol{fill:#a86a0a}
+.peak-label{font-size:7px;font-weight:900;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;pointer-events:none}
