@@ -28,30 +28,76 @@ function riverD(r) { return r.lines.map(l => { let s = ''; for (let i = 0; i < l
 
 function draw() {
   svg.replaceChildren(); nodes.clear();
-  el('rect', { x: -150, y: -250, width: 700, height: 1100, fill: '#b9dce9' }, svg);
-  if (window.SPAIN) el('path', { d: window.SPAIN, class: 'neighbour' }, svg);
-  const base = el('g', {}, svg);
+  const defs = el('defs', {}, svg);
+  const grad = el('linearGradient', { id: 'sea', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  el('stop', { offset: '0', 'stop-color': '#9fd0e6' }, grad); el('stop', { offset: '1', 'stop-color': '#d3ebf3' }, grad);
+  const shadow = el('filter', { id: 'landshadow', x: '-5%', y: '-5%', width: '110%', height: '110%' }, defs);
+  el('feDropShadow', { dx: 0, dy: 2.2, stdDeviation: 2.4, 'flood-color': '#1b3b52', 'flood-opacity': '.38' }, shadow);
+  const hatch = el('pattern', { id: 'hatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+  el('rect', { width: 6, height: 6, fill: '#e2d8c0' }, hatch); el('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: '#d3c8ac', 'stroke-width': 1.6 }, hatch);
+  el('rect', { x: -400, y: -600, width: 1200, height: 1800, fill: 'url(#sea)' }, svg);
+  if (window.SPAIN) el('path', { d: window.SPAIN, class: 'neighbour', fill: 'url(#hatch)' }, svg);
+  const base = el('g', { filter: 'url(#landshadow)' }, svg);
   land.forEach(r => el('path', { d: r.d, class: 'land' }, base));
   (window.RIVERS || []).forEach(r => el('path', { d: riverD(r), class: 'river-ref' }, svg));
   el('text', { x: 78, y: 330, class: 'map-sea-label', 'text-anchor': 'middle' }, svg).textContent = 'OCEANO ATLÂNTICO';
   el('text', { x: 345, y: 300, class: 'map-sea-label spain-label', 'text-anchor': 'middle' }, svg).textContent = 'ESPANHA';
-  const marks = el('g', {}, svg), labels = el('g', {}, svg);
-  castles.forEach(c => {
+  const marks = el('g', {}, svg);
+  [...castles].sort((p, q) => p.y - q.y).forEach(c => {
     const g = el('g', { class: 'castle', 'data-id': c.id, transform: `translate(${c.x.toFixed(1)},${c.y.toFixed(1)})` }, marks);
-    el('circle', { r: 4.6, class: 'castle-dot' }, g);
-    // Pequena torre com ameias dentro do marcador.
-    el('path', { d: 'M-2.2,2V-0.8H-1.4V-2H-0.6V-0.8H0.6V-2H1.4V-0.8H2.2V2Z', class: 'castle-tower' }, g);
-    const side = LABEL_SIDE[c.id], lx = c.x + (side === 'l' ? -7 : side === 'r' ? 7 : 0), ly = c.y + (side === 'b' ? 13 : side ? 2.6 : -7.5);
-    const label = el('text', { x: lx.toFixed(1), y: ly.toFixed(1), class: 'castle-label', 'text-anchor': side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle' }, labels);
+    const pin = el('g', { class: 'pin' }, g), body = el('g', { class: 'body' }, pin);
+    el('path', { d: 'M0,0C-1.2,-4 -6.5,-6.2 -6.5,-11a6.5,6.5 0 1 1 13,0C6.5,-6.2 1.2,-4 0,0Z', class: 'pin-shape' }, body);
+    el('path', { d: 'M-3.5,-7.6V-13.2H-2.4V-14.7H-1.2V-13.2H-0.6V-14.7H0.6V-13.2H1.2V-14.7H2.4V-13.2H3.5V-7.6Z', class: 'pin-castle' }, body);
+    el('path', { d: 'M-1,-7.6V-9.7a1,1 0 0 1 2,0V-7.6Z', class: 'pin-gate' }, body);
+    const side = LABEL_SIDE[c.id];
+    const label = el('text', { x: side === 'l' ? -9 : side === 'r' ? 9 : 0, y: side === 'b' ? 9 : side ? -8.5 : -20, class: 'castle-label', 'text-anchor': side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle' }, pin);
     label.textContent = c.name; label.style.display = 'none';
     nodes.set(c.id, { g, label });
   });
+  applyView();
 }
+
+// ---- Zoom e arrastar (para separar castelos muito próximos) ----
+const VB = { x: 0, y: 0, w: 400, h: 600 }; let zoom = 1;
+function applyView() {
+  svg.setAttribute('viewBox', `${VB.x.toFixed(1)} ${VB.y.toFixed(1)} ${VB.w.toFixed(1)} ${VB.h.toFixed(1)}`);
+  svg.style.setProperty('--s', (0.82 / Math.pow(zoom, 0.62)).toFixed(3));
+}
+function zoomAt(f, px, py) {
+  const nz = Math.max(1, Math.min(6, zoom * f)); f = nz / zoom; if (f === 1) return;
+  VB.x = px - (px - VB.x) / f; VB.y = py - (py - VB.y) / f; VB.w /= f; VB.h /= f; zoom = nz; clampView(); applyView();
+}
+function clampView() {
+  VB.x = Math.max(-60, Math.min(460 - VB.w, VB.x)); VB.y = Math.max(-40, Math.min(640 - VB.h, VB.y));
+  if (zoom === 1) { VB.x = 0; VB.y = 0; VB.w = 400; VB.h = 600; }
+}
+function resetView() { zoom = 1; VB.x = 0; VB.y = 0; VB.w = 400; VB.h = 600; applyView(); }
+function toSvg(cx, cy) { const m = svg.getScreenCTM(); return m ? new DOMPoint(cx, cy).matrixTransform(m.inverse()) : { x: 200, y: 300 }; }
+const pointers = new Map(); let dragged = false, lastDist = 0;
+svg.addEventListener('pointerdown', e => { pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY }); dragged = false; lastDist = 0; });
+svg.addEventListener('pointermove', e => {
+  const p = pointers.get(e.pointerId); if (!p) return;
+  const m = svg.getScreenCTM(); if (!m) return;
+  if (pointers.size === 1) {
+    if (Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > 6) dragged = true;
+    if (dragged && zoom > 1) { VB.x -= (e.clientX - p.x) / m.a; VB.y -= (e.clientY - p.y) / m.d; clampView(); applyView(); }
+  } else if (pointers.size === 2) {
+    dragged = true; const o = [...pointers].find(([id]) => id !== e.pointerId)[1];
+    const d = Math.hypot(e.clientX - o.x, e.clientY - o.y);
+    if (lastDist) { const c = toSvg((e.clientX + o.x) / 2, (e.clientY + o.y) / 2); zoomAt(d / lastDist, c.x, c.y); }
+    lastDist = d;
+  }
+  p.x = e.clientX; p.y = e.clientY;
+});
+const endPtr = e => { pointers.delete(e.pointerId); lastDist = 0; };
+svg.addEventListener('pointerup', endPtr); svg.addEventListener('pointercancel', endPtr); svg.addEventListener('pointerleave', endPtr);
+svg.addEventListener('wheel', e => { e.preventDefault(); const c = toSvg(e.clientX, e.clientY); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, c.x, c.y); }, { passive: false });
+function zoomBtn(f) { zoomAt(f, VB.x + VB.w / 2, VB.y + VB.h / 2); }
 
 function nearest(evt) {
   const m = svg.getScreenCTM(); if (!m) return null;
   const p = new DOMPoint(evt.clientX, evt.clientY).matrixTransform(m.inverse());
-  let hit = null, best = TAP_RADIUS;
+  let hit = null, best = TAP_RADIUS / Math.pow(zoom, 0.8);
   for (const c of castles) { const d = Math.hypot(c.x - p.x, c.y - p.y); if (d < best) { best = d; hit = c; } }
   return hit;
 }
@@ -60,13 +106,30 @@ function show(s) { ['start', 'game', 'end'].forEach(x => $('screen-' + x).classL
 function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function current() { return byId.get(deck[idx]); }
 function total() { return mode === 'explore' ? castles.length : deck.length; }
-function mark(id, cls) { const n = nodes.get(id); n.g.classList.add(cls); n.label.style.display = ''; n.g.parentNode.append(n.g); }
+function mark(id, cls) {
+  const n = nodes.get(id); n.g.classList.add(cls); n.label.style.display = ''; n.g.parentNode.append(n.g);
+  const ring = el('circle', { r: 5, class: 'ring ' + cls }, n.g); n.g.prepend(ring); setTimeout(() => ring.remove(), 900);
+}
+function hearts() {
+  $('lives').textContent = mode === 'explore' ? '' : '♥'.repeat(Math.max(0, TRIES[mode] - tries)) + '♡'.repeat(Math.min(TRIES[mode], tries));
+}
+function confetti() {
+  const box = document.createElement('div'); box.className = 'confetti';
+  const cols = ['#f2c14e', '#c8102e', '#21965a', '#fdfaf2', '#4aa3df'];
+  for (let i = 0; i < 46; i++) {
+    const c = document.createElement('i');
+    c.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};animation-delay:${(Math.random() * .6).toFixed(2)}s;animation-duration:${(1.8 + Math.random() * 1.4).toFixed(2)}s;transform:rotate(${Math.floor(Math.random() * 360)}deg)`;
+    box.append(c);
+  }
+  document.body.append(box); setTimeout(() => box.remove(), 3800);
+}
 function setPrompt() {
   tries = 0; locked = false;
   const ex = mode === 'explore';
   $('prompt-label').textContent = ex ? 'Explora o mapa' : 'Encontra o castelo';
   $('prompt-name').textContent = ex ? 'Toca num castelo' : current().name;
   $('hintline').textContent = ex ? 'Toca nos castelos para ver o nome e uma curiosidade.' : 'Toca no castelo certo no mapa.';
+  hearts();
 }
 function update() {
   const done = mode === 'explore' ? seen.size : idx;
@@ -87,7 +150,7 @@ function begin() {
   stopAll();
   deck = shuffle(castles.map(c => c.id)).slice(0, ROUND); idx = errors = correct = tries = 0;
   seen = new Set(); missed = new Set(); start = Date.now(); locked = false;
-  draw(); show('game');
+  resetView(); draw(); show('game');
   const ex = mode === 'explore';
   $('errors').style.visibility = ex ? 'hidden' : '';
   $('timer').style.visibility = ex ? 'hidden' : '';
@@ -112,7 +175,8 @@ function tap(c) {
     correct++; locked = true; mark(c.id, 'done'); toast('✓ ' + c.name, true); next(600);
     return;
   }
-  errors++; tries++; vibrate(60);
+  errors++; tries++; vibrate(60); hearts();
+  const pr = $('prompt'); pr.classList.remove('shake'); void pr.offsetWidth; pr.classList.add('shake');
   toast(mode === 'hard' ? '✕ Errado' : '✕ Esse é o ' + full(c) + '. Tenta novamente.');
   update();
   if (tries >= TRIES[mode]) {
@@ -136,6 +200,7 @@ function end() {
   $('end-title').textContent = pct === 100 ? 'Excelente, conheces os castelos!' : pct >= 70 ? 'Muito bem!' : 'Continua a praticar!';
   $('time').textContent = fmt(ms); $('accuracy').textContent = pct + '%'; $('mistakes').textContent = errors;
   $('missed').textContent = missed.size ? 'Castelos para rever: ' + castles.filter(c => missed.has(c.id)).map(c => c.name).join(', ') : 'Acertaste todos os castelos!';
+  if (pct >= 75) confetti();
   const all = loadBest(), b = all[mode];
   if (!b || pct > b.pct || (pct === b.pct && ms < b.ms)) { all[mode] = { pct, ms }; saveBest(all); $('missed').textContent += ' · Novo recorde!'; }
 }
@@ -148,11 +213,12 @@ document.querySelectorAll('.mode').forEach(b => b.onclick = () => {
   showBest();
 });
 svg.addEventListener('click', e => {
-  if (!$('screen-game').classList.contains('active')) return;
+  if (!$('screen-game').classList.contains('active') || dragged) return;
   const c = nearest(e);
   if (c) tap(c);
   else if (mode !== 'explore' && !locked) toast('Toca mais perto de um castelo.');
 });
+$('zin').onclick = () => zoomBtn(1.6); $('zout').onclick = () => zoomBtn(1 / 1.6); $('zreset').onclick = resetView;
 draw(); showBest();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

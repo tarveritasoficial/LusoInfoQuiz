@@ -1,5 +1,5 @@
 // Rede primeiro (sempre a versão mais recente online), cache como recurso offline.
-const CACHE = 'lusoinfoquiz-v13';
+const CACHE = 'lusoinfoquiz-v14';
 const FILES = ['./', 'index.html', 'rivers-map.html', 'rivers-map.js', 'castles-map.html', 'castles-map.js', 'style.css', 'game.js', 'maps/distritos.js', 'maps/nuts1.js', 'maps/nuts2.js', 'maps/nuts3.js', 'maps/concelhos.js', 'maps/rivers.js', 'maps/castles.js', 'icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
