@@ -2,22 +2,26 @@
 (() => {
 'use strict';
 if (!window.QuizCore) throw new Error('QuizCore não foi carregado antes de peaks-map.js.');
-const el = QuizCore.el;
 const K = Math.cos(39.56 * Math.PI / 180);
 const S = Math.min(268 / (3.4 * K), 580 / 5.22);
 const OX = 125 + (268 - 3.4 * K * S) / 2;
 const OY = 10 + (580 - 5.22 * S) / 2;
 const project = (lon, lat) => [OX + (lon + 9.55) * K * S, OY + (42.17 - lat) * S];
 const raw = Array.isArray(window.PEAKS) ? window.PEAKS : [];
-const items = raw.map(([id,name,lon,lat,tip,xInset,yInset]) => {
-  const p = Number.isFinite(xInset) && Number.isFinite(yInset) ? [xInset,yInset] : project(lon,lat);
-  return {id,name,tip,x:p[0],y:p[1]};
-});
-if (!items.length) throw new Error('Não foram encontrados pontos no ficheiro maps/peaks.js.');
+const ids = new Set();
+const items = raw.filter(row => Array.isArray(row) && row.length >= 5).map(([id,name,lon,lat,tip,xInset,yInset]) => {
+  const inset = Number.isFinite(xInset) && Number.isFinite(yInset);
+  const coords = inset ? [xInset,yInset] : (Number.isFinite(lon) && Number.isFinite(lat) ? project(lon,lat) : [NaN,NaN]);
+  if (!id || !name || ids.has(id) || !Number.isFinite(coords[0]) || !Number.isFinite(coords[1])) return null;
+  ids.add(id);
+  return {id,name,tip:String(tip || ''),x:coords[0],y:coords[1]};
+}).filter(Boolean);
+if (!items.length) throw new Error('Não foram encontrados pontos válidos em maps/peaks.js.');
+if (items.length !== raw.length) console.warn('[LusoInfoQuiz] Alguns pontos foram ignorados por dados inválidos ou IDs repetidos.', {total:raw.length,validos:items.length});
 const regions = window.LEVELS && window.LEVELS.distritos && Array.isArray(window.LEVELS.distritos.regions)
   ? window.LEVELS.distritos.regions : [];
-const land = regions.filter(r => r.id !== 'açores' && r.id !== 'madeira');
-const islands = regions.filter(r => r.id === 'açores' || r.id === 'madeira');
+const land = regions.filter(r => r && typeof r.d === 'string' && r.id !== 'açores' && r.id !== 'madeira');
+const islands = regions.filter(r => r && typeof r.d === 'string' && (r.id === 'açores' || r.id === 'madeira'));
 const nodes = new Map();
 const riverD = r => (r.lines || []).map(line => {
   let d = '';
@@ -41,6 +45,7 @@ function draw(svg) {
   // Insets cartográficos: as geometrias dos arquipélagos vêm do mesmo mapa distrital.
   const islandLayer=el('g',{},svg);
   islands.forEach(r=>el('path',{d:r.d,class:'island-land'},islandLayer));
+  if (!islands.length) console.warn('[LusoInfoQuiz] Geometrias dos Açores/Madeira não encontradas; os marcadores insulares continuam disponíveis.');
   el('text',{x:68,y:49,class:'island-title','text-anchor':'middle'},svg).textContent='AÇORES';
   el('text',{x:67,y:207,class:'island-title','text-anchor':'middle'},svg).textContent='MADEIRA';
   el('text',{x:78,y:330,class:'map-sea-label','text-anchor':'middle'},svg).textContent='OCEANO ATLÂNTICO';
@@ -70,6 +75,7 @@ QuizCore.start({
   allRight:'Acertaste em todos os locais!',near:'de uma serra ou pico',
   items,bestKey:'lusoinfoquiz-peaks-best',draw,
   hit(pt,tol){
+    if (!pt || !Number.isFinite(pt.x) || !Number.isFinite(pt.y)) return null;
     let hit=null,best=tol+2;
     for(const q of items){const d=Math.hypot(q.x-pt.x,q.y-pt.y);if(d<best){best=d;hit=q;}}
     return hit;
