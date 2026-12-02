@@ -46,9 +46,9 @@ function draw(svg){
 }
 QuizCore.start({
  id:'waterfalls',tag:'Geografia',title:'Cascatas de Portugal',unit:'cascata',units:'cascatas',
- hero:'<svg class="hero" viewBox="0 0 112 112"><circle cx="56" cy="56" r="52" fill="undefined"/><circle cx="56" cy="56" r="52" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><text x="56" y="72" text-anchor="middle" font-size="48">💧</text></svg>',
- lead:'Descobre quedas de água conhecidas de Portugal continental, Açores e Madeira. <strong>Toca no marcador correto no mapa.</strong>',find:'Encontra cascata',tapHint:'Toca no marcador correspondente. Podes usar o zoom para aproximar.',exploreTap:'Explora as cascatas',exploreHint:'Toca nos marcadores para conhecer os locais e ler uma curiosidade.',revealLabel:'Era este local',allFound:'Exploraste todos os locais!',perfect:'lusoinfoquiz-waterfalls-best',review:'Locais para rever: ',allRight:'Acertaste em todos os locais!',near:'de uma cascata',
- items,bestKey:'#268f9d',draw,
+ hero:'<svg class="hero" viewBox="0 0 112 112"><circle cx="56" cy="56" r="52" fill="#268f9d"/><circle cx="56" cy="56" r="52" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><text x="56" y="72" text-anchor="middle" font-size="48">💧</text></svg>',
+ lead:'Descobre quedas de água conhecidas de Portugal continental, Açores e Madeira. <strong>Toca no marcador correto no mapa.</strong>',find:'Encontra cascata',tapHint:'Toca no marcador correspondente. Podes usar o zoom para aproximar.',exploreTap:'Explora as cascatas',exploreHint:'Toca nos marcadores para conhecer os locais e ler uma curiosidade.',revealLabel:'Era este local',allFound:'Exploraste todos os locais!',perfect:'Excelente, conheces as cascatas portuguesas!',review:'Locais para rever: ',allRight:'Acertaste em todos os locais!',near:'de uma cascata',
+ items,bestKey:'lusoinfoquiz-waterfalls-best',draw,
  hit(pt,tol){if(!pt||!Number.isFinite(pt.x)||!Number.isFinite(pt.y))return null;let hit=null,best=tol+2;for(const p of items){const d=Math.hypot(p.x-pt.x,p.y-pt.y);if(d<best){best=d;hit=p;}}return hit;},
  mark(p,cls){const n=nodes.get(p.id);if(!n)return;n.g.classList.add(cls);QuizCore.showLabel(n.label);n.g.parentNode.append(n.g);},
  isMarked(p){const g=nodes.get(p.id)?.g;return !!g&&(g.classList.contains('done')||g.classList.contains('revealed'));},
