@@ -14,7 +14,7 @@ const items = raw.filter(row => Array.isArray(row) && row.length >= 5).map(([id,
   const coords = inset ? [xInset,yInset] : (Number.isFinite(lon) && Number.isFinite(lat) ? project(lon,lat) : [NaN,NaN]);
   if (!id || !name || ids.has(id) || !Number.isFinite(coords[0]) || !Number.isFinite(coords[1])) return null;
   ids.add(id);
-  return {id,name,tip:String(tip || ''),x:coords[0],y:coords[1]};
+  return {id,name,tip:String(tip || ''),x:coords[0],y:coords[1],isInset:inset};
 }).filter(Boolean);
 if (!items.length) throw new Error('Não foram encontrados pontos válidos em maps/peaks.js.');
 if (items.length !== raw.length) console.warn('[LusoInfoQuiz] Alguns pontos foram ignorados por dados inválidos ou IDs repetidos.', {total:raw.length,validos:items.length});
@@ -54,9 +54,9 @@ function draw(svg) {
 
   const marks=el('g',{},svg);
   items.slice().sort((a,b)=>a.y-b.y).forEach(p=>{
-    const g=el('g',{class:'peak','data-id':p.id,transform:`translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`},marks);
-    el('circle',{r:10,class:'peak-halo'},g);
-    el('path',{d:'M-7,4 L0,-8 L7,4 Z',class:'peak-symbol'},g);
+    const g=el('g',{class:p.isInset?'peak peak-island':'peak','data-id':p.id,transform:`translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`},marks);
+    el('circle',{r:p.isInset?7.5:10,class:'peak-halo'},g);
+    el('path',{d:p.isInset?'M-5,3 L0,-6 L5,3 Z':'M-7,4 L0,-8 L7,4 Z',class:'peak-symbol'},g);
     el('circle',{r:2.2,class:'peak-dot'},g);
     const label=el('text',{x:0,y:-15,class:'peak-label','text-anchor':'middle'},g);
     label.textContent=p.name.replace(/^Serra /,'');
