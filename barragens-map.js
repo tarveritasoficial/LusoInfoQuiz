@@ -52,7 +52,7 @@ QuizCore.start({id:'barragens',tag:'Geografia',title:'Barragens e Albufeiras de 
  lead:'Localiza as barragens no mapa e aprende o rio represado e o nome da albufeira criada. <strong>Toca no marcador correto no mapa.</strong>',
  find:'Encontra a barragem',tapHint:'Toca no marcador correspondente. Os rios estão assinalados a azul; usa o zoom para aproximar locais próximos.',
  exploreTap:'Explora as barragens',exploreHint:'Toca nos marcadores para conhecer a barragem e a sua localização.',
- revealLabel:'Era esta barragem',allFound:'Exploraste todas as barragens!',perfect:'Excelente conhecimento dos recursos hídricos de Portugal!',
+ revealLabel:'Era esta barragem',foundLabel:'Barragem identificada',allFound:'Exploraste todas as barragens!',perfect:'Excelente conhecimento dos recursos hídricos de Portugal!',
  review:'Barragens para rever: ',allRight:'Acertaste em todas as barragens!',near:'de uma barragem',
  items,round:15,bestKey:'lusoinfoquiz-barragens-best',draw,
  details:p=>'Rio: '+p.river+' · Albufeira: '+p.reservoir+'. '+p.tip,

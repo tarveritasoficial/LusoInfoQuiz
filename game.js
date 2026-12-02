@@ -32,7 +32,7 @@
   const INSETS = ['açores', 'madeira'];
 
   const $ = sel => document.querySelector(sel);
-  const screens = { start: $('#screen-start'), game: $('#screen-game'), end: $('#screen-end') };
+  const screens = { home: $('#screen-home'), start: $('#screen-start'), game: $('#screen-game'), end: $('#screen-end') };
   const map = $('#map');
 
   const store = {
@@ -445,7 +445,7 @@
   async function share() {
     const r = state && state.result;
     const text = r
-      ? `Encontrei as ${TOTAL} ${infoFor(level).unit} de Portugal em ${fmtTime(r.time)} com ${r.errors} erros ${'★'.repeat(r.stars)} — LusoInfoQuiz`
+      ? `Encontrei ${TOTAL} ${infoFor(level).unit} de Portugal em ${fmtTime(r.time)} com ${r.errors} erros ${'★'.repeat(r.stars)} — LusoInfoQuiz`
       : 'LusoInfoQuiz — conheces o mapa de Portugal?';
     const url = location.href.split('#')[0];
     try {
@@ -462,6 +462,16 @@
     show('start');
   }
 
+  // O menu por capítulos é a página inicial; "#mapa" abre a escolha do mapa (o botão Voltar funciona).
+  function route() {
+    quit();
+    if (location.hash !== '#mapa') { if (window.GameHub) GameHub.refresh(); show('home'); }
+  }
+  function goHome() {
+    if (location.hash === '#mapa') location.hash = '';
+    else route();
+  }
+
   // ---------- Ligações ----------
   map.addEventListener('click', e => {
     const id = e.target.dataset && e.target.dataset.id;
@@ -475,12 +485,10 @@
   document.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => selectMode(b.dataset.mode)));
   $('#btn-play').addEventListener('click', startGame);
   $('#btn-again').addEventListener('click', startGame);
-  $('#btn-menu').addEventListener('click', quit);
+  $('#btn-menu').addEventListener('click', goHome);
+  window.addEventListener('hashchange', route);
+  route();
   $('#btn-quit').addEventListener('click', quit);
   $('#btn-share').addEventListener('click', share);
   $('#btn-sound').addEventListener('click', () => { soundOn = !soundOn; store.set('sound', soundOn); updateSoundBtn(); if (soundOn) sfx.ok(); });
-
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
 })();

@@ -11,15 +11,24 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css?v=20261202scroll1">
+  <link rel="stylesheet" href="style.css?v=20261202chapters">
 </head>
 <body>
   <div id="app">
-    <section id="screen-start" class="screen active">
+    <section id="screen-home" class="screen active">
+      <div class="home">
+        <header class="home-header">
+          <div class="crest" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#shield"/></svg></div>
+          <div><h1>LusoInfoQuiz</h1><p class="lead">Escolhe um capítulo e põe-te à prova.</p></div>
+        </header>
+        <main class="chapters" data-more-games=""></main>
+      </div>
+    </section>
+    <section id="screen-start" class="screen">
       <div class="start-card">
-        <div class="crest" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#shield"/></svg></div>
-        <h1>LusoInfoQuiz</h1>
-        <p class="lead">Escolhe um mapa e começa a jogar.</p>
+        <nav class="game-nav"><a href="#">← Menu</a></nav>
+        <h2>Mapa de Portugal</h2>
+        <p class="lead">Encontra <span id="lead-what"></span>.</p>
         <div id="levels" class="levels" role="radiogroup" aria-label="Mapa"></div>
         <select id="district" class="district" aria-label="Distrito" hidden></select>
         <div class="modes" role="radiogroup" aria-label="Modo de jogo">
@@ -28,10 +37,6 @@
           <button class="mode" data-mode="explore" role="radio" aria-checked="false"><b>Explorar</b></button>
         </div>
         <button id="btn-play" class="btn primary">Jogar</button>
-        <section class="game-library" aria-label="Outros jogos">
-          <h2 class="game-library-title">Mais desafios</h2>
-          <div data-more-games="regions"></div>
-        </section>
         <p id="best-line" class="best"></p>
       </div>
     </section>
@@ -54,5 +59,5 @@
     </section>
   </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="shield" viewBox="0 0 64 64"><path d="M32 4l24 8v18c0 15-10 25-24 30C18 55 8 45 8 30V12z" fill="#c8102e"/><path d="M32 10l18 6v14c0 11-7 19-18 23-11-4-18-12-18-23V16z" fill="#fff"/><g fill="#0d3b66"><rect x="28" y="20" width="8" height="10" rx="2"/><rect x="19" y="31" width="8" height="10" rx="2"/><rect x="37" y="31" width="8" height="10" rx="2"/><rect x="28" y="31" width="8" height="10" rx="2"/><rect x="28" y="42" width="8" height="8" rx="2"/></g></symbol></defs></svg>
-  <script src="maps/distritos.js?v=20261202k"></script><script src="maps/nuts1.js?v=20261202k"></script><script src="maps/nuts2.js?v=20261202k"></script><script src="maps/nuts3.js?v=20261202k"></script><script src="maps/concelhos.js?v=20261202k"></script><script src="games.js?v=20261202k"></script><script src="game.js?v=20261202k"></script>
+  <script src="maps/distritos.js?v=20261202chapters"></script><script src="maps/nuts1.js?v=20261202chapters"></script><script src="maps/nuts2.js?v=20261202chapters"></script><script src="maps/nuts3.js?v=20261202chapters"></script><script src="maps/concelhos.js?v=20261202chapters"></script><script src="games.js?v=20261202chapters"></script><script src="game.js?v=20261202chapters"></script>
 </body></html>
