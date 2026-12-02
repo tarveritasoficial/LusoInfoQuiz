@@ -24,7 +24,7 @@ window.BARRAGENS = [
  ['pracana','Pracana',-7.83,39.62,'Ocreza','Pracana','No rio Ocreza, entre os concelhos de Mação e Proença-a-Nova.'],
  ['crestuma-lever','Crestuma-Lever',-8.40,41.07,'Douro','Crestuma-Lever','No rio Douro, a montante da cidade do Porto.'],
  ['foz-tua','Foz Tua',-7.42,41.22,'Tua','Foz Tua','No rio Tua, na zona de confluência com o Douro.'],
- ['monte-rocha','Monte da Rocha',-8.25,37.68,'Ribeira de Santa Catarina','Monte da Rocha','No rio Sado, no concelho de Ourique.'],
+ ['monte-rocha','Monte da Rocha',-8.25,37.68,'Sado','Monte da Rocha','No rio Sado, no concelho de Ourique.'],
  ['roxo','Roxo',-8.02,37.93,'Ribeira do Roxo','Roxo','No concelho de Aljustrel, importante para o regadio do Alentejo.'],
  ['odivelas','Odivelas',-8.17,38.13,'Ribeira de Odivelas','Odivelas','No concelho de Ferreira do Alentejo, na bacia do Sado.'],
  ['valeira','Valeira',-7.35,41.13,'Douro','Valeira','No rio Douro, entre São João da Pesqueira e Carrazeda de Ansiães.'],
