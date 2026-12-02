@@ -13,7 +13,7 @@ body[data-game=rivers]{--ocean:#0b4a6f;--ocean-2:#082c47;background:radial-gradi
 #quiz-map{width:100%;height:100%;display:block;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
 .neighbour{stroke:#cbbf9f;stroke-width:.6;stroke-linejoin:round}
 .land{fill:#f6e9c6;stroke:#bba67a;stroke-width:.7;stroke-linejoin:round}
-.map-sea-label{font-size:7px;letter-spacing:1.4px;font-weight:800;fill:#3f7894;opacity:.85;pointer-events:none}.map-sea-label.spain-label{fill:#8a7e66}
+.map-sea-label{font-size:7px;letter-spacing:1.4px;font-weight:800;fill:#000;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:2px;stroke-linejoin:round;opacity:1;pointer-events:none}.map-sea-label.spain-label{fill:#000}
 .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
 .zoom button{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.7);background:rgba(20,30,60,.8);color:#fff;font-size:1.3rem;font-weight:700;cursor:pointer;line-height:1;backdrop-filter:blur(4px)}
 .zoom button:active{transform:scale(.92)}
@@ -30,7 +30,7 @@ body[data-game=rivers] .prompt::before{content:'🌊';position:absolute;left:12p
 .river-casing{fill:none;stroke:rgba(255,255,255,.92);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .river-line{fill:none;stroke:#1686bd;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .river-line.done{stroke:#21965a;stroke-width:4.2}.river-line.revealed{stroke:#df9225;stroke-width:4.2}
-.river-label{font-size:8px;fill:#103b59;paint-order:stroke;stroke:#fff;stroke-width:2.8px;stroke-linejoin:round;text-anchor:middle;pointer-events:none;font-weight:800}
+.river-label{font-size:8px;fill:#000;paint-order:stroke;stroke:#fff;stroke-width:2.8px;stroke-linejoin:round;text-anchor:middle;pointer-events:none;font-weight:800}
 
 /* Castelos */
 .river-ref{fill:none;stroke:#7fbad6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:.9}
