@@ -43,7 +43,7 @@ body[data-game=rivers] .prompt::before{content:'🌊';position:absolute;left:12p
 .ring{fill:none;stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:ripple .9s ease-out forwards;pointer-events:none}
 .ring.done{stroke:#21965a}.ring.revealed{stroke:#e0a02a}
 @keyframes ripple{from{transform:scale(.4);opacity:1}to{transform:scale(4.2);opacity:0}}
-.castle-label{font-size:8.2px;font-family:Georgia,'Times New Roman',serif;fill:#3a1a14;paint-order:stroke;stroke:#fff;stroke-width:2.8px;stroke-linejoin:round;pointer-events:none;font-weight:800}
+.castle-label{font-size:16px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:#24170f;paint-order:stroke fill;stroke:#fff;stroke-width:4.8px;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;font-weight:900;letter-spacing:.1px}
 
 /* Fim de jogo */
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
