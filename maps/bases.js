@@ -28,10 +28,12 @@ window.BASES = [
  ['abrantes','Regimento de Apoio Militar de Emergência — Abrantes',-8.20,39.46,'Unidade do Exército dedicada ao apoio militar de emergência.'],
  ['caldas','Escola de Sargentos do Exército — Caldas da Rainha',-9.14,39.40,'Estabelecimento de formação de sargentos do Exército.'],
  ['amadora','Regimento de Lanceiros n.º 2 — Amadora',-9.23,38.75,'Unidade do Exército sediada na Amadora.'],
+ ['carregueira','Regimento de Comandos — Serra da Carregueira',-9.26,38.79,'Unidade de tropas especiais do Exército, na Serra da Carregueira.'],
 
  ['alfeite','Base Naval de Lisboa — Alfeite',-9.14,38.67,'Principal base naval da Marinha Portuguesa, no Alfeite.'],
  ['fuzileiros','Escola de Fuzileiros — Vale do Zebro',-9.04,38.66,'Estabelecimento de formação do Corpo de Fuzileiros.'],
- ['pdelgada','Comando da Zona Marítima dos Açores — Ponta Delgada',null,null,'Comando territorial da Marinha nos Açores.',62,93],
+ ['pdelgada','Comando da Zona Militar dos Açores — Ponta Delgada',null,null,'Comando territorial do Exército nos Açores.',62,93],
+ ['arrifes','Regimento de Guarnição n.º 2 — Arrifes',null,null,'Unidade do Exército na ilha de São Miguel, Açores.',55,108],
  ['angra','Regimento de Guarnição n.º 1 — Terceira',null,null,'Unidade do Exército na ilha Terceira, Açores.',91,105],
  ['funchal','Regimento de Guarnição n.º 3 — Funchal',null,null,'Unidade do Exército na Madeira.',102,229]
 ];
