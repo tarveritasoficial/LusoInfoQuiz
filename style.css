@@ -193,3 +193,6 @@ h2 { margin: 0; font-size: 1.8rem; }
 .game-nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
 .game-clock{font-variant-numeric:tabular-nums;font-weight:750}
 @media(min-width:700px){.game-library{max-width:100%}}
+[data-more-games]{display:grid;gap:9px;width:100%}
+.game-best{margin-left:auto;flex:0 0 auto;font-style:normal;font-size:.72rem;font-weight:800;color:#3a2a00;background:var(--gold);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.end .game-library{margin-top:14px}

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#0d3b66">
-  <meta name="description" content="LusoInfoQuiz: jogos interativos de geografia de Portugal sobre distritos, concelhos, regiões e rios.">
+  <meta name="description" content="LusoInfoQuiz: jogos interativos sobre Portugal: mapa de distritos e concelhos, rios e castelos.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>LusoInfoQuiz · Geografia de Portugal</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css?v=20261130b">
+  <link rel="stylesheet" href="style.css?v=20261202b">
 </head>
 <body>
   <div id="app">
@@ -30,8 +30,7 @@
         <button id="btn-play" class="btn primary">Jogar</button>
         <section class="game-library" aria-label="Outros jogos">
           <h2 class="game-library-title">Mais desafios</h2>
-          <a href="rivers-map.html" class="game-link"><span class="game-icon" aria-hidden="true">🗺️</span><span class="game-copy"><strong>Localizar os rios no mapa</strong><small>Quiz geográfico · toca diretamente nos rios</small></span></a>
-          <a href="castles-map.html" class="game-link"><span class="game-icon" aria-hidden="true">🏰</span><span class="game-copy"><strong>Localizar os castelos no mapa</strong><small>Quiz geográfico · 37 castelos de Portugal</small></span></a>
+          <div data-more-games="regions"></div>
         </section>
         <p id="best-line" class="best"></p>
       </div>
@@ -50,9 +49,10 @@
       <div class="start-card end"><div id="stars" class="stars" aria-hidden="true"></div><h2 id="end-title">Muito bem!</h2>
         <div class="results"><div><b id="res-time">0:00</b><small>tempo</small></div><div><b id="res-acc">100%</b><small>precisão</small></div><div><b id="res-err">0</b><small>erros</small></div></div>
         <p id="res-record" class="best"></p><div id="res-missed" class="missed"></div><button id="btn-again" class="btn primary">Jogar outra vez</button><div class="row"><button id="btn-share" class="btn ghost">Partilhar</button><button id="btn-menu" class="btn ghost">Menu</button></div>
+        <section class="game-library"><h2 class="game-library-title">Experimenta também</h2><div data-more-games="regions"></div></section>
       </div>
     </section>
   </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="shield" viewBox="0 0 64 64"><path d="M32 4l24 8v18c0 15-10 25-24 30C18 55 8 45 8 30V12z" fill="#c8102e"/><path d="M32 10l18 6v14c0 11-7 19-18 23-11-4-18-12-18-23V16z" fill="#fff"/><g fill="#0d3b66"><rect x="28" y="20" width="8" height="10" rx="2"/><rect x="19" y="31" width="8" height="10" rx="2"/><rect x="37" y="31" width="8" height="10" rx="2"/><rect x="28" y="31" width="8" height="10" rx="2"/><rect x="28" y="42" width="8" height="8" rx="2"/></g></symbol></defs></svg>
-  <script src="maps/distritos.js?v=20261130b"></script><script src="maps/nuts1.js?v=20261130b"></script><script src="maps/nuts2.js?v=20261130b"></script><script src="maps/nuts3.js?v=20261130b"></script><script src="maps/concelhos.js?v=20261130b"></script><script src="game.js?v=20261130b"></script>
+  <script src="maps/distritos.js?v=20261202b"></script><script src="maps/nuts1.js?v=20261202b"></script><script src="maps/nuts2.js?v=20261202b"></script><script src="maps/nuts3.js?v=20261202b"></script><script src="maps/concelhos.js?v=20261202b"></script><script src="games.js?v=20261202b"></script><script src="game.js?v=20261202b"></script>
 </body></html>

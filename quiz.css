@@ -1,0 +1,54 @@
+/* Estilos comuns dos quizzes de mapa (rios, castelos). Cada jogo traz o seu tema em body[data-game]. */
+:root{--gold:#f2c14e}
+body[data-game=castles]{--ocean:#2b1f4d;--ocean-2:#161a3a;background:radial-gradient(circle at 15% 8%,rgba(242,193,78,.16),transparent 42%),radial-gradient(circle at 90% 95%,rgba(200,16,46,.14),transparent 45%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 22px),linear-gradient(170deg,#3a2a66,#1a1c40 60%,#10172f)}
+body[data-game=rivers]{--ocean:#0b4a6f;--ocean-2:#082c47;background:radial-gradient(circle at 15% 8%,rgba(127,211,240,.2),transparent 42%),radial-gradient(circle at 90% 95%,rgba(33,150,90,.14),transparent 45%),repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 16px),linear-gradient(170deg,#0f6a99,#0a3f63 60%,#07263d)}
+
+#screen-start .start-card{max-width:420px}
+.hero{width:112px;height:112px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+#screen-start h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:.5px;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+
+/* Mapa */
+.map-wrap{background:#b9dce9;border:2px solid rgba(242,193,78,.55);border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 0 0 4px rgba(255,255,255,.35)}
+#quiz-map{width:100%;height:100%;display:block;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.neighbour{stroke:#cbbf9f;stroke-width:.6;stroke-linejoin:round}
+.land{fill:#f6e9c6;stroke:#bba67a;stroke-width:.7;stroke-linejoin:round}
+.map-sea-label{font-size:7px;letter-spacing:1.4px;font-weight:800;fill:#3f7894;opacity:.85;pointer-events:none}.map-sea-label.spain-label{fill:#8a7e66}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.7);background:rgba(20,30,60,.8);color:#fff;font-size:1.3rem;font-weight:700;cursor:pointer;line-height:1;backdrop-filter:blur(4px)}
+.zoom button:active{transform:scale(.92)}
+
+/* Cartão do pedido */
+.prompt{background:linear-gradient(180deg,#fff8e3,#f6e9c6);border:2px solid var(--gold);color:#3a1a14;position:relative;padding:12px 16px 10px}
+.prompt small{color:#8a5a2b}.prompt strong{font-family:Georgia,'Times New Roman',serif;font-size:2rem;color:#2b1f4d}
+body[data-game=castles] .prompt::before{content:'🏰';position:absolute;left:12px;top:8px;font-size:1.5rem}
+body[data-game=rivers] .prompt::before{content:'🌊';position:absolute;left:12px;top:8px;font-size:1.5rem}
+.lives{position:absolute;right:14px;top:8px;color:#c8102e;letter-spacing:2px;font-size:1rem}
+.hintline{font-size:.82rem;color:#6b5a45;line-height:1.4;margin:0}
+
+/* Rios */
+.river-casing{fill:none;stroke:rgba(255,255,255,.92);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.river-line{fill:none;stroke:#1686bd;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.river-line.done{stroke:#21965a;stroke-width:4.2}.river-line.revealed{stroke:#df9225;stroke-width:4.2}
+.river-label{font-size:8px;fill:#103b59;paint-order:stroke;stroke:#fff;stroke-width:2.8px;stroke-linejoin:round;text-anchor:middle;pointer-events:none;font-weight:800}
+
+/* Castelos */
+.river-ref{fill:none;stroke:#7fbad6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:.9}
+.castle{cursor:pointer}.pin{transform:scale(var(--s,.8));transition:transform .18s ease}.body{transform-box:view-box;transform-origin:0 0}
+.pin-shape{fill:#b8402b;stroke:#fff;stroke-width:1.3;stroke-linejoin:round;filter:drop-shadow(0 1.2px 1.2px rgba(0,0,0,.35))}.pin-castle{fill:#fff}.pin-gate{fill:#b8402b}
+.castle:hover .pin-shape{fill:#d4553b}
+.castle.done .pin-shape,.castle.done .pin-gate{fill:#21965a}.castle.revealed .pin-shape,.castle.revealed .pin-gate{fill:#e0a02a}
+.castle.done .body,.castle.revealed .body{animation:drop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes drop{0%{transform:translateY(-14px) scale(.6);opacity:.2}60%{transform:translateY(1px) scale(1.2)}100%{transform:none;opacity:1}}
+.ring{fill:none;stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:ripple .9s ease-out forwards;pointer-events:none}
+.ring.done{stroke:#21965a}.ring.revealed{stroke:#e0a02a}
+@keyframes ripple{from{transform:scale(.4);opacity:1}to{transform:scale(4.2);opacity:0}}
+.castle-label{font-size:8.2px;font-family:Georgia,'Times New Roman',serif;fill:#3a1a14;paint-order:stroke;stroke:#fff;stroke-width:2.8px;stroke-linejoin:round;pointer-events:none;font-weight:800}
+
+/* Fim de jogo */
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{top:105%;margin-left:40px;transform:rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.hero,.castle .body,.ring,.confetti i{animation:none!important}}
+
+@media(min-aspect-ratio:1/1) and (min-width:700px){#screen-game.active{display:grid;grid-template-columns:minmax(260px,340px) 1fr;grid-template-rows:auto auto 1fr;column-gap:24px;max-width:1100px;margin:0 auto}.hud,.progress{grid-column:1}.prompt{grid-column:1;align-self:start;padding:22px 16px}.prompt strong{font-size:2rem}.map-wrap{grid-column:2;grid-row:1/4;margin:0}}
