@@ -16,17 +16,15 @@ function template(c) {
   return `
 <section id="screen-start" class="screen active"><div class="start-card">
 <nav class="game-nav"><a href="index.html">← Menu</a></nav>
-<div class="hero-wrap" aria-hidden="true">${c.hero}</div>
-<div class="tag">LusoInfoQuiz · ${c.tag}</div><h1>${c.title}</h1>
-<p class="lead">${c.lead}</p>
+<h1>${c.title}</h1>
 <div class="modes" role="radiogroup" aria-label="Modo de jogo">
-<button class="mode active" data-mode="classic" role="radio" aria-checked="true"><b>Clássico</b><small>3 tentativas por ${c.unit}</small></button>
-<button class="mode" data-mode="hard" role="radio" aria-checked="false"><b>Difícil</b><small>1 tentativa</small></button>
-<button class="mode" data-mode="explore" role="radio" aria-checked="false"><b>Explorar</b><small>Descobre os ${c.units}</small></button>
+<button class="mode active" data-mode="classic" role="radio" aria-checked="true"><b>Clássico</b></button>
+<button class="mode" data-mode="hard" role="radio" aria-checked="false"><b>Difícil</b></button>
+<button class="mode" data-mode="explore" role="radio" aria-checked="false"><b>Explorar</b></button>
 </div>
 <button id="play" class="btn primary">Jogar</button>
 <p class="best" id="best"></p>
-<section class="game-library" aria-label="Outros jogos"><h2 class="game-library-title">Mais desafios</h2><div data-more-games="${c.id}"></div></section>
+<section class="game-library" aria-label="Outros jogos"><h2 class="game-library-title">Outros quizzes</h2><div data-more-games="${c.id}"></div></section>
 </div></section>
 <section id="screen-game" class="screen">
 <header class="hud"><button class="icon-btn" id="quit" aria-label="Sair">←</button><div class="stats"><span id="progress-text">0/0</span><span id="timer" class="game-clock">0:00</span><span id="errors">0 ✕</span></div></header>
@@ -39,7 +37,7 @@ function template(c) {
 <div class="results"><div><b id="time">0:00</b><small>tempo</small></div><div><b id="accuracy">100%</b><small>precisão</small></div><div><b id="mistakes">0</b><small>erros</small></div></div>
 <p id="missed" class="missed"></p><button id="again" class="btn primary">Jogar outra vez</button>
 <div class="row"><button id="share" class="btn ghost">Partilhar</button><button id="menu" class="btn ghost">Menu</button></div>
-<section class="game-library"><h2 class="game-library-title">Experimenta também</h2><div data-more-games="${c.id}"></div></section>
+
 </div></section>`;
 }
 
@@ -114,7 +112,7 @@ function start(c) {
     tries = 0; locked = false; const ex = mode === 'explore';
     $('prompt-label').textContent = ex ? 'Explora o mapa' : c.find;
     $('prompt-name').textContent = ex ? c.exploreTap : current().name;
-    $('hintline').textContent = ex ? c.exploreHint : c.tapHint; hearts();
+    $('hintline').textContent = ex ? 'Toca num local para o identificar.' : 'Toca no mapa.'; hearts();
   }
   function update() {
     const done = mode === 'explore' ? seen.size : idx;

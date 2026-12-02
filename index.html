@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css?v=20261202k">
+  <link rel="stylesheet" href="style.css?v=20261202scroll1">
 </head>
 <body>
   <div id="app">
@@ -19,13 +19,13 @@
       <div class="start-card">
         <div class="crest" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#shield"/></svg></div>
         <h1>LusoInfoQuiz</h1>
-        <p class="lead">Conheces o mapa de Portugal?<br>Encontra <span id="lead-what"></span>.</p>
+        <p class="lead">Escolhe um mapa e começa a jogar.</p>
         <div id="levels" class="levels" role="radiogroup" aria-label="Mapa"></div>
         <select id="district" class="district" aria-label="Distrito" hidden></select>
         <div class="modes" role="radiogroup" aria-label="Modo de jogo">
-          <button class="mode active" data-mode="classic" role="radio" aria-checked="true"><b>Clássico</b><small>3 tentativas por região</small></button>
-          <button class="mode" data-mode="hard" role="radio" aria-checked="false"><b>Difícil</b><small>1 tentativa, sem ajudas</small></button>
-          <button class="mode" data-mode="explore" role="radio" aria-checked="false"><b>Explorar</b><small>Toca e aprende</small></button>
+          <button class="mode active" data-mode="classic" role="radio" aria-checked="true"><b>Clássico</b></button>
+          <button class="mode" data-mode="hard" role="radio" aria-checked="false"><b>Difícil</b></button>
+          <button class="mode" data-mode="explore" role="radio" aria-checked="false"><b>Explorar</b></button>
         </div>
         <button id="btn-play" class="btn primary">Jogar</button>
         <section class="game-library" aria-label="Outros jogos">
