@@ -41,6 +41,7 @@ QuizCore.start({id:'barragens',tag:'Geografia',title:'Barragens e Albufeiras de 
  revealLabel:'Era esta barragem',allFound:'Exploraste todas as barragens!',perfect:'Excelente conhecimento dos recursos hídricos de Portugal!',
  review:'Barragens para rever: ',allRight:'Acertaste em todas as barragens!',near:'de uma barragem',
  items,round:15,bestKey:'lusoinfoquiz-barragens-best',draw,
+ details:p=>'Rio: '+p.river+' · Albufeira: '+p.reservoir+'. '+p.tip,
  hit(pt,tol){if(!pt||!Number.isFinite(pt.x)||!Number.isFinite(pt.y))return null;let hit=null,best=tol+2;for(const p of items){const d=Math.hypot(p.x-pt.x,p.y-pt.y);if(d<best){best=d;hit=p;}}return hit;},
  mark(p,cls){const n=nodes.get(p.id);if(!n)return;n.g.classList.add(cls);QuizCore.showLabel(n.label);n.g.parentNode.append(n.g);},
  isMarked(p){const g=nodes.get(p.id)?.g;return !!g&&(g.classList.contains('done')||g.classList.contains('revealed'));},
