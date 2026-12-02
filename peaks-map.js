@@ -2,6 +2,7 @@
 (() => {
 'use strict';
 if (!window.QuizCore) throw new Error('QuizCore não foi carregado antes de peaks-map.js.');
+const el = QuizCore.el;
 const K = Math.cos(39.56 * Math.PI / 180);
 const S = Math.min(268 / (3.4 * K), 580 / 5.22);
 const OX = 125 + (268 - 3.4 * K * S) / 2;
