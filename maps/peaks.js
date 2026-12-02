@@ -1,5 +1,6 @@
-// Serras e picos de Portugal continental: [id, nome, longitude, latitude, curiosidade].
-// Coordenadas aproximadas WGS84; o jogo projeta-as no mesmo mapa dos restantes quizzes.
+// Serras e picos de Portugal: [id, nome, longitude, latitude, curiosidade, xInset?, yInset?].
+// Os dois últimos campos são usados apenas para os marcadores dos arquipélagos,
+// que aparecem nos respetivos insets cartográficos do mapa.
 window.PEAKS = [
  ['peneda','Serra da Peneda',-8.245,41.905,'No Alto Minho, integra o Parque Nacional da Peneda-Gerês.'],
  ['geres','Serra do Gerês',-8.020,41.790,'A paisagem granítica inclui alguns dos pontos mais elevados do continente.'],
@@ -22,5 +23,19 @@ window.PEAKS = [
  ['sintra','Serra de Sintra',-9.400,38.790,'Paisagem cultural classificada como Património Mundial.'],
  ['saomamede','Serra de São Mamede',-7.360,39.300,'O ponto mais alto a sul do Tejo, com cerca de 1 025 metros.'],
  ['monchique','Serra de Monchique',-8.590,37.310,'A Foia, com cerca de 902 metros, é o ponto mais alto do Algarve.'],
- ['caldeirao','Serra do Caldeirão',-7.980,37.250,'Estende-se pelo interior algarvio, entre o barrocal e o Alentejo.']
+ ['caldeirao','Serra do Caldeirão',-7.980,37.250,'Estende-se pelo interior algarvio, entre o barrocal e o Alentejo.'],
+
+ // Açores — os marcadores estão posicionados no inset das ilhas.
+ ['pico-acores','Montanha do Pico',null,null,'Com 2 351 metros, é o ponto mais alto de Portugal. Está na ilha do Pico.',70,86],
+ ['pico-da-vara','Pico da Vara',null,null,'Com cerca de 1 103 metros, é o ponto mais alto da ilha de São Miguel.',113,101],
+ ['santa-barbara','Serra de Santa Bárbara',null,null,'Com cerca de 1 021 metros, é o ponto mais alto da ilha Terceira.',91,82],
+ ['pico-carvao','Pico do Carvão',null,null,'Miradouro vulcânico na ilha de São Miguel, a cerca de 826 metros.',108,97],
+ ['caldeira-faial','Cabeço Gordo (Caldeira do Faial)',null,null,'Com cerca de 1 043 metros, é o ponto mais alto da ilha do Faial.',57,86],
+
+ // Madeira e Porto Santo.
+ ['pico-ruivo','Pico Ruivo',null,null,'Com 1 862 metros, é o ponto mais alto do arquipélago da Madeira.',51,241],
+ ['pico-areeiro','Pico do Areeiro',null,null,'Com 1 818 metros, é um dos picos mais altos da ilha da Madeira.',59,245],
+ ['pico-grande','Pico Grande',null,null,'Cume montanhoso com cerca de 1 654 metros, no interior da Madeira.',47,250],
+ ['paul-serra','Paul da Serra',null,null,'Planalto de altitude da Madeira, situado a cerca de 1 500 metros.',38,244],
+ ['pico-facho','Pico do Facho',null,null,'Elevação de cerca de 517 metros na ilha de Porto Santo.',101,216]
 ];
