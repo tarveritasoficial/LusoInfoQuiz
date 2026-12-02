@@ -6,7 +6,6 @@ window.WATERFALLS = [
  ['fraga-pena','Fraga da Pena',-7.93,40.20,'Cascata da Paisagem Protegida da Serra do Açor, com cerca de 70 metros.'],
  ['poco-inferno','Poço do Inferno',-7.55,40.32,'Queda de água na Serra da Estrela, perto de Manteigas.'],
  ['arado','Cascata do Arado',-8.13,41.71,'Uma das cascatas mais conhecidas do Parque Nacional da Peneda-Gerês.'],
- ['tahiti','Cascata Tahiti (Fecha de Barjas)',-8.12,41.71,'Conjunto de quedas de água e lagoas no rio Arado, no Gerês.'],
  ['pincães','Cascata de Pincães',-8.06,41.73,'Cascata situada junto à aldeia de Pincães, em Montalegre.'],
  ['cela-cavalos','Cascata de Cela Cavalos',-7.98,41.75,'Queda de água em ambiente granítico, na região do Gerês.'],
  ['cabreia','Cascata da Cabreia',-8.37,40.75,'Queda de água do rio Mau, em Silva Escura, Sever do Vouga.'],
