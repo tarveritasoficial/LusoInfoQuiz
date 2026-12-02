@@ -10,6 +10,7 @@ Jogos mobile para aprender o mapa de Portugal: aparece o nome de uma região (ou
 |------|------|
 | Mapa de Portugal (distritos, NUTS, concelhos) | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/) |
 | Rios de Portugal (localizar no mapa) | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/rivers-map.html) |
+| Castelos de Portugal (localizar no mapa) | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/castles-map.html) |
 
 Funciona no telemóvel, tablet e computador, e pode ser instalado como app.
 
@@ -54,6 +55,8 @@ No fim recebes 1 a 3 estrelas, o tempo, a precisão e a lista das regiões a rev
 index.html            ecrãs (início, jogo, fim)
 style.css             estilos
 game.js               lógica do jogo
+castles-map.html/.js  jogo dos castelos
+maps/castles.js       37 castelos (coordenadas e curiosidades)
 rivers-map.html/.js   jogo dos rios
 maps/rivers.js        traçado dos rios (gerado por tools/build_rivers.py)
 maps/*.js             contornos SVG de cada mapa (gerados)
