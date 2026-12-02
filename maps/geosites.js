@@ -1,0 +1,33 @@
+// Geossítios e locais de interesse geológico de Portugal continental e insular.
+// Coordenadas aproximadas para fins didáticos; os arquipélagos usam posições nos insets do mapa.
+window.GEOSITES = [
+ ['pedras-parideiras','Pedras Parideiras (Castanheira)',-8.145,40.858,'Fenómeno geológico raro: nódulos escuros destacam-se de um granito, no Arouca Geopark.'],
+ ['frecha-mizarela','Frecha da Mizarela',-8.283,40.852,'Queda de água do rio Caima sobre escarpa de granito, no Arouca Geopark.'],
+ ['trilobites-canelas','Pedreira do Valério (Trilobites)',-8.185,40.873,'Fósseis de trilobites do Ordovícico, conhecidos pela sua dimensão e preservação.'],
+ ['garganta-paiva','Garganta do Paiva',-8.175,40.997,'Vale encaixado do rio Paiva, com escarpas quartzíticas e graníticas.'],
+ ['marmitas-paiva','Marmitas de Gigante do Paiva',-8.175,40.990,'Cavidades arredondadas escavadas pela erosão fluvial em leito rochoso.'],
+ ['portas-rodao','Portas de Ródão',-7.703,39.653,'Monumento Natural: o Tejo atravessa uma garganta quartzítica estreita.'],
+ ['penha-garcia','Icnofósseis de Penha Garcia',-7.016,40.043,'Marcas de atividade de trilobites preservadas em quartzitos com cerca de 480 milhões de anos.'],
+ ['monsanto','Inselberg de Monsanto',-7.115,40.039,'Aldeia construída entre grandes blocos graníticos de um relevo residual.'],
+ ['almourao','Portas de Almourão',-7.770,39.790,'Garganta quartzítica do rio Ocreza, entre Vila Velha de Ródão e Proença-a-Nova.'],
+ ['vale-zezere','Vale Glaciário do Zêzere',-7.570,40.330,'Um dos melhores exemplos de vale glaciário em U da Serra da Estrela.'],
+ ['covao-ametade','Covão d’Ametade',-7.590,40.323,'Depressão glaciária na cabeceira do vale do Zêzere, junto ao maciço central.'],
+ ['cantaro-magro','Cântaro Magro',-7.610,40.335,'Imponente torre granítica moldada por processos glaciários e periglaciários.'],
+ ['pegadas-dinossaurios','Pegadas de Dinossáurios de Ourém-Torres Novas',-8.585,39.565,'Pistas de saurópodes preservadas em calcário, no Monumento Natural das Pegadas de Dinossáurios.'],
+ ['grutas-mira-aire','Grutas de Mira de Aire',-8.713,39.539,'Sistema de grutas desenvolvido em rochas calcárias da Serra de Aire.'],
+ ['algar-pena','Algar do Pena',-8.842,39.493,'Cavidade cársica com uma das maiores salas subterrâneas conhecidas em Portugal.'],
+ ['fornea','Fórnea de Alvados',-8.780,39.545,'Depressão em anfiteatro escavada em calcários, característica do maciço calcário estremenho.'],
+ ['cabo-mondego','Cabo Mondego',-8.893,40.195,'Sequência de estratos jurássicos com elevado valor estratigráfico e paleontológico.'],
+ ['boca-inferno','Boca do Inferno',-9.421,38.692,'Formação costeira esculpida pela ação do mar em calcários e margas.'],
+ ['ponta-piedade','Ponta da Piedade',-8.668,37.079,'Falésias calcárias, arcos e grutas modelados pela erosão marinha.'],
+ ['algar-seco','Algar Seco',-8.471,37.097,'Formas cársicas costeiras, algares e janelas naturais esculpidas no calcário.'],
+ ['praia-marinha','Arcos da Praia da Marinha',-8.413,37.089,'Arcos e pináculos calcários resultantes da erosão costeira.'],
+ ['rocha-pena','Rocha da Pena',-8.089,37.247,'Relevo calcário com escarpas e paisagem cársica no interior algarvio.'],
+ ['algar-carvao','Algar do Carvão',null,null,'Chaminé vulcânica visitável na ilha Terceira, Açores.',83,82],
+ ['furnas','Caldeiras das Furnas',null,null,'Campo fumarólico com nascentes termais e manifestações de vulcanismo ativo.',114,102],
+ ['lagoa-fogo','Lagoa do Fogo',null,null,'Lagoa instalada numa caldeira vulcânica na ilha de São Miguel.',118,103],
+ ['sete-cidades','Caldeira das Sete Cidades',null,null,'Grande caldeira vulcânica com lagoas de diferentes tonalidades.',108,96],
+ ['gruta-torres','Gruta das Torres',null,null,'Tubo lávico na ilha do Pico, formado pelo escoamento de lava basáltica.',63,88],
+ ['ponta-sao-lourenco','Ponta de São Lourenço',null,null,'Paisagem vulcânica árida com formações rochosas e falésias costeiras.',59,245],
+ ['cabo-girao','Cabo Girão',null,null,'Uma das falésias costeiras mais altas da Europa, na ilha da Madeira.',47,250]
+];
