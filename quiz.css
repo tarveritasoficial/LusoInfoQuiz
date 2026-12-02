@@ -83,3 +83,13 @@ body[data-game=waterfalls] .prompt::before{content:'💧';position:absolute;left
 .bases-point.revealed .bases-halo,.waterfalls-point.revealed .waterfalls-halo{fill:#f2c14e;stroke:#9a6711}
 .bases-point.revealed .bases-dot,.waterfalls-point.revealed .waterfalls-dot{fill:#a86a0a}
 .bases-label,.waterfalls-label{font-size:7px;font-weight:900;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;pointer-events:none}
+
+/* Mapa geológico */
+body[data-game=geology]{--ocean:#65523e;background:radial-gradient(circle at 15% 8%,rgba(211,174,116,.22),transparent 42%),radial-gradient(circle at 90% 95%,rgba(89,116,82,.18),transparent 45%),linear-gradient(170deg,#8b7557,#514a3c 62%,#292f2b)}
+body[data-game=geology] .prompt::before{content:'🪨';position:absolute;left:12px;top:8px;font-size:1.5rem}
+.geology-point{cursor:pointer}.geology-raster{pointer-events:none}
+.geology-halo{fill:rgba(255,255,255,.94);stroke:#3d3428;stroke-width:1.4}.geology-dot{fill:#8a4d25;stroke:#fff;stroke-width:1}
+.geology-point.done .geology-halo{fill:#8ecf91;stroke:#25653a}.geology-point.done .geology-dot{fill:#25653a}
+.geology-point.revealed .geology-halo{fill:#f4d36c;stroke:#8d6512}.geology-point.revealed .geology-dot{fill:#a86a0a}
+.geology-label{font-size:7px;font-weight:900;fill:#241d16;paint-order:stroke;stroke:#fff;stroke-width:2.7px;stroke-linejoin:round;pointer-events:none}
+.geo-map-credit rect{fill:rgba(255,255,255,.88);stroke:#75634a;stroke-width:.5}.geo-map-credit text{font-size:5.8px;font-weight:900;fill:#332b20;letter-spacing:.35px}
