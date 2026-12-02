@@ -67,3 +67,19 @@ body[data-game=rivers] .prompt::before{content:'🌊';position:absolute;left:12p
 .peak.revealed .peak-halo{fill:#f2c14e;stroke:#9a6711}
 .peak.revealed .peak-symbol{fill:#a86a0a}
 .peak-label{font-size:7px;font-weight:900;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;pointer-events:none}
+
+
+/* Novos quizzes: bases militares e cascatas */
+body[data-game=bases]{--ocean:#183b63;background:radial-gradient(circle at 15% 8%,rgba(73,111,158,.24),transparent 42%),linear-gradient(170deg,#284e75,#142b49 65%,#0b1c31)}
+body[data-game=waterfalls]{--ocean:#0b5b67;background:radial-gradient(circle at 15% 8%,rgba(38,143,157,.24),transparent 42%),linear-gradient(170deg,#167b88,#0d4658 65%,#082c3c)}
+body[data-game=bases] .prompt::before{content:'🛩️';position:absolute;left:12px;top:8px;font-size:1.5rem}
+body[data-game=waterfalls] .prompt::before{content:'💧';position:absolute;left:12px;top:8px;font-size:1.5rem}
+.bases-point,.waterfalls-point{cursor:pointer}
+.bases-halo,.waterfalls-halo{fill:rgba(255,255,255,.94);stroke:#173c54;stroke-width:1.4}
+.bases-dot{fill:#315f9b;stroke:#fff;stroke-width:1}
+.waterfalls-dot{fill:#138b9b;stroke:#fff;stroke-width:1}
+.bases-point.done .bases-halo,.waterfalls-point.done .waterfalls-halo{fill:#21965a;stroke:#145b37}
+.bases-point.done .bases-dot,.waterfalls-point.done .waterfalls-dot{fill:#145b37}
+.bases-point.revealed .bases-halo,.waterfalls-point.revealed .waterfalls-halo{fill:#f2c14e;stroke:#9a6711}
+.bases-point.revealed .bases-dot,.waterfalls-point.revealed .waterfalls-dot{fill:#a86a0a}
+.bases-label,.waterfalls-label{font-size:7px;font-weight:900;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;pointer-events:none}
