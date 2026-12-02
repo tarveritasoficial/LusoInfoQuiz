@@ -155,7 +155,8 @@ body[data-game=barragens] .prompt::before{content:'🌊';position:absolute;left:
 #screen-game .prompt strong.long{font-size:1.05rem;line-height:1.3;padding:2px 30px}
 
 /* Marcadores encolhem com o zoom (variável definida em quiz-core.js). */
-.geosites-point>*,.bases-point>*,.waterfalls-point>*,.peak>*{transform:scale(var(--m,.85))}
+.geosites-point>*,.bases-point>*,.waterfalls-point>*,.peak>*{transform:scale(var(--m,.51))}
+.geosites-point>text,.bases-point>text,.waterfalls-point>text,.peak>text,.geosites-point>.label-bg,.bases-point>.label-bg,.waterfalls-point>.label-bg,.peak>.label-bg{transform:scale(var(--t,.85))}
 .rounds{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%}
 .rounds[hidden]{display:none}
 .rounds .chip{font-size:.82rem;padding:7px 13px}

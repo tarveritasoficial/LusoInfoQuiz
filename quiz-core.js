@@ -67,7 +67,7 @@ function start(c) {
   const isPoints = c.items.every(i => Number.isFinite(i.x) && Number.isFinite(i.y));
   if (isPoints) spread(c.items);
   // Marcadores mais pequenos à medida que se aproxima, para os separar.
-  const markerScale = z => 0.85 / Math.pow(z, 0.62);
+  const markerScale = z => 0.85 / Math.pow(z, 0.62), DOT = 0.6; // DOT: tamanho dos círculos
   let autoZoomed = false;
   // Número de perguntas por jogo: 10, um valor intermédio ou todas.
   const all = c.items.length, SIZES = [...new Set([10, c.round || 20, all].filter(n => n <= all))];
@@ -81,7 +81,8 @@ function start(c) {
   function applyView() {
     svg.setAttribute('viewBox', `${VB.x.toFixed(1)} ${VB.y.toFixed(1)} ${VB.w.toFixed(1)} ${VB.h.toFixed(1)}`);
     svg.style.setProperty('--s', (0.82 / Math.pow(zoom, 0.62)).toFixed(3));
-    svg.style.setProperty('--m', markerScale(zoom).toFixed(3));
+    svg.style.setProperty('--m', (markerScale(zoom) * DOT).toFixed(3));
+    svg.style.setProperty('--t', markerScale(zoom).toFixed(3));
   }
   function clampView() {
     if (zoom === 1) { VB.x = 0; VB.y = 0; VB.w = 400; VB.h = 600; return; }
