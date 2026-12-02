@@ -198,5 +198,14 @@ function start(c) {
   showBest();
 }
 
-window.QuizCore = { start, el };
+// Mostra uma legenda com uma etiqueta branca por baixo: o texto continua legível sobre qualquer fundo,
+// mesmo que o browser inverta as cores (modo escuro forçado).
+function showLabel(label) {
+  label.style.display = '';
+  if (label.previousElementSibling && label.previousElementSibling.classList.contains('label-bg')) return;
+  const b = label.getBBox();
+  label.before(el('rect', { x: (b.x - 2.5).toFixed(1), y: (b.y - 1.2).toFixed(1), width: (b.width + 5).toFixed(1), height: (b.height + 2.4).toFixed(1), rx: 3, class: 'label-bg' }));
+}
+
+window.QuizCore = { start, el, showLabel };
 })();

@@ -55,7 +55,7 @@ QuizCore.start({
   items, round: 15, bestKey: 'lusoinfoquiz-castles-best', draw,
   hit(p, tol) { let hit = null, best = tol; for (const c of items) { const d = Math.hypot(c.x - p.x, c.y - p.y); if (d < best) { best = d; hit = c; } } return hit; },
   mark(c, cls) {
-    const n = nodes.get(c.id); n.g.classList.add(cls); n.label.style.display = ''; n.g.parentNode.append(n.g);
+    const n = nodes.get(c.id); n.g.classList.add(cls); QuizCore.showLabel(n.label); n.g.parentNode.append(n.g);
     const ring = el('circle', { r: 5, class: 'ring ' + cls }, n.g); n.g.prepend(ring); setTimeout(() => ring.remove(), 900);
   },
   isMarked: c => { const g = nodes.get(c.id).g; return g.classList.contains('done') || g.classList.contains('revealed'); },

@@ -53,7 +53,7 @@ QuizCore.start({
   allRight: 'Acertaste todos os rios!', near: 'de um rio',
   items, bestKey: 'lusoinfoquiz-rivers-best', draw,
   hit(p, tol) { let hit = null, best = tol * 1.15; for (const r of items) { const d = distTo(r, p.x, p.y); if (d < best) { best = d; hit = r; } } return hit; },
-  mark(r, cls) { const n = nodes.get(r.id); n.line.classList.add(cls); n.label.style.display = ''; },
+  mark(r, cls) { const n = nodes.get(r.id); n.line.classList.add(cls); QuizCore.showLabel(n.label); },
   isMarked: r => { const l = nodes.get(r.id).line; return l.classList.contains('done') || l.classList.contains('revealed'); },
   wrong: r => 'Esse é o ' + r.name + '.',
 });
