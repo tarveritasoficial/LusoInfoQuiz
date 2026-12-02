@@ -13,7 +13,7 @@ const GAMES = [
   { id: 'rivers', page: 'rivers-map.html', icon: '🌊', title: 'Rios de Portugal', sub: 'Localiza 12 rios no mapa', best: quizBest('lusoinfoquiz-rivers-best') },
   { id: 'castles', page: 'castles-map.html', icon: '🏰', title: 'Castelos de Portugal', sub: 'Localiza 37 castelos no mapa', best: quizBest('lusoinfoquiz-castles-best') },
   { id: 'peaks', page: 'peaks-map.html', icon: '⛰️', title: 'Serras e Picos de Portugal', sub: 'Localiza 35 serras e picos no mapa', best: quizBest('lusoinfoquiz-peaks-best') },
-  { id: 'bases', page: 'bases-map.html', icon: '🛩️', title: 'Bases Militares de Portugal', sub: 'Localiza 30 instalações dos três ramos no mapa', best: quizBest('lusoinfoquiz-bases-best') },
+  { id: 'bases', page: 'bases-map.html', icon: '🛩️', title: 'Instalações Militares de Portugal', sub: 'Localiza 32 instalações dos três ramos no mapa', best: quizBest('lusoinfoquiz-bases-best') },
   { id: 'waterfalls', page: 'waterfalls-map.html', icon: '💧', title: 'Cascatas de Portugal', sub: 'Localiza 19 cascatas no mapa', best: quizBest('lusoinfoquiz-waterfalls-best') },
 ];
 
