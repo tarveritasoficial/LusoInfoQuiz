@@ -17,6 +17,7 @@ const GAMES = [
   { id: 'bases', page: 'bases-map.html', icon: '🛩️', title: 'Instalações Militares de Portugal', sub: 'Localiza 32 instalações dos três ramos no mapa', best: quizBest('lusoinfoquiz-bases-best') },
   { id: 'waterfalls', page: 'waterfalls-map.html', icon: '💧', title: 'Cascatas de Portugal', sub: 'Localiza 19 cascatas no mapa', best: quizBest('lusoinfoquiz-waterfalls-best') },
   { id: 'geosites', page: 'geosites-map.html', icon: '🪨', title: 'Geossítios de Portugal', sub: 'Localiza 29 locais de interesse geológico', best: quizBest('lusoinfoquiz-geosites-best') },
+  { id: 'barragens', page: 'barragens-map.html', icon: '🌊', title: 'Barragens e Albufeiras', sub: 'Localiza 41 barragens no mapa', best: quizBest('lusoinfoquiz-barragens-best') },
 ];
 
 function links(currentId) {
