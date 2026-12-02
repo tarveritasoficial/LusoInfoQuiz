@@ -22,6 +22,7 @@ function template(c) {
 <button class="mode" data-mode="hard" role="radio" aria-checked="false"><b>Difícil</b></button>
 <button class="mode" data-mode="explore" role="radio" aria-checked="false"><b>Explorar</b></button>
 </div>
+<div class="rounds" id="rounds" role="radiogroup" aria-label="Número de perguntas"></div>
 <button id="play" class="btn primary">Jogar</button>
 <p class="best" id="best"></p>
 <section class="game-library" aria-label="Outros jogos"><h2 class="game-library-title">Outros quizzes</h2><div data-more-games="${c.id}"></div></section>
@@ -41,12 +42,37 @@ function template(c) {
 </div></section>`;
 }
 
+// Afasta marcadores quase sobrepostos (a menos de ~3 km) para se poderem escolher com o zoom máximo.
+const MAX_ZOOM = 10, MIN_GAP = 3.2;
+function spread(points) {
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let i = 0; i < points.length; i++) for (let j = i + 1; j < points.length; j++) {
+      const a = points[i], b = points[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d >= MIN_GAP - 0.01) continue;
+      const ux = d ? dx / d : 1, uy = d ? dy / d : 0, push = (MIN_GAP - d) / 2;
+      a.x -= ux * push; a.y -= uy * push; b.x += ux * push; b.y += uy * push; moved = true;
+    }
+    if (!moved) return;
+  }
+}
+const label = item => item.short || item.name;
+
 function start(c) {
   document.body.dataset.game = c.id;
   $('app').innerHTML = template(c);
   window.GameHub.refresh();
   const svg = $('quiz-map'), byId = new Map(c.items.map(i => [i.id, i]));
   const TAP = 14;
+  const isPoints = c.items.every(i => Number.isFinite(i.x) && Number.isFinite(i.y));
+  if (isPoints) spread(c.items);
+  // Marcadores mais pequenos à medida que se aproxima, para os separar.
+  const markerScale = z => 0.85 / Math.pow(z, 0.62);
+  let autoZoomed = false;
+  // Número de perguntas por jogo: 10, um valor intermédio ou todas.
+  const all = c.items.length, SIZES = [...new Set([10, c.round || 20, all].filter(n => n <= all))];
+  let size = (() => { let n; try { n = +localStorage.getItem('lusoinfoquiz-round'); } catch (e) { /* sem armazenamento */ } n = n || 10; return SIZES.includes(n) ? n : n > 10 ? all : SIZES[0]; })();
+  const recordKey = () => size === all ? mode : mode + ':' + size;
   let mode = 'classic', deck = [], idx = 0, errors = 0, correct = 0, tries = 0;
   let seen = new Set(), missed = new Set(), t0 = 0, locked = false, timer = null, toastTimer = null, pending = [], last = null;
 
@@ -55,16 +81,31 @@ function start(c) {
   function applyView() {
     svg.setAttribute('viewBox', `${VB.x.toFixed(1)} ${VB.y.toFixed(1)} ${VB.w.toFixed(1)} ${VB.h.toFixed(1)}`);
     svg.style.setProperty('--s', (0.82 / Math.pow(zoom, 0.62)).toFixed(3));
+    svg.style.setProperty('--m', markerScale(zoom).toFixed(3));
   }
   function clampView() {
     if (zoom === 1) { VB.x = 0; VB.y = 0; VB.w = 400; VB.h = 600; return; }
     VB.x = Math.max(-60, Math.min(460 - VB.w, VB.x)); VB.y = Math.max(-40, Math.min(640 - VB.h, VB.y));
   }
   function zoomAt(f, px, py) {
-    const nz = Math.max(1, Math.min(6, zoom * f)); f = nz / zoom; if (f === 1) return;
+    const nz = Math.max(1, Math.min(MAX_ZOOM, zoom * f)); f = nz / zoom; if (f === 1) return;
+    autoZoomed = false;
     VB.x = px - (px - VB.x) / f; VB.y = py - (py - VB.y) / f; VB.w /= f; VB.h /= f; zoom = nz; clampView(); applyView();
   }
-  function resetView() { zoom = 1; clampView(); applyView(); }
+  function resetView() { zoom = 1; autoZoomed = false; clampView(); applyView(); }
+  // Se o toque calhar entre marcadores sobrepostos, aproxima em vez de contar um erro.
+  function zoomIfCrowded(item, pt) {
+    if (!isPoints || zoom >= MAX_ZOOM - 0.01) return false;
+    const m = markerScale(zoom), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), d0 = dist(item, pt);
+    const rivals = c.items.filter(o => o !== item && dist(o, item) < 14 * m && dist(o, pt) - d0 < 7 * m);
+    const group = [item, ...rivals];
+    if (!rivals.length || group.every(o => c.isMarked(o))) return false;
+    zoom = Math.min(MAX_ZOOM, zoom * 2.2); VB.w = 400 / zoom; VB.h = 600 / zoom;
+    VB.x = group.reduce((s, o) => s + o.x, 0) / group.length - VB.w / 2;
+    VB.y = group.reduce((s, o) => s + o.y, 0) / group.length - VB.h / 2;
+    autoZoomed = true; clampView(); applyView(); toast('Locais muito juntos: toca outra vez.', true);
+    return true;
+  }
   const toSvg = (cx, cy) => { const m = svg.getScreenCTM(); return m ? new DOMPoint(cx, cy).matrixTransform(m.inverse()) : { x: 200, y: 300 }; };
   const pointers = new Map(); let dragged = false, lastDist = 0;
   svg.addEventListener('pointerdown', e => { pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY }); dragged = false; lastDist = 0; });
@@ -110,9 +151,10 @@ function start(c) {
   }
   function setPrompt() {
     tries = 0; locked = false; const ex = mode === 'explore';
+    if (autoZoomed) resetView();
     $('prompt-label').textContent = ex ? 'Explora o mapa' : c.find;
-    setName(ex ? c.exploreTap : current().name);
-    $('hintline').textContent = ex ? 'Toca num local para o identificar.' : 'Toca no mapa.'; hearts();
+    setName(ex ? c.exploreTap : label(current()));
+    $('hintline').textContent = ex ? 'Toca num local para o identificar.' : current().short ? current().name : 'Toca no mapa.'; hearts();
   }
   // Textos compridos (designações, curiosidades) usam letra mais pequena.
   function setName(text) { const n = $('prompt-name'); n.textContent = text; n.classList.toggle('long', text.length > 48); }
@@ -122,7 +164,7 @@ function start(c) {
     $('progress-bar').style.width = (done / total() * 100) + '%';
   }
   function begin() {
-    stopAll(); deck = shuffle(c.items.map(i => i.id)).slice(0, c.round || c.items.length);
+    stopAll(); deck = shuffle(c.items.map(i => i.id)).slice(0, size);
     idx = errors = correct = tries = 0; seen = new Set(); missed = new Set(); t0 = Date.now(); locked = false;
     resetView(); svg.replaceChildren(); c.draw(svg); applyView(); show('game');
     const ex = mode === 'explore';
@@ -134,28 +176,44 @@ function start(c) {
 
   function tap(item) {
     if (mode === 'explore') {
-      seen.add(item.id); c.mark(item, 'done'); $('prompt-label').textContent = item.name; setName(c.details ? c.details(item) : item.tip);
-      $('hintline').textContent = seen.size === c.items.length ? c.allFound : 'Continua a explorar o mapa.';
+      seen.add(item.id); c.mark(item, 'done'); $('prompt-label').textContent = label(item); setName(c.details ? c.details(item) : item.tip);
+      $('hintline').textContent = seen.size === c.items.length ? c.allFound : item.short ? item.name : 'Continua a explorar o mapa.';
       if (seen.size === c.items.length) { later(end, 1200); }
       update(); return;
     }
     if (locked) return;
     const target = current();
-    if (c.isMarked(item)) { toast(item.name + ' já identificado', true); return; }
-    if (item.id === target.id) { correct++; locked = true; c.mark(item, 'done'); if (c.details) { $('prompt-label').textContent = c.foundLabel; setName(item.name); $('hintline').textContent = c.details(item); } toast('✓ ' + item.name, true); next(c.details ? 1800 : 600); return; }
+    if (c.isMarked(item)) { toast(label(item) + ' já identificado', true); return; }
+    if (item.id === target.id) { correct++; locked = true; c.mark(item, 'done'); if (c.details) { $('prompt-label').textContent = c.foundLabel; setName(item.name); $('hintline').textContent = c.details(item); } toast('✓ ' + label(item), true); next(c.details ? 1800 : 600); return; }
     errors++; tries++; vibrate(60); hearts();
     const pr = $('prompt'); pr.classList.remove('shake'); void pr.offsetWidth; pr.classList.add('shake');
     toast(mode === 'hard' ? '✕ Errado' : '✕ ' + c.wrong(item) + ' Tenta novamente.'); update();
     if (tries >= TRIES[mode]) {
       locked = true; missed.add(target.id); c.mark(target, 'revealed');
-      $('prompt-label').textContent = c.revealLabel; setName(target.name); $('hintline').textContent = c.details ? c.details(target) : target.tip; next(1800);
+      $('prompt-label').textContent = c.revealLabel; setName(label(target)); $('hintline').textContent = c.details ? c.details(target) : target.tip; next(1800);
     }
   }
 
   // ---- Recordes e fim ----
-  const loadBest = () => { try { return JSON.parse(localStorage.getItem(c.bestKey)) || {}; } catch (e) { return {}; } };
+  const readBest = () => { try { return JSON.parse(localStorage.getItem(c.bestKey)) || {}; } catch (e) { return {}; } };
   const saveBest = b => { try { localStorage.setItem(c.bestKey, JSON.stringify(b)); } catch (e) { /* sem armazenamento */ } };
-  function showBest() { const b = loadBest()[mode]; $('best').textContent = mode === 'explore' ? '' : b ? '🏆 Recorde: ' + b.pct + '% em ' + fmt(b.ms) : ''; }
+  // Os recordes antigos dos jogos de 15 perguntas passam para a chave dessa duração.
+  function loadBest() {
+    const b = readBest();
+    if (c.round && !b.sized) { for (const m of ['classic', 'hard']) if (b[m]) { b[m + ':' + c.round] = b[m]; delete b[m]; } b.sized = true; saveBest(b); }
+    return b;
+  }
+  function showBest() { const b = loadBest()[recordKey()]; $('best').textContent = mode === 'explore' ? '' : b ? '🏆 Recorde: ' + b.pct + '% em ' + fmt(b.ms) : 'Ainda sem recorde neste modo.'; }
+  function renderRounds() {
+    const box = $('rounds'); box.hidden = mode === 'explore' || SIZES.length < 2;
+    box.replaceChildren(...SIZES.map(n => {
+      const b = document.createElement('button'); b.className = 'chip' + (n === size ? ' active' : '');
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', n === size);
+      b.textContent = n === all ? 'Todas (' + n + ')' : n + ' perguntas';
+      b.onclick = () => { size = n; try { localStorage.setItem('lusoinfoquiz-round', n); } catch (e) { /* sem armazenamento */ } renderRounds(); showBest(); };
+      return b;
+    }));
+  }
   function end() {
     stopAll(); show('end'); const ex = mode === 'explore';
     const ms = Date.now() - t0, pct = ex ? 100 : Math.round(correct / deck.length * 100), stars = pct === 100 ? 3 : pct >= 75 ? 2 : 1;
@@ -165,9 +223,9 @@ function start(c) {
     $('time').textContent = fmt(ms); $('accuracy').textContent = ex ? '—' : pct + '%'; $('mistakes').textContent = ex ? '—' : errors;
     $('share').style.display = ex ? 'none' : '';
     if (ex) { $('missed').textContent = ''; confetti(); return; }
-    $('missed').textContent = missed.size ? c.review + c.items.filter(i => missed.has(i.id)).map(i => i.name).join(', ') : c.allRight;
-    const all = loadBest(), b = all[mode];
-    if (!b || pct > b.pct || (pct === b.pct && ms < b.ms)) { all[mode] = { pct, ms }; saveBest(all); $('missed').textContent += ' · 🏆 Novo recorde!'; }
+    $('missed').textContent = missed.size ? c.review + c.items.filter(i => missed.has(i.id)).map(label).join(', ') : c.allRight;
+    const records = loadBest(), b = records[recordKey()];
+    if (!b || pct > b.pct || (pct === b.pct && ms < b.ms)) { records[recordKey()] = { pct, ms }; saveBest(records); $('missed').textContent += ' · 🏆 Novo recorde!'; }
     if (pct >= 75) confetti();
     window.GameHub.refresh();
   }
@@ -187,15 +245,16 @@ function start(c) {
   document.querySelectorAll('.mode').forEach(b => b.onclick = () => {
     mode = b.dataset.mode;
     document.querySelectorAll('.mode').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
-    showBest();
+    renderRounds(); showBest();
   });
   svg.addEventListener('click', e => {
     if (!$('screen-game').classList.contains('active') || dragged) return;
     const m = svg.getScreenCTM(); if (!m) return;
-    const item = c.hit(new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()), TAP / Math.pow(zoom, 0.8));
-    if (item) tap(item); else if (mode !== 'explore' && !locked) toast('Toca mais perto ' + c.near + '.');
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    const item = c.hit(pt, TAP / Math.pow(zoom, isPoints ? 0.62 : 0.8));
+    if (item) { if (!locked && !zoomIfCrowded(item, pt)) tap(item); } else if (mode !== 'explore' && !locked) toast('Toca mais perto ' + c.near + '.');
   });
-  showBest();
+  renderRounds(); showBest();
 }
 
 // Mostra uma legenda com uma etiqueta branca por baixo: o texto continua legível sobre qualquer fundo,

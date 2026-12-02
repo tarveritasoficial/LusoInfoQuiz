@@ -49,6 +49,10 @@ No fim recebes 1 a 3 estrelas, o tempo, a precisão e a lista das regiões a rev
 
 ## Funcionalidades
 
+- Nos quizzes de pontos podes jogar 10 perguntas, 15 ou 20, ou todas, com um recorde para cada duração
+- Um toque entre marcadores muito juntos aproxima o mapa em vez de contar um erro
+- O menu mostra as estrelas conquistadas em cada capítulo
+
 - Pensado para telemóvel (vertical), mas também funciona em tablet e computador
 - Pode ser instalado como app (PWA): no telemóvel, abre o link e escolhe "Adicionar ao ecrã principal"
 - Funciona offline depois da primeira visita

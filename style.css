@@ -250,3 +250,7 @@ html,body{width:100%;min-height:100%;overflow:hidden}
   #screen-home .chapters{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
 }
 #screen-start .game-nav{justify-content:flex-start}
+
+.chapter-title b{min-width:0}
+.chapter-stars{order:2;font-style:normal;font-size:.76rem;letter-spacing:.03em;color:var(--muted);white-space:nowrap}
+.total-stars{margin:4px 0 0;color:var(--gold);font-weight:800;font-size:.85rem}

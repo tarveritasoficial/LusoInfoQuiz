@@ -4,7 +4,7 @@ window.WATERFALLS = [
  ['fisgas-ermelo','Fisgas de Ermelo',-7.88,41.36,'Quedas de água do rio Olo, no Parque Natural do Alvão, com cerca de 250 metros de desnível.'],
  ['frecha-mizarela','Frecha da Mizarela',-8.28,40.85,'O rio Caima precipita-se aqui numa queda de água com cerca de 75 metros, em Arouca.'],
  ['fraga-pena','Fraga da Pena',-7.93,40.20,'Cascata da Paisagem Protegida da Serra do Açor, com cerca de 70 metros.'],
- ['poco-inferno','Poço do Inferno',-7.55,40.32,'Queda de água na Serra da Estrela, perto de Manteigas.'],
+ ['poco-inferno','Poço do Inferno',-7.517,40.373,'Queda de água na Serra da Estrela, perto de Manteigas.'],
  ['arado','Cascata do Arado',-8.13,41.71,'Uma das cascatas mais conhecidas do Parque Nacional da Peneda-Gerês.'],
  ['pincães','Cascata de Pincães',-8.06,41.73,'Cascata situada junto à aldeia de Pincães, em Montalegre.'],
  ['cela-cavalos','Cascata de Cela Cavalos',-7.98,41.75,'Queda de água em ambiente granítico, na região do Gerês.'],

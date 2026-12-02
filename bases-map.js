@@ -16,6 +16,14 @@ const items=raw.map(([id,name,lon,lat,tip,xInset,yInset])=>{
 }).filter(Boolean);
 if(!items.length)throw new Error('Não existem pontos válidos para Bases Militares de Portugal.');
 if(items.length!==raw.length)console.warn('[LusoInfoQuiz] Registos inválidos em BASES.');
+// Nome curto (o local) para a pergunta; a designação completa aparece por baixo.
+const parts=p=>p.name.split(' — ');
+items.forEach(p=>{
+ const [unit,place]=parts(p);if(!place)return;
+ if(place==='Exército'){p.short=unit;return;}
+ const shared=items.some(o=>o!==p&&parts(o)[1]===place);
+ p.short=shared?unit.replace(/^Regimento de | n\.º \d+/g,'')+' · '+place:place;
+});
 const regions=window.LEVELS?.distritos?.regions||[];
 const land=regions.filter(r=>r&&typeof r.d==='string'&&!['açores','madeira'].includes(r.id));
 const islands=regions.filter(r=>r&&typeof r.d==='string'&&['açores','madeira'].includes(r.id));
@@ -40,7 +48,7 @@ function draw(svg){
   el('circle',{r:p.isInset?8:10,class:'bases-halo'},g);
   el('circle',{r:p.isInset?4.1:5.2,class:'bases-dot'},g);
   const label=el('text',{x:0,y:p.isInset?-12:-16,class:'bases-label','text-anchor':'middle'},g);
-  label.textContent=p.name.replace(/^(Base Aérea n\.º \d+ — |Aeródromo de Manobra n\.º \d+ — |Regimento de [^—]+ — |Escola das Armas — |Centro de Tropas de Operações Especiais — |Escola de Fuzileiros — |Base Naval de Lisboa — )/i,'');label.style.display='none';
+  label.textContent=p.short||p.name;label.style.display='none';
   nodes.set(p.id,{g,label});
  });
 }
@@ -52,6 +60,6 @@ QuizCore.start({
  hit(pt,tol){if(!pt||!Number.isFinite(pt.x)||!Number.isFinite(pt.y))return null;let hit=null,best=tol+2;for(const p of items){const d=Math.hypot(p.x-pt.x,p.y-pt.y);if(d<best){best=d;hit=p;}}return hit;},
  mark(p,cls){const n=nodes.get(p.id);if(!n)return;n.g.classList.add(cls);QuizCore.showLabel(n.label);n.g.parentNode.append(n.g);},
  isMarked(p){const g=nodes.get(p.id)?.g;return !!g&&(g.classList.contains('done')||g.classList.contains('revealed'));},
- wrong:p=>'Esse local é '+p.name+'.'
+ wrong:p=>'Esse local é '+(p.short||p.name)+'.'
 });
 })();
