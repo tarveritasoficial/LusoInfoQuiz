@@ -12,7 +12,7 @@ const GAMES = [
     best() { const b = read('vh:best:classic'); return b ? '★'.repeat(b.stars) + ' ' + fmt(b.time) : ''; } },
   { id: 'rivers', page: 'rivers-map.html', icon: '🌊', title: 'Rios de Portugal', sub: 'Localiza 12 rios no mapa', best: quizBest('lusoinfoquiz-rivers-best') },
   { id: 'castles', page: 'castles-map.html', icon: '🏰', title: 'Castelos de Portugal', sub: 'Localiza 37 castelos no mapa', best: quizBest('lusoinfoquiz-castles-best') },
-  { id: 'peaks', page: 'peaks-map.html', icon: '⛰️', title: 'Serras e Picos de Portugal', sub: 'Localiza 31 serras e picos no mapa', best: quizBest('lusoinfoquiz-peaks-best') },
+  { id: 'peaks', page: 'peaks-map.html', icon: '⛰️', title: 'Serras e Picos de Portugal', sub: 'Localiza 32 serras e picos no mapa', best: quizBest('lusoinfoquiz-peaks-best') },
 ];
 
 function links(currentId) {
