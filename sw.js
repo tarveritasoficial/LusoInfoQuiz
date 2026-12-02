@@ -1,6 +1,6 @@
 // Rede primeiro (sempre a versão mais recente online), cache como recurso offline.
-const CACHE = 'lusoinfoquiz-v22';
-const FILES = ['./', 'index.html', 'rivers-map.html', 'rivers-map.js', 'castles-map.html', 'castles-map.js', 'peaks-map.html', 'peaks-map.js', 'games.js', 'quiz-core.js', 'quiz.css', 'style.css', 'game.js', 'maps/distritos.js', 'maps/nuts1.js', 'maps/nuts2.js', 'maps/nuts3.js', 'maps/concelhos.js', 'maps/rivers.js', 'maps/castles.js', 'maps/peaks.js', 'icon.svg', 'manifest.webmanifest'];
+const CACHE = 'lusoinfoquiz-v23';
+const FILES = ['./', 'index.html', 'rivers-map.html', 'rivers-map.js', 'castles-map.html', 'castles-map.js', 'peaks-map.html', 'peaks-map.js', 'bases-map.html', 'bases-map.js', 'waterfalls-map.html', 'waterfalls-map.js', 'games.js', 'quiz-core.js', 'quiz.css', 'style.css', 'game.js', 'maps/distritos.js', 'maps/nuts1.js', 'maps/nuts2.js', 'maps/nuts3.js', 'maps/concelhos.js', 'maps/rivers.js', 'maps/castles.js', 'maps/peaks.js', 'maps/bases.js', 'maps/waterfalls.js', 'icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
