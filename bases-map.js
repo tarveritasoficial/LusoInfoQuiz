@@ -46,9 +46,9 @@ function draw(svg){
 }
 QuizCore.start({
  id:'bases',tag:'Geografia',title:'Bases Militares de Portugal',unit:'base',units:'bases',
- hero:'<svg class="hero" viewBox="0 0 112 112"><circle cx="56" cy="56" r="52" fill="undefined"/><circle cx="56" cy="56" r="52" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><text x="56" y="72" text-anchor="middle" font-size="48">🛩️</text></svg>',
- lead:'Localiza as principais bases aéreas e o aeródromo de manobra da Força Aérea Portuguesa, incluindo os arquipélagos. <strong>Toca no marcador correto no mapa.</strong>',find:'Encontra base',tapHint:'Toca no marcador correspondente. Podes usar o zoom para aproximar.',exploreTap:'Explora as bases militares',exploreHint:'Toca nos marcadores para conhecer os locais e ler uma curiosidade.',revealLabel:'Era este local',allFound:'Exploraste todos os locais!',perfect:'lusoinfoquiz-bases-best',review:'Locais para rever: ',allRight:'Acertaste em todos os locais!',near:'de uma base militar',
- items,bestKey:'#496f9e',draw,
+ hero:'<svg class="hero" viewBox="0 0 112 112"><circle cx="56" cy="56" r="52" fill="#496f9e"/><circle cx="56" cy="56" r="52" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><text x="56" y="72" text-anchor="middle" font-size="48">🛩️</text></svg>',
+ lead:'Localiza as principais bases aéreas e o aeródromo de manobra da Força Aérea Portuguesa, incluindo os arquipélagos. <strong>Toca no marcador correto no mapa.</strong>',find:'Encontra base',tapHint:'Toca no marcador correspondente. Podes usar o zoom para aproximar.',exploreTap:'Explora as bases militares',exploreHint:'Toca nos marcadores para conhecer os locais e ler uma curiosidade.',revealLabel:'Era este local',allFound:'Exploraste todos os locais!',perfect:'Excelente, conheces as bases aéreas portuguesas!',review:'Locais para rever: ',allRight:'Acertaste em todos os locais!',near:'de uma base militar',
+ items,bestKey:'lusoinfoquiz-bases-best',draw,
  hit(pt,tol){if(!pt||!Number.isFinite(pt.x)||!Number.isFinite(pt.y))return null;let hit=null,best=tol+2;for(const p of items){const d=Math.hypot(p.x-pt.x,p.y-pt.y);if(d<best){best=d;hit=p;}}return hit;},
  mark(p,cls){const n=nodes.get(p.id);if(!n)return;n.g.classList.add(cls);QuizCore.showLabel(n.label);n.g.parentNode.append(n.g);},
  isMarked(p){const g=nodes.get(p.id)?.g;return !!g&&(g.classList.contains('done')||g.classList.contains('revealed'));},
