@@ -6,11 +6,17 @@ Jogos mobile para aprender o mapa de Portugal: aparece o nome de uma região (ou
 
 👉 **[tarveritasoficial.github.io/LusoInfoQuiz](https://tarveritasoficial.github.io/LusoInfoQuiz/)**
 
-| Jogo | Link |
-|------|------|
-| Mapa de Portugal (distritos, NUTS, concelhos) | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/) |
-| Rios de Portugal (localizar no mapa) | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/rivers-map.html) |
-| Castelos de Portugal (localizar no mapa) | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/castles-map.html) |
+| Capítulo | Jogo | Link |
+|----------|------|------|
+| Território e Regiões | Mapa de Portugal (distritos, NUTS, concelhos) | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/#mapa) |
+| Geografia Natural | Rios | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/rivers-map.html) |
+| Geografia Natural | Serras e picos | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/peaks-map.html) |
+| Geografia Natural | Cascatas | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/waterfalls-map.html) |
+| Geologia | Mapa geológico | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/geology-map.html) |
+| Geologia | Geossítios | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/geosites-map.html) |
+| Infraestruturas Humanas | Instalações militares | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/bases-map.html) |
+| Infraestruturas Humanas | Barragens e albufeiras | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/barragens-map.html) |
+| História e Património | Castelos | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/castles-map.html) |
 
 Funciona no telemóvel, tablet e computador, e pode ser instalado como app.
 
@@ -52,7 +58,7 @@ No fim recebes 1 a 3 estrelas, o tempo, a precisão e a lista das regiões a rev
 ## Estrutura
 
 ```
-index.html            ecrãs (início, jogo, fim)
+index.html            ecrãs (menu por capítulos, mapa, jogo, fim)
 style.css             estilos
 game.js               lógica do jogo
 castles-map.html/.js  jogo dos castelos (idem)
@@ -105,5 +111,5 @@ python3 tools/build_map.py nutsrg_1.json nuts - nuts1 "NUTS I" maps/nuts1.js ne_
 ## Adicionar um jogo
 
 1. Cria `novo-map.html` (copia `castles-map.html`) e `novo-map.js` com `draw`, `hit`, `mark` e `isMarked` (ver `castles-map.js`).
-2. Acrescenta uma entrada a `GAMES` em `games.js`: o menu, os recordes e as ligações "Mais desafios" atualizam-se sozinhos.
+2. Acrescenta uma entrada a `GAMES` em `games.js` (com o `chapter`; os capítulos estão em `CHAPTERS`): o menu, os recordes e as ligações "Mais desafios" atualizam-se sozinhos.
 3. Junta os ficheiros novos ao `sw.js` e ao `cp` de `.github/workflows/pages.yml`.

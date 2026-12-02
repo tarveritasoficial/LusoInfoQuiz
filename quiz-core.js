@@ -111,9 +111,11 @@ function start(c) {
   function setPrompt() {
     tries = 0; locked = false; const ex = mode === 'explore';
     $('prompt-label').textContent = ex ? 'Explora o mapa' : c.find;
-    $('prompt-name').textContent = ex ? c.exploreTap : current().name;
+    setName(ex ? c.exploreTap : current().name);
     $('hintline').textContent = ex ? 'Toca num local para o identificar.' : 'Toca no mapa.'; hearts();
   }
+  // Textos compridos (designações, curiosidades) usam letra mais pequena.
+  function setName(text) { const n = $('prompt-name'); n.textContent = text; n.classList.toggle('long', text.length > 48); }
   function update() {
     const done = mode === 'explore' ? seen.size : idx;
     $('progress-text').textContent = done + '/' + total(); $('errors').textContent = errors + ' ✕';
@@ -132,7 +134,7 @@ function start(c) {
 
   function tap(item) {
     if (mode === 'explore') {
-      seen.add(item.id); c.mark(item, 'done'); $('prompt-label').textContent = item.name; $('prompt-name').textContent = c.details ? c.details(item) : item.tip;
+      seen.add(item.id); c.mark(item, 'done'); $('prompt-label').textContent = item.name; setName(c.details ? c.details(item) : item.tip);
       $('hintline').textContent = seen.size === c.items.length ? c.allFound : 'Continua a explorar o mapa.';
       if (seen.size === c.items.length) { later(end, 1200); }
       update(); return;
@@ -140,13 +142,13 @@ function start(c) {
     if (locked) return;
     const target = current();
     if (c.isMarked(item)) { toast(item.name + ' já identificado', true); return; }
-    if (item.id === target.id) { correct++; locked = true; c.mark(item, 'done'); if (c.details) { $('prompt-label').textContent = 'Barragem identificada'; $('prompt-name').textContent = item.name; $('hintline').textContent = c.details(item); } toast('✓ ' + item.name, true); next(c.details ? 1800 : 600); return; }
+    if (item.id === target.id) { correct++; locked = true; c.mark(item, 'done'); if (c.details) { $('prompt-label').textContent = c.foundLabel; setName(item.name); $('hintline').textContent = c.details(item); } toast('✓ ' + item.name, true); next(c.details ? 1800 : 600); return; }
     errors++; tries++; vibrate(60); hearts();
     const pr = $('prompt'); pr.classList.remove('shake'); void pr.offsetWidth; pr.classList.add('shake');
     toast(mode === 'hard' ? '✕ Errado' : '✕ ' + c.wrong(item) + ' Tenta novamente.'); update();
     if (tries >= TRIES[mode]) {
       locked = true; missed.add(target.id); c.mark(target, 'revealed');
-      $('prompt-label').textContent = c.revealLabel; $('prompt-name').textContent = target.name; $('hintline').textContent = c.details ? c.details(target) : target.tip; next(1800);
+      $('prompt-label').textContent = c.revealLabel; setName(target.name); $('hintline').textContent = c.details ? c.details(target) : target.tip; next(1800);
     }
   }
 

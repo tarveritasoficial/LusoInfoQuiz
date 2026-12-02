@@ -32,7 +32,7 @@
     {
       "name": "Mapa de Portugal",
       "short_name": "Mapa",
-      "url": "./index.html",
+      "url": "./index.html#mapa",
       "icons": [
         {
           "src": "icon-192.png",

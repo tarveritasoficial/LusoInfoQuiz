@@ -158,7 +158,7 @@ h2 { margin: 0; font-size: 1.8rem; }
 .toast {
   position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%) translateY(20px);
   background: rgba(0,0,0,.75); color: #fff; padding: 9px 16px; border-radius: 99px;
-  font-weight: 600; font-size: .95rem; opacity: 0; pointer-events: none; transition: all .2s; white-space: nowrap;
+  font-weight: 600; font-size: .95rem; opacity: 0; pointer-events: none; transition: all .2s; width: max-content; max-width: calc(100% - 16px); text-align: center;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .toast.bad { background: rgba(214,40,57,.92); }
@@ -195,7 +195,7 @@ h2 { margin: 0; font-size: 1.8rem; }
 .game-clock{font-variant-numeric:tabular-nums;font-weight:750}
 @media(min-width:700px){.game-library{max-width:100%}}
 [data-more-games]{display:grid;gap:9px;width:100%}
-.game-best{margin-left:auto;flex:0 0 auto;font-style:normal;font-size:.72rem;font-weight:800;color:#3a2a00;background:var(--gold);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.game-best{font-style:normal;font-size:.72rem;font-weight:800;color:#3a2a00;background:var(--gold);border-radius:99px;padding:3px 9px;white-space:nowrap}
 .end .game-library{margin-top:14px}
 
 
@@ -231,3 +231,22 @@ html,body{width:100%;min-height:100%;overflow:hidden}
  #screen-game.active{display:flex;max-width:none;margin:0 auto;overflow-y:auto}
  #screen-game .map-wrap{flex:1 0 320px;min-height:320px}
 }
+
+/* ---------- Menu principal por capítulos ---------- */
+#screen-home{overflow-y:auto;overscroll-behavior-y:contain;align-items:center;padding-top:calc(var(--safe-top) + 18px);padding-bottom:calc(var(--safe-bottom) + 24px)}
+.home{width:100%;max-width:920px;flex:0 0 auto;display:grid;gap:20px}
+.home-header{display:flex;align-items:center;justify-content:center;gap:14px}
+.home-header .crest svg{width:52px;height:52px;display:block}
+.home-header h1{font-size:clamp(1.6rem,7vw,2.3rem)}
+.home-header .lead{font-size:.9rem;margin-top:4px}
+.chapters{display:grid;gap:22px}
+.chapter{display:grid;gap:9px;align-content:start;min-width:0}
+.chapter-title{display:flex;align-items:center;gap:8px;margin:0;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-align:left}
+.chapter-title::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.18)}
+.chapter-title span{font-size:1.1rem}
+.chapter-games{display:grid;gap:8px}
+.game-link .game-best{margin:4px 0 0;justify-self:start}
+@media(min-width:700px){
+  #screen-home .chapters{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+}
+#screen-start .game-nav{justify-content:flex-start}

@@ -28,7 +28,7 @@ jobs:
       - name: Preparar site
         run: |
           mkdir _site
-          cp -r index.html rivers-map.html rivers-map.js castles-map.html castles-map.js peaks-map.html peaks-map.js bases-map.html bases-map.js geology-map.html geology-map.js waterfalls-map.html waterfalls-map.js games.js quiz-core.js quiz.css style.css game.js sw.js manifest.webmanifest icon.svg icon-*.png maps _site/
+          cp -r index.html rivers-map.html rivers-map.js castles-map.html castles-map.js peaks-map.html peaks-map.js bases-map.html bases-map.js geology-map.html geology-map.js waterfalls-map.html waterfalls-map.js geosites-map.html geosites-map.js barragens-map.html barragens-map.js games.js quiz-core.js quiz.css style.css game.js sw.js manifest.webmanifest icon.svg icon-*.png maps _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
