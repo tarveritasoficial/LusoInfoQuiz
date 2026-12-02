@@ -26,18 +26,18 @@ window.PEAKS = [
  ['caldeirao','Serra do Caldeirão',-7.980,37.250,'Estende-se pelo interior algarvio, entre o barrocal e o Alentejo.'],
 
  // Açores — os marcadores estão posicionados no inset das ilhas.
- ['pico-acores','Montanha do Pico',null,null,'Com 2 351 metros, é o ponto mais alto de Portugal. Está na ilha do Pico.',70,86],
+ ['pico-acores','Montanha do Pico',null,null,'Com 2 351 metros, é o ponto mais alto de Portugal. Está na ilha do Pico.',63,88],
  ['pico-da-vara','Pico da Vara',null,null,'Com cerca de 1 103 metros, é o ponto mais alto da ilha de São Miguel.',113,101],
  ['santa-barbara','Serra de Santa Bárbara',null,null,'Com cerca de 1 021 metros, é o ponto mais alto da ilha Terceira.',91,82],
- ['pico-carvao','Pico do Carvão',null,null,'Miradouro vulcânico na ilha de São Miguel, a cerca de 826 metros.',108,97],
+ ['pico-carvao','Pico do Carvão',null,null,'Miradouro vulcânico na ilha de São Miguel, a cerca de 826 metros.',118,103],
  ['caldeira-faial','Cabeço Gordo (Caldeira do Faial)',null,null,'Com cerca de 1 043 metros, é o ponto mais alto da ilha do Faial.',57,86],
- ['pico-esperanca','Pico da Esperança',null,null,'Com 1 053 metros, é o ponto mais alto da ilha de São Jorge.',80,84],
- ['morro-alto','Morro Alto',null,null,'Com cerca de 914 metros, é o ponto mais alto da ilha das Flores.',13,63],
+ ['pico-esperanca','Pico da Esperança',null,null,'Com 1 053 metros, é o ponto mais alto da ilha de São Jorge.',68,83.6],
+ ['morro-alto','Morro Alto',null,null,'Com cerca de 914 metros, é o ponto mais alto da ilha das Flores.',10.5,65],
 
  // Madeira e Porto Santo.
  ['pico-ruivo','Pico Ruivo',null,null,'Com 1 862 metros, é o ponto mais alto do arquipélago da Madeira.',51,241],
  ['pico-areeiro','Pico do Areeiro',null,null,'Com 1 818 metros, é um dos picos mais altos da ilha da Madeira.',59,245],
- ['pico-torres','Pico das Torres',null,null,'Com 1 851 metros, é o segundo ponto mais alto da ilha da Madeira.',72,240],
+ ['pico-torres','Pico das Torres',null,null,'Com 1 851 metros, é o segundo ponto mais alto da ilha da Madeira.',55.5,238.7],
  ['pico-grande','Pico Grande',null,null,'Cume montanhoso com cerca de 1 654 metros, no interior da Madeira.',47,250],
  ['paul-serra','Paul da Serra',null,null,'Planalto de altitude da Madeira, situado a cerca de 1 500 metros.',38,244],
  ['pico-facho','Pico do Facho',null,null,'Elevação de cerca de 517 metros na ilha de Porto Santo.',101,216]
