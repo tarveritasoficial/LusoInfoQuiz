@@ -18,6 +18,7 @@ const items = raw.filter(row => Array.isArray(row) && row.length >= 5).map(([id,
   return {id,name,tip:String(tip || ''),x:coords[0],y:coords[1],isInset:inset};
 }).filter(Boolean);
 if (!items.length) throw new Error('Não foram encontrados pontos válidos em maps/peaks.js.');
+QuizCore.declutter(items,{r:6});
 if (items.length !== raw.length) console.warn('[LusoInfoQuiz] Alguns pontos foram ignorados por dados inválidos ou IDs repetidos.', {total:raw.length,validos:items.length});
 const regions = window.LEVELS && window.LEVELS.distritos && Array.isArray(window.LEVELS.distritos.regions)
   ? window.LEVELS.distritos.regions : [];
@@ -56,10 +57,11 @@ function draw(svg) {
   const marks=el('g',{},svg);
   items.slice().sort((a,b)=>a.y-b.y).forEach(p=>{
     const g=el('g',{class:p.isInset?'peak peak-island':'peak','data-id':p.id,transform:`translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`},marks);
-    el('circle',{r:p.isInset?7.5:10,class:'peak-halo'},g);
-    el('path',{d:p.isInset?'M-5,3 L0,-6 L5,3 Z':'M-7,4 L0,-8 L7,4 Z',class:'peak-symbol'},g);
-    el('circle',{r:2.2,class:'peak-dot'},g);
-    const label=el('text',{x:0,y:-15,class:'peak-label','text-anchor':'middle'},g);
+    g.style.setProperty('--k',p.k.toFixed(3));
+    el('circle',{r:6,class:'peak-halo'},g);
+    el('path',{d:'M-4.2,2.4 L0,-4.8 L4.2,2.4 Z',class:'peak-symbol'},g);
+    el('circle',{r:1.3,class:'peak-dot'},g);
+    const label=el('text',{x:0,y:-(p.reff+3.5).toFixed(1),class:'peak-label','text-anchor':'middle'},g);
     label.textContent=p.name.replace(/^Serra /,'');
     label.style.display='none';
     nodes.set(p.id,{g,label});
