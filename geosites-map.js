@@ -12,6 +12,7 @@ const items=raw.map(([id,name,lon,lat,tip,xInset,yInset])=>{
  ids.add(id);return{id,name,tip:String(tip||''),x:xy[0],y:xy[1],isInset:inset};
 }).filter(Boolean);
 if(!items.length)throw new Error('Não existem geossítios válidos em maps/geosites.js.');
+QuizCore.declutter(items,{r:6});
 const regions=window.LEVELS?.distritos?.regions||[];
 const land=regions.filter(r=>r&&typeof r.d==='string'&&!['açores','madeira'].includes(r.id));
 const islands=regions.filter(r=>r&&typeof r.d==='string'&&['açores','madeira'].includes(r.id));
@@ -32,8 +33,9 @@ function draw(svg){
  const marks=el('g',{},svg);
  items.slice().sort((a,b)=>a.y-b.y).forEach(p=>{
   const g=el('g',{class:'geosites-point'+(p.isInset?' geosites-island-point':''),'data-id':p.id,transform:'translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+')'},marks);
-  el('circle',{r:p.isInset?8:10,class:'geosites-halo'},g);el('circle',{r:p.isInset?4:5,class:'geosites-dot'},g);
-  const label=el('text',{x:0,y:p.isInset?-12:-16,class:'geosites-label','text-anchor':'middle'},g);
+  g.style.setProperty('--k',p.k.toFixed(3));
+  el('circle',{r:6,class:'geosites-halo'},g);el('circle',{r:3.1,class:'geosites-dot'},g);
+  const label=el('text',{x:0,y:-(p.reff+3.5).toFixed(1),class:'geosites-label','text-anchor':'middle'},g);
   label.textContent=p.name;label.style.display='none';nodes.set(p.id,{g,label});
  });
 }
