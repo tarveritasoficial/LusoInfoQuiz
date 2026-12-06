@@ -37,3 +37,10 @@ window.BASES = [
  ['angra','Regimento de Guarnição n.º 1 — Terceira',null,null,'Unidade do Exército na ilha Terceira, Açores.',91,105],
  ['funchal','Regimento de Guarnição n.º 3 — Funchal',null,null,'Unidade do Exército na Madeira.',102,229]
 ];
+
+// Ramo das Forças Armadas a que pertence cada instalação (ids de BASES).
+window.BASES_BRANCHES = {
+ army: ["cmsm", "tancos", "mafra", "lamego", "vendasnovas", "queluz", "estremoz", "braga", "viseu", "vreal", "chaves", "saojacinto", "tomar", "beja-ri", "tavira", "abrantes", "caldas", "amadora", "carregueira", "pdelgada", "arrifes", "angra", "funchal"],
+ navy: ["alfeite", "fuzileiros"],
+ air: ["ba1", "ba4", "ba5", "ba6", "ba8", "ba11", "am3"]
+};

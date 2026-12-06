@@ -14,7 +14,9 @@ Jogos mobile para aprender o mapa de Portugal: aparece o nome de uma região (ou
 | Geografia Natural | Cascatas | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/waterfalls-map.html) |
 | Geologia | Mapa geológico | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/geology-map.html) |
 | Geologia | Geossítios | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/geosites-map.html) |
-| Infraestruturas Humanas | Instalações militares | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/bases-map.html) |
+| Infraestruturas Humanas | Exército | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/bases-army-map.html) |
+| Infraestruturas Humanas | Marinha | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/bases-navy-map.html) |
+| Infraestruturas Humanas | Força Aérea | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/bases-air-map.html) |
 | Infraestruturas Humanas | Barragens e albufeiras | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/barragens-map.html) |
 | História e Património | Castelos | [Jogar](https://tarveritasoficial.github.io/LusoInfoQuiz/castles-map.html) |
 

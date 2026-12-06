@@ -84,6 +84,18 @@ body[data-game=waterfalls] .prompt::before{content:'💧';position:absolute;left
 .bases-point.revealed .bases-dot,.waterfalls-point.revealed .waterfalls-dot{fill:#a86a0a}
 .bases-label,.waterfalls-label{font-size:7px;font-weight:900;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;pointer-events:none}
 
+/* Instalações militares por ramo */
+body[data-game=bases-army]{--ocean:#2e4a26;background:radial-gradient(circle at 15% 8%,rgba(122,153,88,.24),transparent 42%),linear-gradient(170deg,#4b6b3a,#27401f 65%,#16260f)}
+body[data-game=bases-navy]{--ocean:#0e3a5e;background:radial-gradient(circle at 15% 8%,rgba(58,130,186,.26),transparent 42%),linear-gradient(170deg,#1d5f90,#0d3558 65%,#071f38)}
+body[data-game=bases-air]{--ocean:#183b63;background:radial-gradient(circle at 15% 8%,rgba(73,111,158,.24),transparent 42%),linear-gradient(170deg,#284e75,#142b49 65%,#0b1c31)}
+body[data-game=bases-army] .prompt::before{content:'🪖';position:absolute;left:12px;top:8px;font-size:1.5rem}
+body[data-game=bases-navy] .prompt::before{content:'⚓';position:absolute;left:12px;top:8px;font-size:1.5rem}
+body[data-game=bases-air] .prompt::before{content:'🛩️';position:absolute;left:12px;top:8px;font-size:1.5rem}
+body[data-game=bases-army] .bases-dot{fill:#4f6b3a}
+body[data-game=bases-navy] .bases-dot{fill:#1f5f8b}
+body[data-game=bases-army] .bases-point.done .bases-dot,body[data-game=bases-navy] .bases-point.done .bases-dot{fill:#145b37}
+body[data-game=bases-army] .bases-point.revealed .bases-dot,body[data-game=bases-navy] .bases-point.revealed .bases-dot{fill:#a86a0a}
+
 /* Mapa geológico */
 body[data-game=geology]{--ocean:#65523e;background:radial-gradient(circle at 15% 8%,rgba(211,174,116,.22),transparent 42%),radial-gradient(circle at 90% 95%,rgba(89,116,82,.18),transparent 45%),linear-gradient(170deg,#8b7557,#514a3c 62%,#292f2b)}
 body[data-game=geology] .prompt::before{content:'🪨';position:absolute;left:12px;top:8px;font-size:1.5rem}
