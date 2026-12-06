@@ -12,6 +12,7 @@ const items=raw.map(([id,name,lon,lat,river,reservoir,tip])=>{
  ids.add(id);return{id,name,river:String(river||'Por confirmar'),reservoir:String(reservoir||name),tip:String(tip||''),x:xy[0],y:xy[1]};
 }).filter(Boolean);
 if(!items.length)throw new Error('Não existem barragens válidas em maps/barragens.js.');
+QuizCore.declutter(items,{r:6});
 const regions=window.LEVELS?.distritos?.regions||[];
 const land=regions.filter(r=>r&&typeof r.d==='string'&&!['açores','madeira'].includes(r.id));
 const rivers=Array.isArray(window.RIVERS)?window.RIVERS:[];
@@ -42,8 +43,9 @@ function draw(svg){
  const marks=el('g',{},svg);
  items.slice().sort((a,b)=>a.y-b.y).forEach(p=>{
   const g=el('g',{class:'geosites-point dam-point','data-id':p.id,transform:'translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+')'},marks);
-  el('circle',{r:10,class:'geosites-halo'},g);el('path',{d:'M-5,-3L0,-6L5,-3V4H-5Z',class:'dam-symbol'},g);
-  const label=el('text',{x:0,y:-16,class:'geosites-label','text-anchor':'middle'},g);
+  g.style.setProperty('--k',p.k.toFixed(3));
+  el('circle',{r:6,class:'geosites-halo'},g);el('path',{d:'M-3,-1.8L0,-3.6L3,-1.8V2.4H-3Z',class:'dam-symbol'},g);
+  const label=el('text',{x:0,y:-(p.reff+3.5).toFixed(1),class:'geosites-label','text-anchor':'middle'},g);
   label.textContent=p.name;label.style.display='none';nodes.set(p.id,{g,label});
  });
 }

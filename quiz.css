@@ -170,3 +170,4 @@ body[data-game=barragens] .prompt::before{content:'🌊';position:absolute;left:
 .bases-halo,.bases-dot{transform:scale(calc(var(--s,.82)*var(--k,1)));transform-box:view-box;transform-origin:0 0}
 .waterfalls-halo,.waterfalls-dot{transform:scale(calc(var(--s,.82)*var(--k,1)));transform-box:view-box;transform-origin:0 0}
 .geosites-point:not(.dam-point) .geosites-halo,.geosites-point:not(.dam-point) .geosites-dot{transform:scale(calc(var(--s,.82)*var(--k,1)));transform-box:view-box;transform-origin:0 0}
+.dam-point .geosites-halo,.dam-point .dam-symbol{transform:scale(calc(var(--s,.82)*var(--k,1)));transform-box:view-box;transform-origin:0 0}
