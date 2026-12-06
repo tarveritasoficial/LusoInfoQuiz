@@ -207,5 +207,42 @@ function showLabel(label) {
   label.before(el('rect', { x: (b.x - 2.5).toFixed(1), y: (b.y - 1.2).toFixed(1), width: (b.width + 5).toFixed(1), height: (b.height + 2.4).toFixed(1), rx: 3, class: 'label-bg' }));
 }
 
-window.QuizCore = { start, el, showLabel };
+// Evita que os marcadores se sobreponham ao ver o mapa todo: afasta ligeiramente os pontos muito próximos
+// (no máximo maxMove unidades do mapa, ~1 km cada) e dá a cada marcador o maior tamanho que cabe sem tocar
+// nos vizinhos (mínimo `min`). Com zoom os pontos separam-se por si. Define p.k (escala 0..1) e ajusta p.x/p.y.
+// o.r = raio nominal do marcador; o.scale = escala do marcador no zoom 1 (igual a --s em applyView).
+function declutter(items, o) {
+  const R0 = o.r, S1 = o.scale || 0.82, rMax = R0 * S1, floor = o.min || 2.2, gap = o.gap || 0.6, maxMove = o.maxMove || 3;
+  const dmin = 2 * floor + gap, n = items.length;
+  items.forEach(p => { p.x0 = p.x; p.y0 = p.y; });
+  for (let it = 0; it < 120; it++) {
+    let moved = false;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const a = items[i], b = items[j];
+      let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d >= dmin) continue;
+      if (d < 0.01) { const t = (i * 2.399 + j) % 6.283; dx = Math.cos(t); dy = Math.sin(t); d = 1; }
+      const push = (dmin - Math.hypot(b.x - a.x, b.y - a.y)) / 2 + 0.01, ux = dx / d, uy = dy / d;
+      a.x -= ux * push; a.y -= uy * push; b.x += ux * push; b.y += uy * push; moved = true;
+    }
+    items.forEach(p => { const mx = p.x - p.x0, my = p.y - p.y0, m = Math.hypot(mx, my); if (m > maxMove) { p.x = p.x0 + mx / m * maxMove; p.y = p.y0 + my / m * maxMove; } });
+    if (!moved) break;
+  }
+  const r = items.map(() => rMax);
+  for (let pass = 0; pass < 30; pass++) {
+    let changed = false;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const d = Math.hypot(items[j].x - items[i].x, items[j].y - items[i].y) - gap;
+      if (r[i] + r[j] <= d) continue;
+      const big = r[i] >= r[j] ? i : j, small = big === i ? j : i;
+      if (r[small] > d / 2) { r[i] = r[j] = Math.max(floor, d / 2); } else { r[big] = Math.max(floor, d - r[small]); }
+      changed = true;
+    }
+    if (!changed) break;
+  }
+  items.forEach((p, i) => { p.k = Math.min(1, r[i] / rMax); p.reff = r[i]; });
+  return items;
+}
+
+window.QuizCore = { start, el, showLabel, declutter };
 })();

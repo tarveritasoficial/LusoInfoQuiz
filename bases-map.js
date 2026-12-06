@@ -27,6 +27,7 @@ const items=raw.map(([id,name,lon,lat,tip,xInset,yInset])=>{
 }).filter(Boolean);
 if(!items.length)throw new Error('Não existem pontos válidos para '+(branch?branch.title:'Instalações Militares de Portugal')+'.');
 if(items.length!==raw.length)console.warn('[LusoInfoQuiz] Registos inválidos em BASES.');
+QuizCore.declutter(items,{r:6});
 const regions=window.LEVELS?.distritos?.regions||[];
 const land=regions.filter(r=>r&&typeof r.d==='string'&&!['açores','madeira'].includes(r.id));
 const islands=regions.filter(r=>r&&typeof r.d==='string'&&['açores','madeira'].includes(r.id));
@@ -48,9 +49,10 @@ function draw(svg){
  const marks=el('g',{},svg);
  items.slice().sort((a,b)=>a.y-b.y).forEach(p=>{
   const g=el('g',{class:'bases-point'+(p.isInset?' bases-island-point':''),'data-id':p.id,transform:'translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+')'},marks);
-  el('circle',{r:p.isInset?8:10,class:'bases-halo'},g);
-  el('circle',{r:p.isInset?4.1:5.2,class:'bases-dot'},g);
-  const label=el('text',{x:0,y:p.isInset?-12:-16,class:'bases-label','text-anchor':'middle'},g);
+  g.style.setProperty('--k',p.k.toFixed(3));
+  el('circle',{r:6,class:'bases-halo'},g);
+  el('circle',{r:3.1,class:'bases-dot'},g);
+  const label=el('text',{x:0,y:-(p.reff+3.5).toFixed(1),class:'bases-label','text-anchor':'middle'},g);
   label.textContent=p.name.replace(/^(Base Aérea n\.º \d+ — |Aeródromo de Manobra n\.º \d+ — |Regimento de [^—]+ — |Escola das Armas — |Centro de Tropas de Operações Especiais — |Escola de Fuzileiros — |Base Naval de Lisboa — )/i,'');label.style.display='none';
   nodes.set(p.id,{g,label});
  });
