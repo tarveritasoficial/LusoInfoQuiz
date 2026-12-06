@@ -168,3 +168,4 @@ body[data-game=barragens] .prompt::before{content:'🌊';position:absolute;left:
 
 /* Marcadores pequenos que encolhem com o zoom (--s) e conforme os vizinhos (--k): sem sobreposição no mapa todo */
 .bases-halo,.bases-dot{transform:scale(calc(var(--s,.82)*var(--k,1)));transform-box:view-box;transform-origin:0 0}
+.waterfalls-halo,.waterfalls-dot{transform:scale(calc(var(--s,.82)*var(--k,1)));transform-box:view-box;transform-origin:0 0}
