@@ -32,6 +32,9 @@ window.BASES = [
 
  ['alfeite','Base Naval de Lisboa — Alfeite',-9.14,38.67,'Principal base naval da Marinha Portuguesa, no Alfeite.'],
  ['fuzileiros','Escola de Fuzileiros — Vale do Zebro',-9.04,38.66,'Estabelecimento de formação do Corpo de Fuzileiros.'],
+ ['marinha','Sede da Marinha — Rua do Arsenal, Lisboa',-9.1385,38.7062,'Edifício Marinha, na Rua do Arsenal, junto ao Tejo, em Lisboa.'],
+ ['hidrografico','Instituto Hidrográfico — Lisboa',-9.1585,38.7075,'Órgão da Marinha ligado à hidrografia e à oceanografia, na Rua das Trinas, em Lisboa.'],
+ ['museumarinha','Museu de Marinha — Belém',-9.2080,38.6975,'Museu da Marinha Portuguesa, na Praça do Império, em Belém.'],
  ['pdelgada','Comando da Zona Militar dos Açores — Ponta Delgada',null,null,'Comando territorial do Exército nos Açores.',62,93],
  ['arrifes','Regimento de Guarnição n.º 2 — Arrifes',null,null,'Unidade do Exército na ilha de São Miguel, Açores.',55,108],
  ['angra','Regimento de Guarnição n.º 1 — Terceira',null,null,'Unidade do Exército na ilha Terceira, Açores.',91,105],
@@ -41,6 +44,6 @@ window.BASES = [
 // Ramo das Forças Armadas a que pertence cada instalação (ids de BASES).
 window.BASES_BRANCHES = {
  army: ["cmsm", "tancos", "mafra", "lamego", "vendasnovas", "queluz", "estremoz", "braga", "viseu", "vreal", "chaves", "saojacinto", "tomar", "beja-ri", "tavira", "abrantes", "caldas", "amadora", "carregueira", "pdelgada", "arrifes", "angra", "funchal"],
- navy: ["alfeite", "fuzileiros"],
+ navy: ["alfeite", "fuzileiros", "marinha", "hidrografico", "museumarinha"],
  air: ["ba1", "ba4", "ba5", "ba6", "ba8", "ba11", "am3"]
 };

@@ -24,7 +24,7 @@ const GAMES = [
   { id: 'peaks', chapter: 'nature', page: 'peaks-map.html', icon: '⛰️', title: 'Serras e Picos de Portugal', sub: 'Localiza 35 serras e picos no mapa', best: quizBest('lusoinfoquiz-peaks-best') },
   { id: 'geology', chapter: 'geology', page: 'geology-map.html', icon: '🪨', title: 'Mapa Geológico de Portugal', sub: 'Preenche o mapa com 8 tipos de rocha', best: quizBest('lusoinfoquiz-rocks-best') },
   { id: 'bases-army', chapter: 'infrastructure', page: 'bases-army-map.html', icon: '🪖', title: 'Exército Português', sub: 'Localiza 23 instalações do Exército no mapa', best: quizBest('lusoinfoquiz-bases-army-best') },
-  { id: 'bases-navy', chapter: 'infrastructure', page: 'bases-navy-map.html', icon: '⚓', title: 'Marinha Portuguesa', sub: 'Localiza 2 instalações da Marinha no mapa', best: quizBest('lusoinfoquiz-bases-navy-best') },
+  { id: 'bases-navy', chapter: 'infrastructure', page: 'bases-navy-map.html', icon: '⚓', title: 'Marinha Portuguesa', sub: 'Localiza 5 instalações da Marinha no mapa', best: quizBest('lusoinfoquiz-bases-navy-best') },
   { id: 'bases-air', chapter: 'infrastructure', page: 'bases-air-map.html', icon: '🛩️', title: 'Força Aérea Portuguesa', sub: 'Localiza 7 bases e aeródromos no mapa', best: quizBest('lusoinfoquiz-bases-air-best') },
   { id: 'waterfalls', chapter: 'nature', page: 'waterfalls-map.html', icon: '💧', title: 'Cascatas de Portugal', sub: 'Localiza 19 cascatas no mapa', best: quizBest('lusoinfoquiz-waterfalls-best') },
   { id: 'geosites', chapter: 'geology', page: 'geosites-map.html', icon: '🦕', title: 'Geossítios de Portugal', sub: 'Localiza 29 locais de interesse geológico', best: quizBest('lusoinfoquiz-geosites-best') },
